@@ -1,0 +1,36 @@
+---
+import Icon from './Icon.astro';
+---
+
+<section class="ebook" id="ebook" aria-labelledby="ebook-heading">
+	<div class="wrap">
+		<div class="panel rv">
+			<div class="cover">
+				<img src="/img/home/ebook.webp" alt="Free IT Career Guide Ebook for Cloud Computing, DevOps, AWS, Azure and Generative AI learners in Kannada" width="520" height="586" loading="lazy" decoding="async" />
+			</div>
+			<div class="info">
+				<span class="chip">Free download</span>
+				<h2 id="ebook-heading">Check out our FREE Ebook</h2>
+				<p>2026 IT industry alli survive &amp; grow agbekaa? <span lang="kn">ಕನ್ನಡಿಗರಿಗಾಗಿ</span> future-ready IT career guide.</p>
+				<a class="btn btn-ink" href="#tally-open=w4roLY&tally-emoji-text=👋&tally-emoji-animation=wave" data-tally="w4roLY"><Icon name="download" /> Get Your Ebook Now</a>
+			</div>
+		</div>
+	</div>
+</section>
+
+<style>
+	.ebook { padding-bottom: var(--space); }
+	.panel { display: grid; grid-template-columns: 280px minmax(0, 1fr); align-items: center; gap: clamp(32px, 6vw, 80px); max-width: 980px; margin-inline: auto; padding: clamp(26px, 4.5vw, 52px); border-radius: 32px; background: var(--lav); border: 2px solid var(--ink); }
+	.cover img { width: 100%; border-radius: 14px; rotate: -4deg; box-shadow: 12px 12px 0 var(--violet); transition: rotate .35s; }
+	.cover:hover img { rotate: 0deg; }
+	.info { display: grid; gap: 16px; justify-items: start; }
+	.chip { background: #fff; }
+	h2 { font-size: clamp(1.7rem, 3.6vw, 2.6rem); }
+	p { font-size: 1.08rem; max-width: 46ch; }
+	@media (max-width: 760px) {
+		.panel { grid-template-columns: minmax(0, 1fr); text-align: center; }
+		.cover { width: min(210px, 70%); margin-inline: auto; }
+		.info { justify-items: center; }
+		.info .btn { width: 100%; }
+	}
+</style>

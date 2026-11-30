@@ -1,0 +1,79 @@
+---
+import Icon from './Icon.astro';
+import { awards, brandLogos, newsVideos } from '../../data/home';
+---
+
+<section class="sec sec-white" aria-labelledby="recognition-heading">
+	<div class="wrap">
+		<div class="head rv">
+			<span class="eyebrow"><Icon name="medal" /> Trusted &amp; recognised</span>
+			<h2 id="recognition-heading">Awards &amp; Recognition</h2>
+			<p>MicroDegree is proud to be acknowledged by some prominent publications and organizations.</p>
+		</div>
+
+		<ul class="brands rv">
+			{brandLogos.map((b, i) => <li><img src={`/img/home/brand-${i + 1}.webp`} alt={b.alt} loading="lazy" decoding="async" /></li>)}
+		</ul>
+
+		<div class="rail awards" id="award-rail">
+			{awards.map((e, i) => (
+				<article class="card">
+					<div class="photo">
+						<img src={`/img/home/award-${i + 1}.webp`} alt={e.title} width="560" height="380" loading="lazy" decoding="async" />
+						<span class="date"><b>{e.date}</b>{e.month}</span>
+					</div>
+					<h3>{e.title}</h3>
+					<p>{e.desc}</p>
+				</article>
+			))}
+		</div>
+		<div class="more"><a class="btn btn-line btn-sm" href="/Recognition" target="_blank" rel="noopener noreferrer">View More Events <Icon name="arrow" class="nudge" /></a></div>
+
+		<div id="news" class="news">
+			<h2 id="news-media-heading" class="rv">News &amp; Media Coverage</h2>
+			<div class="grid">
+				<img class="card clip" src="/img/home/news.webp" alt="MicroDegree featured in news and media coverage" width="760" height="643" loading="lazy" decoding="async" />
+				<div class="vids">
+					{newsVideos.map((v) => (
+						<button type="button" class="yt" data-yt={v.id} data-title={v.title} aria-label={`Play video: ${v.title}`}>
+							<img src={`/img/home/yt-${v.id}.webp`} alt="" width="480" height="270" loading="lazy" decoding="async" />
+							<span class="yt-play"><Icon name="play" /></span>
+						</button>
+					))}
+				</div>
+			</div>
+		</div>
+	</div>
+</section>
+
+<style>
+	.brands { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); align-items: center; gap: 16px; margin-bottom: 44px; }
+	.brands li { display: grid; place-items: center; height: 96px; padding: 14px 20px; border: 1px solid var(--line); border-radius: 18px; }
+	.brands img { max-height: 60px; width: auto; max-width: 100%; object-fit: contain; }
+	.brands li:nth-child(3) img { max-height: 76px; }
+	.awards > article { width: calc((100% - 54px) / 4); padding: 10px 10px 18px; display: grid; gap: 10px; align-content: start; }
+	.photo { position: relative; aspect-ratio: 56 / 38; border-radius: 16px; overflow: hidden; background: var(--tint); }
+	.photo img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s; }
+	.awards article:hover .photo img { transform: scale(1.06); }
+	.date { position: absolute; top: 10px; left: 10px; width: 50px; height: 50px; display: grid; place-content: center; text-align: center; border-radius: 14px; background: var(--yellow); border: 2px solid var(--ink); font-size: .62rem; font-weight: 800; text-transform: uppercase; line-height: 1.15; }
+	.date b { font-size: 1.05rem; }
+	.awards h3 { font-size: 1rem; line-height: 1.35; padding-inline: 6px; }
+	.awards p { font-size: .86rem; color: var(--muted); padding-inline: 6px; }
+	.more { display: flex; justify-content: center; margin-top: 18px; }
+
+	.news { padding-top: var(--space); }
+	.news h2 { text-align: center; font-size: clamp(1.7rem, 3.6vw, 2.5rem); margin-bottom: 32px; }
+	.grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px; align-items: center; }
+	.clip { width: 100%; padding: 10px; }
+	.vids { display: grid; gap: 20px; }
+
+	@media (max-width: 1000px) { .awards > article { width: calc((100% - 18px) / 2); } }
+	@media (max-width: 760px) {
+		.brands { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-bottom: 28px; }
+		.brands li { height: 80px; padding: 12px; }
+		.brands img { max-height: 46px; }
+		.brands li:nth-child(3) img { max-height: 58px; }
+		.grid { grid-template-columns: minmax(0, 1fr); }
+	}
+	@media (max-width: 560px) { .awards > article { width: 82%; } }
+</style>

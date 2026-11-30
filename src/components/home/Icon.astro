@@ -1,0 +1,28 @@
+---
+// Inline SVG icons, resolved at build time: only the paths actually used end up in the HTML, with no icon CSS or JS.
+import {
+	faArrowRight, faBars, faBolt, faBook, faBriefcase, faCalculator, faCalendarDays, faCertificate, faCheck, faChevronDown,
+	faChevronLeft, faChevronRight, faCircleQuestion, faClock, faCloud, faComments, faDownload, faEnvelope, faFileLines,
+	faGraduationCap, faHandshake, faLanguage, faLaptopCode, faLocationDot, faMedal, faMicrophone, faMobileScreen, faNewspaper,
+	faPhone, faPlay, faRobot, faRotate, faStar, faDiagramProject, faUserCheck, faUsers, faVideo, faXmark,
+} from '@fortawesome/free-solid-svg-icons';
+import { faFacebookF, faGoogle, faInstagram, faLinkedinIn, faTelegram, faXTwitter, faYoutube } from '@fortawesome/free-brands-svg-icons';
+
+const icons = {
+	arrow: faArrowRight, bars: faBars, bolt: faBolt, book: faBook, briefcase: faBriefcase, calculator: faCalculator,
+	calendar: faCalendarDays, certificate: faCertificate, check: faCheck, down: faChevronDown, left: faChevronLeft,
+	right: faChevronRight, question: faCircleQuestion, clock: faClock, cloud: faCloud, comments: faComments, download: faDownload,
+	mail: faEnvelope, file: faFileLines, cap: faGraduationCap, handshake: faHandshake, language: faLanguage, laptop: faLaptopCode,
+	pin: faLocationDot, medal: faMedal, mic: faMicrophone, mobile: faMobileScreen, news: faNewspaper, phone: faPhone, play: faPlay,
+	robot: faRobot, rotate: faRotate, star: faStar, projects: faDiagramProject, userCheck: faUserCheck, users: faUsers,
+	video: faVideo, close: faXmark, facebook: faFacebookF, google: faGoogle, instagram: faInstagram, linkedin: faLinkedinIn,
+	telegram: faTelegram, x: faXTwitter, youtube: faYoutube,
+};
+
+export type IconName = keyof typeof icons;
+interface Props { name: IconName; class?: string; }
+const { name, class: cls } = Astro.props;
+const [w, h, , , d] = icons[name].icon;
+---
+
+<svg class:list={['i', cls]} viewBox={`0 0 ${w} ${h}`} fill="currentColor" aria-hidden="true" focusable="false"><path d={d as string} /></svg>

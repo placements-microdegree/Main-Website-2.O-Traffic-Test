@@ -1,0 +1,37 @@
+---
+import Icon from './Icon.astro';
+import { courseVideos } from '../../data/home';
+---
+
+<section class="sec videos" aria-labelledby="course-videos-heading">
+	<div class="wrap">
+		<div class="head rv">
+			<span class="eyebrow"><Icon name="youtube" /> Learn before you join</span>
+			<h2 id="course-videos-heading">Check out our Full Course Videos</h2>
+			<p>Taste the teaching style first, free on YouTube.</p>
+		</div>
+		<div class="rail" id="vid-rail">
+			{courseVideos.map((v) => (
+				<figure class="card">
+					<button type="button" class="yt" data-yt={v.id} data-title={v.title} aria-label={`Play video: ${v.title}`}>
+						<img src={`/img/home/yt-${v.id}.webp`} alt="" width="480" height="270" loading="lazy" decoding="async" />
+						<span class="yt-play"><Icon name="play" /></span>
+					</button>
+					<figcaption>{v.title}</figcaption>
+				</figure>
+			))}
+		</div>
+		<div class="rail-ctrl">
+			<button type="button" class="round" aria-label="Previous video" data-rail="vid-rail" data-dir="-1"><Icon name="left" /></button>
+			<button type="button" class="round" aria-label="Next video" data-rail="vid-rail" data-dir="1"><Icon name="right" /></button>
+		</div>
+	</div>
+</section>
+
+<style>
+	figure { width: calc((100% - 36px) / 3); padding: 10px; }
+	figure :global(.yt-frame) { display: block; }
+	figcaption { padding: 14px 8px 8px; font-weight: 750; font-size: .95rem; line-height: 1.4; }
+	@media (max-width: 960px) { figure { width: calc((100% - 18px) / 2); } }
+	@media (max-width: 640px) { figure { width: 86%; } }
+</style>

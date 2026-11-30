@@ -1,0 +1,155 @@
+---
+// "Talk to Career Counsellor" and "Download Curriculum" popups. Any element with data-modal="counsellor" | "curriculum"
+// opens the matching dialog. Submissions go to Supabase (free_consultation / download_curriculum) like the old site.
+import Icon from './Icon.astro';
+
+const education = ['any_engineers', 'bca/b.sc', 'mca/mtech/m.sc/mba', 'diploma', 'other_degree'];
+const experience = ['it_working_professional', 'non-it_working_professional', 'fresher-looking_for_job', 'student'];
+
+const modals = [
+	{ id: 'counsellor', table: 'free_consultation', heading: 'Please enter your details to get a call back from Career Mentor' },
+	{ id: 'curriculum', table: 'download_curriculum', heading: 'Download Curriculum' },
+];
+---
+
+{modals.map((m) => (
+	<dialog id={`lead-modal-${m.id}`} class="lead-modal" aria-label={m.id === 'curriculum' ? 'Download curriculum' : 'Talk to a career counsellor'}>
+		<div class="box">
+			<button type="button" data-close aria-label="Close"><Icon name="close" /></button>
+			<h2>{m.heading}</h2>
+			<form data-lead-modal-form data-table={m.table} data-kind={m.id} novalidate>
+				<label><span>Your Name</span><input name="name" type="text" placeholder="Your Name" autocomplete="name" required /></label>
+				<label><span>Email</span><input name="email" type="email" placeholder="Enter Your Email Address" autocomplete="email" required /></label>
+				<label><span>Mobile No</span><input name="phone" type="tel" inputmode="numeric" placeholder="Enter Your Mobile No" autocomplete="tel" required /></label>
+				<label><span>Education</span>
+					<select name="education" required>
+						<option value="" disabled selected>Select Education</option>
+						{education.map((v) => <option value={v}>{v}</option>)}
+					</select>
+				</label>
+				<label><span>Experience</span>
+					<select name="experience" required>
+						<option value="" disabled selected>Select Experience</option>
+						{experience.map((v) => <option value={v}>{v}</option>)}
+					</select>
+				</label>
+				<p class="consent">I authorise MicroDegree &amp; its representatives to contact me with updates and notifications via Email/SMS/What'sApp/Call. This will override DND/NDNC.</p>
+				<p class="err" data-error hidden role="alert"></p>
+				<button type="submit" class="btn btn-hot">Submit</button>
+			</form>
+		</div>
+	</dialog>
+))}
+
+<div id="lead-toast" hidden role="status">
+	<p><b>Submitted Successfully</b></p>
+	<p>Our Team will contact you shortly</p>
+</div>
+
+<style>
+	dialog { padding: 6px 12px 12px 6px; background: transparent; border: 0; width: 100%; max-width: 29rem; max-height: 100dvh; overflow-y: auto; scrollbar-width: none; color: var(--ink); }
+	dialog[open] { animation: pop .22s ease-out; }
+	dialog::backdrop { background: rgba(20, 18, 58, .65); }
+	:global(body:has(dialog.lead-modal[open])) { overflow: hidden; }
+	.box { position: relative; background: #fff; border: 2px solid var(--ink); border-radius: 26px; box-shadow: 6px 6px 0 var(--violet); padding: 24px 26px; }
+	[data-close] { position: absolute; right: 14px; top: 14px; width: 36px; height: 36px; display: grid; place-items: center; border: 0; border-radius: 50%; background: var(--tint); }
+	[data-close]:hover { background: var(--lav); }
+	h2 { padding-right: 40px; font-size: 1.3rem; line-height: 1.3; }
+	form { display: grid; gap: 11px; margin-top: 16px; }
+	label { display: grid; gap: 4px; font-size: .8rem; font-weight: 800; }
+	input, select { width: 100%; height: 46px; padding: 0 14px; border-radius: 12px; border: 1.5px solid #d7d4ea; background: var(--paper); font-size: 1rem; font-weight: 500; outline: none; }
+	input:focus, select:focus { border-color: var(--violet); box-shadow: 0 0 0 4px rgba(75, 27, 224, .14); background: #fff; }
+	select:invalid { color: #716f90; }
+	.consent { font-size: .7rem; line-height: 1.55; color: var(--muted); }
+	.err { padding: 8px 12px; border-radius: 10px; background: #fef2f2; color: #b91c1c; text-align: center; font-size: .86rem; font-weight: 700; }
+	button:disabled { opacity: .6; }
+	#lead-toast { position: fixed; z-index: 10000; left: 50%; translate: -50% 0; bottom: 90px; width: max-content; max-width: 92vw; padding: 12px 20px; border-radius: 14px; background: #08663a; color: #fff; box-shadow: var(--shadow); font-size: .86rem; line-height: 1.45; }
+	@keyframes pop { from { opacity: 0; translate: 0 14px; scale: .97; } }
+</style>
+
+<script>
+	import { captureUtmParams, getUtmValues, insertRow } from '../../scripts/leads';
+
+	const CURRICULUM_PDF = 'https://main-website-images.s3.ap-south-1.amazonaws.com/Cloud_devOps_curriculum.pdf';
+	const COOLDOWN_MS = 60 * 1000;
+	let lastSubmittedAt = 0;
+	let toastTimer: number | undefined;
+
+	captureUtmParams();
+
+	const modal = (kind: string) => document.getElementById(`lead-modal-${kind}`) as HTMLDialogElement | null;
+
+	document.addEventListener('click', (e) => {
+		const trigger = (e.target as Element | null)?.closest<HTMLElement>('[data-modal]');
+		if (!trigger) return;
+		e.preventDefault();
+		modal(trigger.dataset.modal!)?.showModal();
+	});
+
+	const toast = () => {
+		const el = document.getElementById('lead-toast')!;
+		el.hidden = false;
+		clearTimeout(toastTimer);
+		toastTimer = window.setTimeout(() => (el.hidden = true), 4000);
+	};
+
+	document.querySelectorAll<HTMLDialogElement>('dialog.lead-modal').forEach((dlg) => {
+		dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+		dlg.querySelector('[data-close]')?.addEventListener('click', () => dlg.close());
+	});
+
+	document.querySelectorAll<HTMLFormElement>('form[data-lead-modal-form]').forEach((form) => {
+		const dlg = form.closest('dialog')!;
+		const errorEl = form.querySelector<HTMLElement>('[data-error]')!;
+		const submit = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
+		const showError = (m: string) => { errorEl.textContent = m; errorEl.hidden = !m; };
+		const kind = form.dataset.kind;
+		let sending = false;
+
+		form.addEventListener('submit', async (e) => {
+			e.preventDefault();
+			if (sending) return;
+			const data = new FormData(form);
+			const name = String(data.get('name') || '').trim();
+			const email = String(data.get('email') || '').trim();
+			const phone = String(data.get('phone') || '').trim();
+			const education = String(data.get('education') || '');
+			const experience = String(data.get('experience') || '');
+
+			if (!name || !email || !phone || !education || !experience) return showError('Please fill all the fields correctly.');
+			if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return showError('Please enter a valid email address.');
+			if (!/^[1-9][0-9]{9}$/.test(phone)) return showError('Please enter a valid 10-digit mobile number.');
+			showError('');
+
+			// Submitted less than a minute ago: don't insert a duplicate lead, just confirm (counsellor form only).
+			if (kind === 'counsellor' && Date.now() - lastSubmittedAt < COOLDOWN_MS) {
+				dlg.close();
+				toast();
+				return;
+			}
+
+			sending = true;
+			submit.disabled = true;
+			const err = await insertRow(form.dataset.table!, { name, email, phone, education, experience, ...getUtmValues() });
+			sending = false;
+			submit.disabled = false;
+			if (err) return showError(err);
+
+			if (kind === 'counsellor') lastSubmittedAt = Date.now();
+			form.reset();
+			dlg.close();
+			toast();
+
+			if (kind === 'curriculum') {
+				const link = document.createElement('a');
+				link.href = CURRICULUM_PDF;
+				link.download = 'AWS_and_DevOps_AI_Curriculum.pdf';
+				link.target = '_blank'; // cross-origin: `download` is ignored, so don't navigate the page away
+				link.rel = 'noopener';
+				document.body.appendChild(link);
+				link.click();
+				link.remove();
+			}
+		});
+	});
+</script>

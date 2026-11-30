@@ -1,0 +1,27 @@
+---
+// Home page layout: BaseLayout plus the home design system. No Tailwind or external font requests.
+import '../styles/home.css';
+import BaseLayout from './BaseLayout.astro';
+import headFont from '@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-wght-normal.woff2?url';
+import bodyFont from '@fontsource-variable/plus-jakarta-sans/files/plus-jakarta-sans-latin-wght-normal.woff2?url';
+
+interface Props {
+	title: string;
+	description: string;
+}
+const props = Astro.props;
+---
+
+<BaseLayout {...props} themeColor="#14123a" bodyClass="home">
+	<Fragment slot="head">
+		<link rel="preload" href={headFont} as="font" type="font/woff2" crossorigin />
+		<link rel="preload" href={bodyFont} as="font" type="font/woff2" crossorigin />
+		<link rel="preload" as="image" href="/img/home/hero-720.webp" imagesrcset="/img/home/hero-440.webp 440w, /img/home/hero-720.webp 660w" imagesizes="(max-width: 959px) min(88vw, 420px), 470px" fetchpriority="high" />
+		<meta property="og:type" content="website" />
+		<script is:inline>document.documentElement.classList.add('js');</script>
+	</Fragment>
+	<slot />
+	<script>
+		import '../scripts/home';
+	</script>
+</BaseLayout>

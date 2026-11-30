@@ -1,0 +1,31 @@
+---
+// Phone/tablet action bar: appears once the hero buttons scroll away and hides while the enquiry form is on screen.
+import Icon from './Icon.astro';
+import { DEMO_HREF } from '../../data/home';
+---
+
+<div class="mbar" id="mbar" inert>
+	<a class="btn btn-line" href="#form" data-modal="counsellor"><Icon name="phone" /> Call back</a>
+	<a class="btn btn-hot" href={DEMO_HREF}><Icon name="play" /> Free Demo</a>
+</div>
+
+<style>
+	.mbar { position: fixed; inset: auto 0 0; z-index: 95; display: grid; grid-template-columns: 1fr 1.25fr; gap: 10px; padding: 10px 14px calc(10px + env(safe-area-inset-bottom)); background: #fff; border-top: 2px solid var(--ink); translate: 0 110%; transition: translate .28s ease; }
+	.mbar.show { translate: 0; }
+	.btn { min-height: 48px; padding: 8px 12px; }
+	@media (min-width: 1024px) { .mbar { display: none; } }
+</style>
+
+<script>
+	const bar = document.getElementById('mbar')!;
+	const seen = new Map<Element, boolean>();
+	const targets = [document.querySelector('#hero .cta'), document.getElementById('form')].filter(Boolean) as Element[];
+	const io = new IntersectionObserver((entries) => {
+		for (const e of entries) seen.set(e.target, e.isIntersecting || (e.target.id === 'form' && e.boundingClientRect.top < 0));
+		// Hidden while the hero buttons or the form are visible, and after the form (footer).
+		const hide = targets.some((t) => seen.get(t) ?? true);
+		bar.classList.toggle('show', !hide);
+		bar.inert = hide;
+	});
+	targets.forEach((t) => io.observe(t));
+</script>

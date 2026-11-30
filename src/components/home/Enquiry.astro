@@ -1,0 +1,157 @@
+---
+// The "call back from a Career Mentor" form. Inserts into Supabase `career_mentor`, same fields as before.
+import Icon from './Icon.astro';
+const education = [
+	['any_engineers', 'Any Engineers'], ['bca/b.sc', 'BCA / B.Sc'], ['mca/mtech/m.sc/mba', 'MCA / MTech / MSc / MBA'],
+	['diploma', 'Diploma'], ['other_degree', 'Other Degree'],
+];
+const experience = [
+	['it_working_professional', 'IT Working Professional'], ['non-it_working_professional', 'Non-IT Working Professional'],
+	['fresher-looking_for_job', 'Fresher Looking For Job'], ['student', 'Student'],
+];
+---
+
+<section class="enq" id="form" aria-labelledby="enq-heading">
+	<div class="wrap grid">
+		<div class="about rv">
+			<span class="tag">About MicroDegree</span>
+			<h2 id="enq-heading">IT Skilling Platform for <span>Karnataka</span></h2>
+			<p>Platform where you learn the most in-demand IT skills and improve your chances of landing a high-paying job.</p>
+			<ul>
+				{['Get trained by industry experts', 'Work on real world projects', 'Interview preparation', 'Placement Assistance'].map((t) => (
+					<li><span><Icon name="check" /></span>{t}</li>
+				))}
+			</ul>
+		</div>
+
+		<div class="box rv">
+			<div class="done" id="lead-done" hidden role="status">
+				<div class="tick"><Icon name="check" /></div>
+				<p class="big">Thanks for submitting</p>
+				<p>You have successfully submitted the form | For re-submitting <a href="/">Click here</a></p>
+			</div>
+
+			<form id="lead-form" novalidate>
+				<h3>Get a call back from a <span>Career Mentor</span></h3>
+				<label class="full"><span>Your name</span><input name="name" type="text" required autocomplete="name" placeholder="Your name" /></label>
+				<label><span>Mobile No</span><input name="phone" type="tel" inputmode="numeric" required pattern="[1-9][0-9]{9}" title="Please enter a 10 digit mobile no" autocomplete="tel" placeholder="10 digit number" /></label>
+				<label><span>Email</span><input name="email" type="email" required autocomplete="email" placeholder="you@email.com" /></label>
+				<label><span>Education</span>
+					<select name="education" required>
+						<option value="">Select Education</option>
+						{education.map(([v, t]) => <option value={v}>{t}</option>)}
+					</select>
+				</label>
+				<label><span>Experience</span>
+					<select name="experience" required>
+						<option value="">Select Experience</option>
+						{experience.map(([v, t]) => <option value={v}>{t}</option>)}
+					</select>
+				</label>
+				<p class="consent full">I authorise MicroDegree &amp; its representatives to contact me regarding courses, career guidance and placement assistance.</p>
+				<button class="btn btn-hot full" type="submit">Submit Request <Icon name="arrow" class="nudge" /></button>
+				<p class="err full" id="lead-err" role="alert" hidden></p>
+				<p class="legal full">By providing your contact details, you agree to our <a href="https://pages.microdegree.work/termsnconditions.html">Terms of Use</a> &amp; <a href="https://www.next.microdegree.work/privacy">Privacy Policy</a></p>
+			</form>
+		</div>
+	</div>
+</section>
+
+<style>
+	.enq { background: var(--violet); color: #fff; padding-block: var(--space); position: relative; overflow: hidden; isolation: isolate; }
+	.enq::before { content: ""; position: absolute; inset: 0; z-index: -1; background-image: radial-gradient(rgba(255, 255, 255, .22) 1.1px, transparent 1.2px); background-size: 24px 24px; }
+	.grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 520px); gap: clamp(36px, 6vw, 88px); align-items: center; }
+	.about { display: grid; gap: 20px; justify-items: start; }
+	.tag { padding: 5px 14px; border-radius: 99px; background: var(--yellow); color: var(--ink); font-size: .74rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; rotate: -3deg; }
+	h2 { font-size: clamp(2.2rem, 5vw, 3.8rem); }
+	h2 span { color: var(--yellow); }
+	.about p { color: #e6e0ff; font-size: 1.1rem; max-width: 46ch; }
+	.about ul { display: grid; gap: 12px; font-weight: 700; }
+	.about li { display: flex; align-items: center; gap: 12px; }
+	.about li span { width: 26px; height: 26px; display: grid; place-items: center; border-radius: 50%; background: #fff; color: var(--violet); font-size: .75rem; }
+
+	.box { position: relative; background: #fff; color: var(--ink); border: 2px solid var(--ink); border-radius: 30px; box-shadow: 12px 12px 0 var(--ink); padding: clamp(22px, 3.5vw, 36px); }
+	form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+	.full, h3 { grid-column: 1 / -1; }
+	h3 { font-size: 1.55rem; margin-bottom: 4px; }
+	h3 span { color: var(--pink); }
+	label { display: grid; gap: 5px; font-size: .8rem; font-weight: 800; }
+	input, select { width: 100%; height: 50px; padding: 0 14px; border-radius: 13px; border: 1.5px solid #d7d4ea; background: var(--paper); font-size: 1rem; font-weight: 500; outline: none; transition: border-color .2s, box-shadow .2s; }
+	input:focus, select:focus { border-color: var(--violet); box-shadow: 0 0 0 4px rgba(75, 27, 224, .14); background: #fff; }
+	input:user-invalid, select:user-invalid { border-color: #dc2626; }
+	input::placeholder { color: #8a88a6; }
+	.consent { font-size: .72rem; color: var(--muted); line-height: 1.5; }
+	.legal { font-size: .72rem; color: var(--muted); text-align: center; }
+	.legal a { text-decoration: underline; }
+	.err { color: #b91c1c; font-size: .88rem; font-weight: 700; text-align: center; }
+	.done { position: absolute; inset: 0; z-index: 5; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; gap: 12px; padding: 24px; border-radius: inherit; background: #fff; }
+	.done a { color: var(--pink); font-weight: 800; text-decoration: underline; }
+	.big { font-family: var(--head); font-size: 1.6rem; font-weight: 800; }
+	.tick { width: 68px; height: 68px; display: grid; place-items: center; border-radius: 50%; background: var(--mint); font-size: 1.7rem; animation: pop .4s ease; }
+	@keyframes pop { from { scale: .4; opacity: 0; } }
+
+	@media (max-width: 900px) {
+		.grid { grid-template-columns: minmax(0, 1fr); }
+		.about { justify-items: center; text-align: center; }
+		.about ul { justify-items: start; text-align: left; }
+		.box { margin-right: 6px; }
+	}
+	@media (max-width: 520px) { form { grid-template-columns: minmax(0, 1fr); } }
+</style>
+
+<script>
+	const form = document.getElementById('lead-form') as HTMLFormElement;
+	const done = document.getElementById('lead-done') as HTMLElement;
+	const err = document.getElementById('lead-err') as HTMLElement;
+
+	// First-touch UTM attribution, same keys the previous site used.
+	const utm = () => {
+		const out: Record<string, string> = {};
+		const params = new URLSearchParams(location.search);
+		for (const k of ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content']) {
+			try {
+				const v = params.get(k);
+				if (v && (k === 'utm_content' || !localStorage.getItem(k))) localStorage.setItem(k, v);
+				const stored = localStorage.getItem(k);
+				if (stored) out[k] = stored;
+			} catch { /* storage unavailable */ }
+		}
+		return out;
+	};
+
+	form.addEventListener('submit', async (e) => {
+		e.preventDefault();
+		if (!form.reportValidity()) return;
+
+		const url = import.meta.env.PUBLIC_SUPABASE_URL;
+		const key = import.meta.env.PUBLIC_SUPABASE_ANON_KEY;
+		err.hidden = true;
+		if (!url || !key) {
+			err.textContent = 'Form is not configured yet (set PUBLIC_SUPABASE_URL and PUBLIC_SUPABASE_ANON_KEY).';
+			err.hidden = false;
+			return;
+		}
+
+		const f = new FormData(form);
+		const btn = form.querySelector<HTMLButtonElement>('button[type=submit]')!;
+		btn.disabled = true;
+		try {
+			const res = await fetch(`${url}/rest/v1/career_mentor`, {
+				method: 'POST',
+				headers: { 'Content-Type': 'application/json', apikey: key, Authorization: `Bearer ${key}`, Prefer: 'return=minimal' },
+				body: JSON.stringify({
+					name: f.get('name'), email: f.get('email'), phone: f.get('phone'),
+					education: f.get('education'), experience: f.get('experience'), ...utm(),
+				}),
+			});
+			if (!res.ok) throw new Error(String(res.status));
+			form.reset();
+			done.hidden = false;
+		} catch {
+			err.textContent = 'Something went wrong. Please try again.';
+			err.hidden = false;
+		} finally {
+			btn.disabled = false;
+		}
+	});
+</script>

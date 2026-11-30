@@ -20,7 +20,7 @@ const { title, description, path, keywords, schema, noindex = false, bare = fals
 const canonical = `https://www.microdegree.work${path}`;
 ---
 
-<Layout title={title} description={description} canonical={canonical} preloadHero={false} robots={noindex ? 'noindex, nofollow' : 'index, follow'}>
+<Layout title={title} description={description} canonical={canonical} robots={noindex ? 'noindex, nofollow' : 'index, follow'}>
 	<Fragment slot="head">
 		{keywords && <meta name="keywords" content={keywords} />}
 		<meta name="author" content="MicroDegree" />

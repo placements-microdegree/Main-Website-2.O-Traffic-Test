@@ -1,0 +1,180 @@
+---
+import Icon from './Icon.astro';
+import { communityPhotos, shorts } from '../../data/home';
+---
+
+<section class="sec community" aria-labelledby="community-events-heading">
+	<div class="wrap">
+		<div class="head rv">
+			<span class="eyebrow"><Icon name="users" /> Meet your people</span>
+			<h2 id="community-events-heading">Community &amp; Events</h2>
+			<a class="brand" href="https://techharate.in" target="_blank" rel="noreferrer" aria-label="Visit Tech Harate website">
+				<span class="a">Tech.</span><span class="b" lang="kn">ಹರಟೆ</span><span class="b" aria-hidden="true">→</span>
+			</a>
+			<p>Building Karnataka's largest tech community.</p>
+		</div>
+
+		<div class="tabs" role="tablist" aria-label="Community media">
+			<button type="button" role="tab" id="com-tab-photos" aria-controls="tab-photos" aria-selected="true" data-tab="photos">Photos</button>
+			<button type="button" role="tab" id="com-tab-shorts" aria-controls="tab-shorts" aria-selected="false" data-tab="shorts">Highlights</button>
+		</div>
+	</div>
+
+	<div id="tab-photos" role="tabpanel" aria-labelledby="com-tab-photos">
+		<div class="marq">
+			<div class="marq-track" style="--dur:75s">
+				{[0, 1].map((c) => communityPhotos.map((alt, i) => (
+					<button type="button" class="ph" data-src={`/img/th/Im${i + 1}.webp`} data-alt={alt} aria-label={`View photo: ${alt}`} aria-hidden={c ? 'true' : undefined} tabindex={c ? -1 : undefined}>
+						<img src={`/img/home/th-${i + 1}.webp`} alt="" width="520" height="390" loading="lazy" decoding="async" />
+					</button>
+				)))}
+			</div>
+		</div>
+	</div>
+
+	<div id="tab-shorts" role="tabpanel" aria-labelledby="com-tab-shorts" class="wrap" hidden>
+		<div class="shorts">
+			{shorts.map((id, i) => (
+				<button type="button" class="sh" data-video={id} data-alt={`Tech Harate highlights — YouTube Short ${i + 1}`} aria-label={`Play Tech Harate highlight ${i + 1}`}>
+					<img src={`/img/home/yt-${id}.webp`} alt="" width="270" height="480" loading="lazy" decoding="async" />
+					<span class="tag">Shorts</span>
+					<span class="play"><Icon name="play" /></span>
+				</button>
+			))}
+		</div>
+	</div>
+
+	<div class="wrap">
+		<p class="note">Monthly offline events in Bengaluru and Mangaluru. Free and open community where Kannada IT professionals learn, build, grow and unlock better opportunities.</p>
+		<div class="actions">
+			<a class="btn btn-line" href="https://t.me/microdegreekannada" target="_blank" rel="noopener noreferrer"><Icon name="telegram" /> Join the community</a>
+		</div>
+	</div>
+
+	<dialog class="lb" id="lb" aria-label="Media viewer">
+		<button type="button" class="x" aria-label="Close"><Icon name="close" /></button>
+		<div class="stage" id="lb-stage"></div>
+	</dialog>
+</section>
+
+<style>
+	.brand { display: inline-flex; align-items: baseline; gap: 8px; font-family: var(--head), var(--kn); font-size: clamp(1.6rem, 3.4vw, 2.3rem); font-weight: 800; line-height: 1.3; }
+	.brand .a { color: #000092; } .brand .b { color: #d63c00; }
+	.tabs { display: flex; width: 280px; margin: -20px auto 32px; padding: 5px; border-radius: 99px; background: #fff; border: 2px solid var(--ink); }
+	.tabs button { flex: 1; padding: 9px 0; border: 0; border-radius: 99px; background: none; font-weight: 800; font-size: .9rem; color: var(--muted); }
+	.tabs button[aria-selected="true"] { background: var(--ink); color: #fff; }
+
+	.marq-track { padding-block: 10px; }
+	.ph { flex: none; width: clamp(220px, 28vw, 340px); aspect-ratio: 4 / 3; margin-right: 18px; padding: 0; border: 0; border-radius: 22px; overflow: hidden; background: var(--tint); transition: rotate .25s, scale .25s; }
+	.ph:hover { rotate: -1.5deg; scale: 1.03; }
+	.ph img { width: 100%; height: 100%; object-fit: cover; }
+
+	.shorts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; max-width: 940px; margin-inline: auto; }
+	.sh { position: relative; aspect-ratio: 9 / 16; padding: 0; border: 0; border-radius: 22px; overflow: hidden; background: #000; transition: translate .3s; }
+	.sh:hover { translate: 0 -6px; }
+	.sh img { width: 100%; height: 100%; object-fit: cover; opacity: .9; }
+	.sh :global(.pv) { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; pointer-events: none; opacity: 0; transition: opacity .12s; }
+	.sh :global(.pv.ready) { opacity: 1; }
+	.sh.live .play, .sh.live .tag { opacity: 0; }
+	.tag { position: absolute; top: 12px; left: 12px; padding: 3px 10px; border-radius: 99px; background: rgba(0, 0, 0, .55); color: #fff; font-size: .65rem; font-weight: 800; text-transform: uppercase; }
+	.play { position: absolute; left: 50%; top: 50%; translate: -50% -50%; width: 54px; height: 54px; display: grid; place-items: center; border-radius: 50%; background: var(--pink); color: #fff; }
+
+	.note { max-width: 760px; margin: 36px auto 24px; text-align: center; color: var(--muted); font-size: 1.05rem; }
+
+	.lb { padding: 0; border: 0; background: transparent; max-width: 94vw; max-height: 94dvh; overflow: visible; }
+	.lb::backdrop { background: rgba(10, 8, 30, .9); }
+	.x { position: fixed; top: 16px; right: 16px; width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; border: 0; background: rgba(255, 255, 255, .18); color: #fff; font-size: 1.2rem; }
+	.stage :global(img) { max-height: 85dvh; max-width: 94vw; border-radius: 22px; }
+	.stage :global(iframe) { display: block; height: min(80dvh, 160vw); aspect-ratio: 9 / 16; border: 0; border-radius: 22px; }
+
+	@media (max-width: 760px) { .shorts { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; } }
+</style>
+
+<script>
+	const q = <T extends Element>(s: string) => document.querySelector<T>(s)!;
+	const photos = q<HTMLElement>('#tab-photos'), shorts = q<HTMLElement>('#tab-shorts');
+	const tabs = document.querySelectorAll<HTMLButtonElement>('.community [role="tab"]');
+	tabs.forEach((b) => b.addEventListener('click', () => {
+		const isPhotos = b.dataset.tab === 'photos';
+		photos.hidden = !isPhotos;
+		shorts.hidden = isPhotos;
+		tabs.forEach((o) => o.setAttribute('aria-selected', String(o === b)));
+	}));
+
+	const lb = q<HTMLDialogElement>('#lb'), stage = q<HTMLElement>('#lb-stage');
+	const open = (node: HTMLElement) => { stage.replaceChildren(node); lb.showModal(); document.body.style.overflow = 'hidden'; };
+	lb.addEventListener('close', () => { stage.replaceChildren(); document.body.style.overflow = ''; });
+	lb.addEventListener('click', (e) => { if (e.target === lb || (e.target as HTMLElement).closest('.x')) lb.close(); });
+
+	document.querySelectorAll<HTMLElement>('.ph').forEach((el) => el.addEventListener('click', () => {
+		const img = new Image();
+		img.src = el.dataset.src!; img.alt = el.dataset.alt!;
+		open(img);
+	}));
+
+	// Desktop hover: preview plays inside the card. Players are created (paused, hidden) as soon as the Highlights tab opens,
+	// so hovering only sends play/pause and starts instantly. The click still opens the full lightbox.
+	if (matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)').matches) {
+		type State = { f: HTMLIFrameElement; el: HTMLElement; loaded: boolean; want: boolean; playing: boolean };
+		const cards = Array.from(document.querySelectorAll<HTMLElement>('.sh'));
+		const cmd = (f: HTMLIFrameElement, func: string) => f.contentWindow?.postMessage(JSON.stringify({ event: 'command', func, args: [] }), '*');
+		const frames = new Map<HTMLElement, State>();
+		const sync = (st: State) => {
+			const on = st.want && st.playing;
+			st.f.classList.toggle('ready', on);
+			st.el.classList.toggle('live', on);
+		};
+		const build = (el: HTMLElement) => {
+			if (frames.has(el)) return frames.get(el)!;
+			const id = el.dataset.video!;
+			const f = document.createElement('iframe');
+			const st: State = { f, el, loaded: false, want: false, playing: false };
+			f.className = 'pv';
+			f.tabIndex = -1;
+			f.setAttribute('aria-hidden', 'true');
+			f.allow = 'autoplay; encrypted-media';
+			f.src = `https://www.youtube.com/embed/${id}?enablejsapi=1&mute=1&controls=0&loop=1&playlist=${id}&playsinline=1&modestbranding=1&rel=0&disablekb=1`;
+			f.addEventListener('load', () => {
+				st.loaded = true;
+				f.contentWindow?.postMessage(JSON.stringify({ event: 'listening', id: 1, channel: 'widget' }), '*');
+				if (st.want) cmd(f, 'playVideo');
+			});
+			el.appendChild(f);
+			frames.set(el, st);
+			return st;
+		};
+		// Reveal the player only once it reports it is really playing, so the card never flashes black.
+		window.addEventListener('message', (e) => {
+			if (!/youtube\.com$/.test(e.origin)) return;
+			let d: any; try { d = JSON.parse(e.data); } catch { return; }
+			const state = d.event === 'onStateChange' ? d.info : d.info?.playerState;
+			if (state === undefined) return;
+			for (const st of frames.values()) if (st.f.contentWindow === e.source) { st.playing = state === 1; sync(st); }
+		});
+		q('[data-tab="shorts"]').addEventListener('click', () => cards.forEach(build), { once: true });
+		cards.forEach((el) => {
+			el.addEventListener('mouseenter', () => {
+				const st = build(el);
+				st.want = true;
+				if (st.loaded) cmd(st.f, 'playVideo');
+				sync(st);
+			});
+			el.addEventListener('mouseleave', () => {
+				const st = frames.get(el);
+				if (!st) return;
+				st.want = false;
+				if (st.loaded) cmd(st.f, 'pauseVideo');
+				sync(st);
+			});
+		});
+	}
+
+	document.querySelectorAll<HTMLElement>('.sh').forEach((el) => el.addEventListener('click', () => {
+		const f = document.createElement('iframe');
+		f.src = `https://www.youtube.com/embed/${el.dataset.video}?autoplay=1&mute=1&playsinline=1`;
+		f.title = el.dataset.alt!;
+		f.allow = 'autoplay; encrypted-media; fullscreen';
+		f.allowFullscreen = true;
+		open(f);
+	}));
+</script>

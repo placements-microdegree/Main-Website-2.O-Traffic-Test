@@ -1,0 +1,105 @@
+---
+import Icon from './Icon.astro';
+import { highlights } from '../../data/home';
+---
+
+<section class="sec why" aria-labelledby="why-heading">
+	<div class="wrap">
+		<div class="head rv">
+			<span class="eyebrow"><Icon name="star" /> The difference</span>
+			<h2 id="why-heading">Why Choose MicroDegree</h2>
+			<p>A Kannadiga-first approach, built around doing the work and not just watching it.</p>
+		</div>
+
+		<div class="bento">
+			<article class="t t-kn rv">
+				<span class="kn-big" lang="kn" aria-hidden="true">ಕಲಿ</span>
+				<h3>Learn 10x faster in Kannada</h3>
+				<p>Our Kannadiga-first approach is about one thing: making Kannadigas global tech talent. Concepts click when they are explained in your language.</p>
+			</article>
+			<article class="t t-proj rv" style="--d:80ms">
+				<span class="num">20+</span>
+				<h3>Real-world capstone projects</h3>
+				<p>Build them yourself, then talk about them in interviews.</p>
+			</article>
+			<article class="t t-exp rv" style="--d:160ms">
+				<span class="num">5+ <small>yrs</small></span>
+				<h3>Work experience you can showcase</h3>
+				<p>In Cloud &amp; DevOps, backed by project work.</p>
+			</article>
+			<article class="t t-mentor rv">
+				<span class="ic"><Icon name="userCheck" /></span>
+				<div>
+					<h3>Trained directly by industry experts</h3>
+					<p>From Google, Flipkart, Walmart &amp; more.</p>
+				</div>
+			</article>
+			<article class="t t-flex rv" style="--d:80ms">
+				<span class="ic"><Icon name="rotate" /></span>
+				<div>
+					<h3>Change batches for up to 1 year</h3>
+					<p>Work got busy? Switch to a batch that fits.</p>
+				</div>
+			</article>
+		</div>
+
+		<div class="hl">
+			<h3 class="rv">Program Highlights</h3>
+			<ul>
+				{highlights.map((h, i) => (
+					<li class="rv" style={`--d:${(i % 3) * 60}ms`}><span><Icon name={h.icon} /></span>{h.text}</li>
+				))}
+			</ul>
+		</div>
+
+		<div class="actions">
+			<a class="btn btn-hot" href="/awsdevops">Start Learning Today <Icon name="arrow" class="nudge" /></a>
+			<a class="btn btn-line" href="#form" data-modal="counsellor"><Icon name="phone" /> Talk to our Career Counsellor</a>
+		</div>
+	</div>
+</section>
+
+<style>
+	.bento { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 18px; }
+	.t { border-radius: 28px; padding: clamp(24px, 3vw, 34px); border: 2px solid var(--ink); display: grid; gap: 10px; align-content: end; position: relative; overflow: hidden; }
+	.t h3 { font-size: clamp(1.2rem, 1.9vw, 1.5rem); }
+	.t p { font-size: .95rem; }
+	.t-kn { grid-column: span 6; grid-row: span 1; background: var(--violet); color: #fff; min-height: 340px; }
+	.t-kn h3 { font-size: clamp(1.7rem, 3.2vw, 2.5rem); max-width: 14ch; }
+	.t-kn p { color: #e8e2ff; max-width: 46ch; }
+	.kn-big { position: absolute; right: 14px; top: -6px; font-family: var(--kn); font-size: clamp(4.5rem, 8vw, 6.5rem); line-height: 1.35; font-weight: 800; color: var(--yellow); rotate: 8deg; opacity: .95; }
+	.t-proj { grid-column: span 3; background: var(--yellow); }
+	.t-exp { grid-column: span 3; background: var(--peach); }
+	.num { font-family: var(--head); font-size: clamp(3.4rem, 7vw, 5.4rem); font-weight: 800; letter-spacing: -.05em; line-height: .95; margin-bottom: auto; }
+	.num small { font-size: .36em; letter-spacing: -.01em; }
+	.t-mentor, .t-flex { grid-column: span 6; grid-template-columns: auto 1fr; align-items: center; align-content: center; gap: 18px; background: #fff; }
+	.t-flex { background: var(--mint); }
+	.ic { width: 56px; height: 56px; display: grid; place-items: center; border-radius: 18px; background: var(--ink); color: #fff; font-size: 1.35rem; rotate: -5deg; }
+
+	.hl { margin-block: clamp(44px, 6vw, 72px) 40px; }
+	.hl h3 { text-align: center; font-size: clamp(1.4rem, 2.6vw, 1.9rem); margin-bottom: 26px; }
+	.hl ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+	.hl li { display: flex; align-items: center; gap: 14px; padding: 16px 18px; background: #fff; border: 1px solid var(--line); border-radius: 18px; font-weight: 650; font-size: .93rem; line-height: 1.45; }
+	.hl span { flex: none; width: 42px; height: 42px; display: grid; place-items: center; border-radius: 13px; background: var(--lav); color: var(--violet); font-size: 1.05rem; }
+	.hl li:nth-child(3n + 2) span { background: var(--peach); color: var(--pink); }
+	.hl li:nth-child(3n) span { background: var(--mint); color: #08663a; }
+
+	@media (max-width: 960px) {
+		.t-kn, .t-mentor, .t-flex { grid-column: 1 / -1; }
+		.t-proj, .t-exp { grid-column: span 6; min-height: 230px; }
+		.hl ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+	}
+	@media (max-width: 620px) {
+		.bento { gap: 12px; }
+		.t { border-radius: 22px; padding: 20px; }
+		.t-kn { min-height: 300px; }
+		.kn-big { font-size: 4.4rem; }
+		.t-proj, .t-exp { min-height: 200px; padding: 18px 16px; }
+		.t-proj h3, .t-exp h3 { font-size: 1.02rem; }
+		.t-proj p, .t-exp p { font-size: .82rem; }
+		.ic { width: 48px; height: 48px; font-size: 1.15rem; }
+		.hl ul { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+		.hl li { flex-direction: column; align-items: flex-start; gap: 10px; padding: 14px 12px; font-size: .8rem; }
+		.hl li:last-child:nth-child(odd) { grid-column: 1 / -1; flex-direction: row; align-items: center; }
+	}
+</style>

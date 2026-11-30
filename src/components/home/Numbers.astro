@@ -1,0 +1,44 @@
+---
+import Icon from './Icon.astro';
+import { stats } from '../../data/home';
+const fmt = new Intl.NumberFormat('en-IN');
+---
+
+<section class="numbers" aria-labelledby="numbers-heading">
+	<div class="wrap">
+		<h2 id="numbers-heading" class="rv"><img src="/img/misc/Karnatakaflag.png" alt="Karnataka flag" width="53" height="45" loading="lazy" /> <span><span lang="kn">ಕನ್ನಡದ</span> No.1 Tech-Skilling Platform</span></h2>
+		<dl>
+			{stats.map((s, i) => (
+				<div class="rv" style={`--d:${i * 70}ms`}>
+					<dt><Icon name={s.icon} /> {s.label}</dt>
+					{/* The final value is in the HTML (no-JS and search engines); the script replays the count-up. */}
+					<dd><span data-countup={s.end}>{fmt.format(s.end)}</span>+</dd>
+				</div>
+			))}
+		</dl>
+		<div class="mission rv">
+			<p><Icon name="medal" /> Our Mission: <strong>Skill 5 lakh learners by 2027</strong></p>
+			<a class="btn btn-ink" href="#courses">Explore Courses <Icon name="arrow" class="nudge" /></a>
+		</div>
+	</div>
+</section>
+
+<style>
+	.numbers { background: var(--yellow); border-block: 2px solid var(--ink); padding-block: clamp(48px, 6vw, 80px); }
+	h2 { display: flex; justify-content: center; align-items: center; gap: 14px; text-align: center; font-size: clamp(1.5rem, 3.4vw, 2.5rem); margin-bottom: clamp(28px, 4vw, 44px); }
+	h2 img { width: auto; height: 1.2em; flex: none; }
+	dl { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+	dl > div { display: flex; flex-direction: column-reverse; align-items: center; gap: 6px; padding: 26px 12px; background: #fff; border: 2px solid var(--ink); border-radius: 22px; box-shadow: 5px 5px 0 var(--ink); }
+	dd { font-family: var(--head); font-size: clamp(1.8rem, 4vw, 3rem); font-weight: 800; letter-spacing: -.035em; line-height: 1; font-variant-numeric: tabular-nums; }
+	dt { display: flex; align-items: center; gap: 8px; font-size: .84rem; font-weight: 700; color: var(--muted); text-align: center; line-height: 1.35; }
+	dt :global(svg) { color: var(--violet); }
+	.mission { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 18px 32px; margin-top: clamp(32px, 4vw, 48px); text-align: center; }
+	.mission p { font-size: 1.1rem; }
+	.mission p :global(svg) { vertical-align: -.15em; margin-right: 6px; }
+	@media (max-width: 760px) {
+		dl { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+		dl > div { padding: 20px 8px; }
+		dt { font-size: .74rem; }
+	}
+	@media (max-width: 560px) { .mission .btn { width: 100%; } }
+</style>

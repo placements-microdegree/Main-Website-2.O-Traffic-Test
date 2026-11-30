@@ -1,0 +1,77 @@
+---
+import Icon from './Icon.astro';
+import { DEMO_HREF, googleReviews, linkedinReviews, linkedinCerts } from '../../data/home';
+
+const google = googleReviews.map((r) => ({ ...r, kind: 'google' as const }));
+// A learner certificate follows each LinkedIn post.
+const linkedin = linkedinReviews.flatMap((r, i) => [
+	{ ...r, kind: 'linkedin' as const },
+	{ kind: 'cert' as const, label: linkedinCerts[i], src: `/img/home/li-cert-${i + 1}.webp` },
+]);
+const rows = [
+	{ items: google, reverse: false, dur: '60s' },
+	{ items: linkedin, reverse: true, dur: '90s' },
+];
+---
+
+<section class="sec sec-tint reviews" id="reviews" aria-labelledby="learner-review-heading">
+	<div class="wrap">
+		<div class="head rv">
+			<span class="eyebrow"><Icon name="star" /> 4.7 on Google Reviews</span>
+			<h2 id="learner-review-heading">Learner Success Stories</h2>
+			<p>Real reviews and certificates shared by learners. Tap a card to open the original post.</p>
+		</div>
+	</div>
+
+	{rows.map((row) => (
+		<div class="marq">
+			<div class:list={['marq-track', { rev: row.reverse }]} style={`--dur:${row.dur}`}>
+				{[0, 1].map((copy) => row.items.map((it) =>
+					it.kind === 'cert' ? (
+						<figure class="card cert" aria-hidden={copy ? 'true' : undefined}>
+							<img src={it.src} alt={copy ? '' : it.label} width="520" height="480" loading="lazy" decoding="async" />
+						</figure>
+					) : (
+						<a class="card rev-card" href={it.href} target="_blank" rel="noreferrer" aria-hidden={copy ? 'true' : undefined} tabindex={copy ? -1 : undefined}>
+							<span class="top">
+								<span class="av" aria-hidden="true">{it.name[0]}</span>
+								<span class="who">
+									<b>{it.name}</b>
+									{it.kind === 'google' ? <span class="stars">★★★★★</span> : <small>via LinkedIn</small>}
+								</span>
+								<span class:list={['src', it.kind]}><Icon name={it.kind} /></span>
+							</span>
+							<span class="text">{it.text}</span>
+						</a>
+					)
+				))}
+			</div>
+		</div>
+	))}
+
+	<div class="actions foot">
+		<a class="btn btn-hot" href={DEMO_HREF}>Start your own story <Icon name="arrow" class="nudge" /></a>
+	</div>
+</section>
+
+<style>
+	.marq + .marq { margin-top: 8px; }
+	.marq-track { padding-block: 8px; }
+	.rev-card, .cert { flex: none; width: min(360px, 80vw); margin-right: 18px; }
+	.rev-card { display: flex; flex-direction: column; gap: 14px; padding: 22px; transition: border-color .2s, box-shadow .2s; }
+	.rev-card:hover { border-color: var(--ink); box-shadow: 5px 5px 0 var(--ink); }
+	.top { display: flex; align-items: center; gap: 12px; }
+	.av { flex: none; width: 42px; height: 42px; display: grid; place-items: center; border-radius: 50%; background: var(--lav); color: var(--violet); font-family: var(--head); font-weight: 800; }
+	.rev-card:nth-child(even) .av { background: var(--peach); color: var(--pink); }
+	.who { display: grid; line-height: 1.35; }
+	.who b { font-size: .95rem; }
+	.who small { font-size: .74rem; color: var(--muted); }
+	.stars { color: #e79a00; letter-spacing: 2px; font-size: .82rem; }
+	.src { margin-left: auto; width: 34px; height: 34px; display: grid; place-items: center; border-radius: 50%; background: var(--tint); color: #0a66c2; flex: none; }
+	.src.google { color: var(--navy); }
+	.text { font-size: .9rem; color: var(--muted); display: -webkit-box; -webkit-line-clamp: 5; line-clamp: 5; -webkit-box-orient: vertical; overflow: hidden; }
+	.cert { aspect-ratio: 13 / 12; overflow: hidden; }
+	.cert img { width: 100%; height: 100%; object-fit: contain; }
+	.rev .cert, .rev .rev-card { width: min(300px, 76vw); }
+	.foot { margin-top: 36px; padding-inline: var(--gut); }
+</style>

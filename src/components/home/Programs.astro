@@ -1,0 +1,88 @@
+---
+import Icon from './Icon.astro';
+import { ELEARNING_HREF, programs } from '../../data/home';
+---
+
+<section class="sec sec-tint" id="courses" aria-labelledby="courses-heading">
+	<div class="wrap">
+		<div class="head rv">
+			<span class="eyebrow"><Icon name="cap" /> Live programs</span>
+			<h2 id="courses-heading">Our Cloud Programs</h2>
+			<p>Pick your track. Both are taught live in Kannada by industry experts.</p>
+		</div>
+
+		<div class="grid">
+			{programs.map((p, i) => (
+				<article class:list={['prog rv', p.tone]} style={`--d:${i * 90}ms`}>
+					<a class="media" href={p.href} tabindex="-1" aria-hidden="true">
+						<img src={p.img} alt="" width="720" height="405" loading="lazy" decoding="async" />
+					</a>
+					<span class="dur"><Icon name="calendar" /> {p.duration}</span>
+					<div class="body">
+						<h3><a href={p.href}>{p.title}</a></h3>
+						<p>{p.desc}</p>
+						<ul class="pts">{p.points.map((t) => <li><span><Icon name="check" /></span>{t}</li>)}</ul>
+						<ul class="tags" aria-label="Topics">{p.tags.map((t) => <li class="chip">{t}</li>)}</ul>
+						<div class="btns">
+							<a class="btn btn-ink" href={p.href} aria-label={`Know more about the ${p.title}`}>Know More <Icon name="arrow" class="nudge" /></a>
+							<a class="btn btn-line" href={p.demo}><Icon name="play" /> Free Demo</a>
+						</div>
+						{p.curriculum
+							? <a class="extra" href="#form" data-modal="curriculum"><Icon name="download" /> Download Curriculum</a>
+							: <a class="extra" href="#form" data-modal="counsellor"><Icon name="phone" /> Talk to Career Counsellor</a>}
+					</div>
+				</article>
+			))}
+		</div>
+
+		<article class="self rv">
+			<div class="self-copy">
+				<span class="chip">Self-paced</span>
+				<h3>MicroDegree E-Learning</h3>
+				<p>Practise Cloud, DevOps, Kubernetes, Agentic AI, GenAI &amp; more through self-paced courses designed for IT professionals.</p>
+				<a class="btn btn-hot" href={ELEARNING_HREF} target="_blank" rel="noopener noreferrer">Enroll Now @ ₹399 <Icon name="arrow" class="nudge" /></a>
+			</div>
+			<a class="self-art" href={ELEARNING_HREF} target="_blank" rel="noopener noreferrer" aria-label="MicroDegree E-Learning programme">
+				<img src="/img/home/elearning.webp" alt="Learn Tech 10X faster in Kannada, become a global tech talent" width="960" height="434" loading="lazy" decoding="async" />
+			</a>
+		</article>
+	</div>
+</section>
+
+<style>
+	.grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(20px, 3vw, 32px); }
+	.prog { position: relative; display: flex; flex-direction: column; background: #fff; border: 2px solid var(--ink); border-radius: 28px; overflow: hidden; --accent: var(--violet); }
+	.prog.pink { --accent: var(--pink); }
+	.js .prog.rv.in { transition: opacity .6s, transform .25s, box-shadow .25s; }
+	.prog.rv.in:hover, .prog:hover { transform: translate(-4px, -4px); box-shadow: 10px 10px 0 var(--accent); }
+	.media { display: block; aspect-ratio: 16 / 8; overflow: hidden; border-bottom: 2px solid var(--ink); }
+	.media img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s; }
+	.prog:hover .media img { transform: scale(1.05); }
+	.dur { position: absolute; top: 14px; left: 14px; display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: 99px; background: var(--yellow); border: 2px solid var(--ink); font-size: .78rem; font-weight: 800; }
+	.body { flex: 1; display: flex; flex-direction: column; gap: 14px; padding: clamp(20px, 3vw, 32px); }
+	h3 { font-size: clamp(1.35rem, 2.2vw, 1.75rem); }
+	h3 a:hover { color: var(--accent); }
+	.body > p { color: var(--muted); }
+	.pts { display: grid; gap: 8px; font-weight: 650; font-size: .95rem; }
+	.pts li { display: flex; align-items: center; gap: 10px; }
+	.pts span { width: 22px; height: 22px; display: grid; place-items: center; border-radius: 50%; background: var(--mint); font-size: .68rem; flex: none; }
+	.tags { display: flex; flex-wrap: wrap; gap: 8px; }
+	.btns { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: auto; padding-top: 8px; }
+	.btns .btn { padding-inline: 12px; }
+	.extra { align-self: center; display: inline-flex; align-items: center; gap: 8px; font-size: .88rem; font-weight: 800; color: var(--violet); padding: 4px 8px; }
+	.extra:hover { text-decoration: underline; }
+
+	.self { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); align-items: center; margin-top: clamp(20px, 3vw, 32px); background: #fff; border: 1px solid var(--line); border-radius: 28px; overflow: hidden; box-shadow: var(--shadow); }
+	.self-copy { display: grid; gap: 12px; justify-items: start; padding: clamp(22px, 3.5vw, 40px); }
+	.self-copy p { color: var(--muted); }
+	.self-copy .btn { margin-top: 6px; }
+	.self-art { align-self: stretch; display: block; min-height: 220px; position: relative; }
+	.self-art img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+
+	@media (max-width: 860px) {
+		.grid, .self { grid-template-columns: minmax(0, 1fr); }
+		.self-art { order: -1; min-height: 0; aspect-ratio: 960 / 434; }
+		.self-copy .btn { justify-self: stretch; }
+	}
+	@media (max-width: 359px) { .btns { grid-template-columns: 1fr; } }
+</style>

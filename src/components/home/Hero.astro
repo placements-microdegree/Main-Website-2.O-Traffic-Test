@@ -1,0 +1,153 @@
+---
+import Icon from './Icon.astro';
+import { DEMO_HREF, ELEARNING_HREF, skills, trainerLogos } from '../../data/home';
+---
+
+<section id="hero" class="hero">
+	<div class="wrap grid">
+		<div class="copy">
+			<h1>
+				<span class="kicker"><img src="/img/misc/Karnatakaflag.png" alt="" width="53" height="45" /> Kannada's No.1 Tech Skilling Platform</span>
+				<span class="big">Become a <span class="grad">Cloud&nbsp;&amp;&nbsp;AI</span> engineer, in <span class="kn" lang="kn">ಕನ್ನಡ</span></span>
+			</h1>
+			<p class="sub">Master Cloud, DevOps &amp; GenAI in live, instructor-led classes and transition into <strong class="mark">4X salary roles</strong>.</p>
+
+			<div class="cta">
+				<a class="btn btn-hot" href={DEMO_HREF}><Icon name="play" /> Join Free Demo Session</a>
+				<a class="btn btn-line" href="#form" data-modal="curriculum"><Icon name="download" /> Download Curriculum</a>
+			</div>
+			<p class="alt">Prefer self-paced? <a href={ELEARNING_HREF} target="_blank" rel="noopener noreferrer">E-Learning at ₹399 <Icon name="arrow" /></a></p>
+
+			<ul class="proof">
+				<li><b>4.7 <span class="stars" aria-hidden="true">★★★★★</span></b><span>Google Reviews</span></li>
+				<li><b>1 Lakh+</b><span>Active learners</span></li>
+				<li><b>Elevate 2020</b><span>Govt. of Karnataka winner</span></li>
+			</ul>
+		</div>
+
+		<div class="art">
+			<div class="frame">
+				<img
+					src="/img/home/hero-720.webp"
+					srcset="/img/home/hero-440.webp 440w, /img/home/hero-720.webp 660w"
+					sizes="(max-width: 959px) min(88vw, 420px), 470px"
+					width="660" height="720" fetchpriority="high" decoding="async"
+					alt="A MicroDegree learner in front of the map of Karnataka and its landmarks"
+				/>
+			</div>
+			<div class="sticker s1"><span class="live"></span><div><b>Live classes</b><small>Morning &amp; evening batches</small></div></div>
+			<div class="sticker s2"><span class="emoji" aria-hidden="true">🛠️</span><div><b>20+ projects</b><small>Real-world capstones</small></div></div>
+			<div class="term" aria-hidden="true">
+				<span class="dots"><i></i><i></i><i></i></span>
+				<code><em>$</em> kubectl get career</code>
+				<code class="ok">cloud-engineer &nbsp;Running ✓</code>
+			</div>
+		</div>
+	</div>
+</section>
+
+<div class="band-clip">
+<div class="band">
+	<div class="marq">
+		<div class="marq-track" style="--dur:34s">
+			{[0, 1].map((copy) => (
+				<ul aria-hidden={copy ? 'true' : undefined} aria-label={copy ? undefined : 'Skills covered'}>
+					{skills.map((s) => <li>{s}<span aria-hidden="true">✦</span></li>)}
+				</ul>
+			))}
+		</div>
+	</div>
+</div>
+</div>
+
+<section class="trainers" aria-labelledby="trainers-heading">
+	<div class="wrap"><h2 id="trainers-heading">Our expert trainers are from</h2></div>
+	<div class="marq">
+		<div class="marq-track" style="--dur:32s">
+			{[0, 1].map((copy) => trainerLogos.map(([f, n]) => (
+				<div class="logo" aria-hidden={copy ? 'true' : undefined}><img src={`/img/home/logo-${f}.webp`} alt={copy ? '' : `${n} company logo`} width="256" height="83" loading="lazy" decoding="async" /></div>
+			)))}
+		</div>
+	</div>
+</section>
+
+<style>
+	.hero { position: relative; overflow: hidden; padding-block: clamp(28px, 5vw, 72px) clamp(48px, 6vw, 88px); }
+	.hero::before { content: ""; position: absolute; inset: 0; z-index: -1; background-image: radial-gradient(rgba(20, 18, 58, .13) 1.1px, transparent 1.2px); background-size: 22px 22px; -webkit-mask-image: linear-gradient(180deg, #000, transparent 85%); mask-image: linear-gradient(180deg, #000, transparent 85%); }
+	.hero { isolation: isolate; }
+	.grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: clamp(32px, 5vw, 72px); align-items: center; }
+	h1 { display: grid; gap: 18px; justify-items: start; }
+	.kicker { display: inline-flex; align-items: center; gap: 10px; padding: 7px 16px 7px 10px; border-radius: 99px; background: #fff; border: 1.5px solid var(--ink); box-shadow: 3px 3px 0 var(--ink); font-family: 'Jakarta', 'Jakarta Fallback', sans-serif; font-size: .82rem; font-weight: 800; letter-spacing: 0; line-height: 1.35; }
+	.kicker img { width: 26px; height: 22px; object-fit: contain; flex: none; }
+	.big { font-size: clamp(2.45rem, 6.1vw, 4.6rem); font-weight: 780; line-height: 1.04; letter-spacing: -.035em; }
+	.kn { position: relative; display: inline-block; font-family: var(--kn); font-weight: 800; letter-spacing: 0; line-height: 1.2; padding-inline: .14em; z-index: 0; }
+	.kn::before { content: ""; position: absolute; inset: .08em -.02em .04em; z-index: -1; background: var(--yellow); border-radius: .22em; rotate: -2.5deg; }
+	.sub { margin-top: 20px; font-size: clamp(1.05rem, 1.6vw, 1.25rem); color: var(--muted); max-width: 52ch; }
+	.sub strong { color: var(--ink); font-weight: 800; }
+	.cta { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 30px; }
+	.alt { margin-top: 16px; font-size: .92rem; color: var(--muted); }
+	.alt a { display: inline-flex; align-items: center; gap: 6px; font-weight: 800; color: var(--violet); padding-block: 4px; }
+	.alt a:hover { text-decoration: underline; }
+	.proof { display: flex; flex-wrap: wrap; margin-top: 30px; padding-top: 24px; border-top: 1.5px dashed rgba(20, 18, 58, .2); gap: 16px 0; }
+	.proof li { display: grid; padding-inline: 24px; border-left: 1px solid var(--line); line-height: 1.35; }
+	.proof li:first-child { padding-left: 0; border-left: 0; }
+	.proof b { font-family: var(--head); font-size: 1.35rem; font-weight: 780; letter-spacing: -.02em; }
+	.proof span { font-size: .8rem; color: var(--muted); font-weight: 600; }
+	.proof .stars { color: #e79a00; font-size: .85rem; letter-spacing: 1px; }
+
+	.art { position: relative; width: 100%; max-width: 470px; justify-self: center; }
+	.frame { position: relative; border-radius: 240px 240px 32px 32px; overflow: hidden; border: 2px solid var(--ink); box-shadow: 12px 12px 0 var(--violet); background: #fdf1e2; aspect-ratio: 660 / 720; }
+	.frame img { width: 100%; height: 100%; object-fit: cover; }
+	.sticker { position: absolute; display: flex; align-items: center; gap: 10px; padding: 10px 16px 10px 12px; border-radius: 16px; background: #fff; border: 2px solid var(--ink); box-shadow: 4px 4px 0 var(--ink); line-height: 1.25; animation: bob 6s ease-in-out infinite; }
+	.sticker b { display: block; font-size: .86rem; font-weight: 800; }
+	.sticker small { display: block; font-size: .72rem; color: var(--muted); font-weight: 600; }
+	.s1 { left: -34px; top: 24%; rotate: -4deg; }
+	.s2 { right: -22px; top: 52%; rotate: 4deg; background: var(--mint); animation-delay: -3s; }
+	.s2 small { color: var(--ink); }
+	.emoji { font-size: 1.4rem; }
+	.live { width: 12px; height: 12px; border-radius: 50%; background: var(--pink-hot); box-shadow: 0 0 0 5px rgba(255, 31, 107, .18); }
+	.term { position: absolute; left: -18px; bottom: -22px; display: grid; gap: 2px; padding: 12px 18px 14px; border-radius: 16px; background: var(--ink); color: #fff; box-shadow: 0 20px 30px -14px rgba(20, 18, 58, .6); font-size: .78rem; rotate: -2deg; }
+	.term code { font-family: ui-monospace, 'Cascadia Code', Consolas, monospace; }
+	.term em { color: var(--yellow); font-style: normal; }
+	.term .ok { color: #6ff0ac; }
+	.dots { display: flex; gap: 5px; margin-bottom: 4px; }
+	.dots i { width: 8px; height: 8px; border-radius: 50%; background: #ff5f57; }
+	.dots i:nth-child(2) { background: #febc2e; }
+	.dots i:nth-child(3) { background: #28c840; }
+	@keyframes bob { 50% { translate: 0 -9px; } }
+
+	.band-clip { overflow: hidden; padding-block: 14px; margin-block: -14px; }
+	.band { position: relative; z-index: 1; background: var(--violet); color: #fff; rotate: -1.2deg; margin-inline: -12px; border-block: 2px solid var(--ink); }
+	.band .marq { -webkit-mask-image: none; mask-image: none; }
+	.band ul { display: flex; }
+	.band li { display: flex; align-items: center; gap: 26px; padding: 12px 26px 12px 0; font-family: var(--head); font-weight: 700; font-size: clamp(1.05rem, 2vw, 1.4rem); white-space: nowrap; }
+	.band li span { color: var(--yellow); font-size: .8em; }
+
+	.trainers { padding-block: clamp(48px, 6vw, 72px) 8px; text-align: center; }
+	.trainers h2 { font-family: 'Jakarta', 'Jakarta Fallback', sans-serif; font-size: .78rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin-bottom: 22px; }
+	.logo { flex: none; width: 168px; margin-right: 28px; display: grid; place-items: center; }
+	.logo img { height: 44px; width: 100%; object-fit: contain; filter: grayscale(1); opacity: .72; transition: filter .3s, opacity .3s; }
+	.logo:hover img { filter: none; opacity: 1; }
+
+	@media (max-width: 959px) {
+		.grid { grid-template-columns: minmax(0, 1fr); gap: 48px; }
+		.copy { text-align: center; }
+		h1 { justify-items: center; }
+		.sub { margin-inline: auto; }
+		.cta, .proof { justify-content: center; }
+		.art { max-width: 420px; width: 88%; }
+	}
+	@media (max-width: 560px) {
+		.cta .btn { width: 100%; }
+		.proof { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+		.proof li { padding-inline: 8px; justify-items: center; align-content: start; }
+		.proof li:first-child { padding-left: 8px; }
+		.proof b { font-size: 1.05rem; white-space: nowrap; }
+		.proof .stars { display: none; }
+		.proof span { font-size: .72rem; }
+		.s1 { left: -14px; top: 16%; }
+		.s2 { right: -12px; }
+		.sticker { padding: 8px 12px 8px 10px; }
+		.term { left: -8px; font-size: .7rem; }
+	}
+</style>
