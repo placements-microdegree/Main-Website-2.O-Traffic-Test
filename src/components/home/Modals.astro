@@ -1,5 +1,5 @@
 ---
-// "Talk to Career Counsellor" and "Download Curriculum" popups. Any element with data-modal="counsellor" | "curriculum"
+// "Talk to Career Counsellor" and "Download Brochure" popups (the brochure keeps the "curriculum" key and table). Any element with data-modal="counsellor" | "curriculum"
 // opens the matching dialog. Submissions go to Supabase (free_consultation / download_curriculum) like the old site.
 import Icon from './Icon.astro';
 
@@ -8,12 +8,12 @@ const experience = ['it_working_professional', 'non-it_working_professional', 'f
 
 const modals = [
 	{ id: 'counsellor', table: 'free_consultation', heading: 'Please enter your details to get a call back from Career Mentor' },
-	{ id: 'curriculum', table: 'download_curriculum', heading: 'Download Curriculum' },
+	{ id: 'curriculum', table: 'download_curriculum', heading: 'Download Brochure' },
 ];
 ---
 
 {modals.map((m) => (
-	<dialog id={`lead-modal-${m.id}`} class="lead-modal" aria-label={m.id === 'curriculum' ? 'Download curriculum' : 'Talk to a career counsellor'}>
+	<dialog id={`lead-modal-${m.id}`} class="lead-modal" aria-label={m.id === 'curriculum' ? 'Download brochure' : 'Talk to a career counsellor'}>
 		<div class="box">
 			<button type="button" data-close aria-label="Close"><Icon name="close" /></button>
 			<h2>{m.heading}</h2>

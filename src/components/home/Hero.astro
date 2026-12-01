@@ -8,15 +8,19 @@ import { DEMO_HREF, ELEARNING_HREF, skills, trainerLogos } from '../../data/home
 		<div class="copy">
 			<h1>
 				<span class="kicker"><img src="/img/misc/Karnatakaflag.png" alt="" width="53" height="45" /> Kannada's No.1 Tech Skilling Platform</span>
-				<span class="big">Become a <span class="grad">Cloud&nbsp;&amp;&nbsp;AI</span> engineer, in <span class="kn" lang="kn">ಕನ್ನಡ</span></span>
+				<span class="big">
+					<span>Become a</span>
+					<span><span class="grad">Cloud &amp; AI</span> engineer,</span>
+					<span><span class="fast">10X Faster</span></span>
+				</span>
 			</h1>
-			<p class="sub">Master Cloud, DevOps &amp; GenAI in live, instructor-led classes and transition into <strong class="mark">4X salary roles</strong>.</p>
+			<p class="sub">Master Cloud, DevOps &amp; GenAI in live, <span class="keep">instructor-led</span> classes and transition into <strong class="mark">4X salary roles</strong>.</p>
 
 			<div class="cta">
 				<a class="btn btn-hot" href={DEMO_HREF}><Icon name="play" /> Join Free Demo Session</a>
-				<a class="btn btn-line" href="#form" data-modal="curriculum"><Icon name="download" /> Download Curriculum</a>
+				<a class="btn btn-line" href="#form" data-modal="curriculum"><Icon name="download" /> Download Brochure</a>
 			</div>
-			<p class="alt">Prefer self-paced? <a href={ELEARNING_HREF} target="_blank" rel="noopener noreferrer">E-Learning at ₹399 <Icon name="arrow" /></a></p>
+			<p class="alt"><span class="keep">Prefer self-paced?</span> <a href={ELEARNING_HREF} target="_blank" rel="noopener noreferrer">E-Learning at ₹399 <Icon name="arrow" /></a></p>
 
 			<ul class="proof">
 				<li><b>4.7 <span class="stars" aria-hidden="true">★★★★★</span></b><span>Google Reviews</span></li>
@@ -79,10 +83,14 @@ import { DEMO_HREF, ELEARNING_HREF, skills, trainerLogos } from '../../data/home
 	h1 { display: grid; gap: 18px; justify-items: start; }
 	.kicker { display: inline-flex; align-items: center; gap: 10px; padding: 7px 16px 7px 10px; border-radius: 99px; background: #fff; border: 1.5px solid var(--ink); box-shadow: 3px 3px 0 var(--ink); font-family: 'Jakarta', 'Jakarta Fallback', sans-serif; font-size: .82rem; font-weight: 800; letter-spacing: 0; line-height: 1.35; }
 	.kicker img { width: 26px; height: 22px; object-fit: contain; flex: none; }
-	.big { font-size: clamp(2.45rem, 6.1vw, 4.6rem); font-weight: 780; line-height: 1.04; letter-spacing: -.035em; }
-	.kn { position: relative; display: inline-block; font-family: var(--kn); font-weight: 800; letter-spacing: 0; line-height: 1.2; padding-inline: .14em; z-index: 0; }
-	.kn::before { content: ""; position: absolute; inset: .08em -.02em .04em; z-index: -1; background: var(--yellow); border-radius: .22em; rotate: -2.5deg; }
+	/* Three fixed lines; the size is chosen so the longest one never wraps. */
+	.big { font-size: min(4.7vw, 3.75rem); font-weight: 780; line-height: 1.08; letter-spacing: -.035em; }
+	.big > span { display: block; white-space: nowrap; }
+	.big > span:last-child { font-size: 1.18em; margin-top: .06em; }
+	.fast { position: relative; display: inline-block; white-space: nowrap; line-height: 1.15; padding-inline: .14em; z-index: 0; }
+	.fast::before { content: ""; position: absolute; inset: .08em -.02em .04em; z-index: -1; background: var(--yellow); border-radius: .22em; rotate: -2.5deg; }
 	.sub { margin-top: 20px; font-size: clamp(1.05rem, 1.6vw, 1.25rem); color: var(--muted); max-width: 52ch; }
+	.keep { white-space: nowrap; }
 	.sub strong { color: var(--ink); font-weight: 800; }
 	.cta { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 30px; }
 	.alt { margin-top: 16px; font-size: .92rem; color: var(--muted); }
@@ -130,6 +138,7 @@ import { DEMO_HREF, ELEARNING_HREF, skills, trainerLogos } from '../../data/home
 	.logo:hover img { filter: none; opacity: 1; }
 
 	@media (max-width: 959px) {
+		.big { font-size: min(8.4vw, 3.75rem); }
 		.grid { grid-template-columns: minmax(0, 1fr); gap: 48px; }
 		.copy { text-align: center; }
 		h1 { justify-items: center; }

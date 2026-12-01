@@ -6,7 +6,7 @@ const fmt = new Intl.NumberFormat('en-IN');
 
 <section class="numbers" aria-labelledby="numbers-heading">
 	<div class="wrap">
-		<h2 id="numbers-heading" class="rv"><img src="/img/misc/Karnatakaflag.png" alt="Karnataka flag" width="53" height="45" loading="lazy" /> <span><span lang="kn">ಕನ್ನಡದ</span> No.1 Tech-Skilling Platform</span></h2>
+		<h2 id="numbers-heading" class="rv"><img src="/img/misc/Karnatakaflag.png" alt="Karnataka flag" width="53" height="45" loading="lazy" /> <span><span lang="kn">ಕನ್ನಡದ</span> No.1 <span class="keep">Tech-Skilling Platform</span></span></h2>
 		<dl>
 			{stats.map((s, i) => (
 				<div class="rv" style={`--d:${i * 70}ms`}>
@@ -27,6 +27,7 @@ const fmt = new Intl.NumberFormat('en-IN');
 	.numbers { background: var(--yellow); border-block: 2px solid var(--ink); padding-block: clamp(48px, 6vw, 80px); }
 	h2 { display: flex; justify-content: center; align-items: center; gap: 14px; text-align: center; font-size: clamp(1.5rem, 3.4vw, 2.5rem); margin-bottom: clamp(28px, 4vw, 44px); }
 	h2 img { width: auto; height: 1.2em; flex: none; }
+	.keep { white-space: nowrap; }
 	dl { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
 	dl > div { display: flex; flex-direction: column-reverse; align-items: center; gap: 6px; padding: 26px 12px; background: #fff; border: 2px solid var(--ink); border-radius: 22px; box-shadow: 5px 5px 0 var(--ink); }
 	dd { font-family: var(--head); font-size: clamp(1.8rem, 4vw, 3rem); font-weight: 800; letter-spacing: -.035em; line-height: 1; font-variant-numeric: tabular-nums; }
@@ -36,6 +37,7 @@ const fmt = new Intl.NumberFormat('en-IN');
 	.mission p { font-size: 1.1rem; }
 	.mission p :global(svg) { vertical-align: -.15em; margin-right: 6px; }
 	@media (max-width: 760px) {
+		h2 { flex-direction: column; gap: 8px; font-size: clamp(1.35rem, 6.4vw, 2rem); }
 		dl { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
 		dl > div { padding: 20px 8px; }
 		dt { font-size: .74rem; }

@@ -93,7 +93,7 @@ const ios = 'https://apps.apple.com/us/app/microdegree/id6776628451';
 
 	@media (max-width: 900px) {
 		.cols { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-		.about { grid-column: 1 / -1; max-width: none; }
+		.about, .cols nav:first-of-type { grid-column: 1 / -1; max-width: none; }
 		.contact { grid-template-columns: minmax(0, 1fr); gap: 24px; }
 	}
 	@media (max-width: 1023px) { footer { padding-bottom: calc(96px + env(safe-area-inset-bottom)); } }

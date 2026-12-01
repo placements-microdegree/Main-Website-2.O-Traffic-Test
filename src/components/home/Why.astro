@@ -94,12 +94,14 @@ import { highlights } from '../../data/home';
 		.t { border-radius: 22px; padding: 20px; }
 		.t-kn { min-height: 300px; }
 		.kn-big { font-size: 4.4rem; }
-		.t-proj, .t-exp { min-height: 200px; padding: 18px 16px; }
-		.t-proj h3, .t-exp h3 { font-size: 1.02rem; }
-		.t-proj p, .t-exp p { font-size: .82rem; }
+		.t-proj, .t-exp { grid-column: 1 / -1; min-height: 0; }
+		.num { margin-bottom: 0; }
 		.ic { width: 48px; height: 48px; font-size: 1.15rem; }
-		.hl ul { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-		.hl li { flex-direction: column; align-items: flex-start; gap: 10px; padding: 14px 12px; font-size: .8rem; }
-		.hl li:last-child:nth-child(odd) { grid-column: 1 / -1; flex-direction: row; align-items: center; }
+		.hl ul { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+		.hl li { padding: 12px 14px; font-size: .88rem; }
+	}
+	@media (max-width: 359px) {
+		.hl li { gap: 10px; padding: 10px; font-size: .8rem; }
+		.hl span { width: 34px; height: 34px; }
 	}
 </style>

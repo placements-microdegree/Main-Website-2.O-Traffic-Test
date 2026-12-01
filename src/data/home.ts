@@ -108,7 +108,7 @@ export const certs = [
 	{ name: 'Azure Associate', img: 'AZA' },
 	{ name: 'Azure Solutions Architect', img: 'AZSA' },
 	{ name: 'Azure Fundamentals', img: 'AZF' },
-	{ name: 'Certified Kubernetes Administrator', img: 'CKA' },
+	{ name: 'Certified Kubernetes Administrator', img: 'CKA' },
 ];
 
 export const stats = [

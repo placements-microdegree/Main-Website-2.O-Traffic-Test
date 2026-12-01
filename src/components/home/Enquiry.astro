@@ -63,7 +63,8 @@ const experience = [
 	.grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 520px); gap: clamp(36px, 6vw, 88px); align-items: center; }
 	.about { display: grid; gap: 20px; justify-items: start; }
 	.tag { padding: 5px 14px; border-radius: 99px; background: var(--yellow); color: var(--ink); font-size: .74rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; rotate: -3deg; }
-	h2 { font-size: clamp(2.2rem, 5vw, 3.8rem); }
+	h2 { font-size: clamp(1.75rem, 8.6vw, 2.4rem); }
+	@media (min-width: 561px) { h2 { font-size: clamp(2.4rem, 5vw, 3.8rem); } }
 	h2 span { color: var(--yellow); }
 	.about p { color: #e6e0ff; font-size: 1.1rem; max-width: 46ch; }
 	.about ul { display: grid; gap: 12px; font-weight: 700; }
@@ -82,7 +83,7 @@ const experience = [
 	input::placeholder { color: #8a88a6; }
 	.consent { font-size: .72rem; color: var(--muted); line-height: 1.5; }
 	.legal { font-size: .72rem; color: var(--muted); text-align: center; }
-	.legal a { text-decoration: underline; }
+	.legal a { text-decoration: underline; white-space: nowrap; }
 	.err { color: #b91c1c; font-size: .88rem; font-weight: 700; text-align: center; }
 	.done { position: absolute; inset: 0; z-index: 5; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; gap: 12px; padding: 24px; border-radius: inherit; background: #fff; }
 	.done a { color: var(--pink); font-weight: 800; text-decoration: underline; }
