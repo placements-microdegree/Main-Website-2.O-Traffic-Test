@@ -1,6 +1,6 @@
 ---
 import Icon from './Icon.astro';
-import { PHONE, PHONE_HREF, LOGIN_HREF, DEMO_HREF, courses, demos, tools, announcements as a } from '../../data/home';
+import { PHONE, PHONE_HREF, LOGIN_HREF, DEMO_HREF, courses, demos, tools, announcements as a, srcset } from '../../data/home';
 ---
 
 <div class="announce">
@@ -18,7 +18,7 @@ import { PHONE, PHONE_HREF, LOGIN_HREF, DEMO_HREF, courses, demos, tools, announ
 
 <header class="nav" id="site-nav">
 	<div class="bar wrap">
-		<a href="/" class="logo"><img src="/img/home/logo.webp" width="360" height="65" alt="MicroDegree" /></a>
+		<a href="/" class="logo"><img src="/img/home/logo.webp" srcset={srcset('logo', 210, 360)} sizes="(max-width: 379px) 148px, 168px" width="360" height="65" alt="MicroDegree" /></a>
 
 		<nav class="desk" aria-label="Main">
 			<div class="dd">
@@ -53,7 +53,7 @@ import { PHONE, PHONE_HREF, LOGIN_HREF, DEMO_HREF, courses, demos, tools, announ
 <dialog id="drawer" class="drawer" aria-label="Navigation menu">
 	<div class="d-in">
 		<div class="d-head">
-			<a href="/" aria-label="MicroDegree home"><img src="/img/home/logo.webp" width="360" height="65" alt="MicroDegree" loading="lazy" /></a>
+			<a href="/" aria-label="MicroDegree home"><img src="/img/home/logo.webp" srcset={srcset('logo', 210, 360)} sizes="150px" width="360" height="65" alt="MicroDegree" loading="lazy" /></a>
 			<button type="button" id="drawer-close" aria-label="Close navigation menu"><Icon name="close" /></button>
 		</div>
 		<nav class="d-nav" aria-label="Mobile">

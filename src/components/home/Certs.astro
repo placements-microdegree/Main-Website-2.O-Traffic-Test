@@ -13,7 +13,7 @@ import { certs } from '../../data/home';
 		<ul>
 			{certs.map((c, i) => (
 				<li class="card rv" style={`--d:${(i % 4) * 60}ms`}>
-					<img src={`/img/home/cert-${c.img}.webp`} alt={`${c.name} course certification`} width="200" height="200" loading="lazy" decoding="async" />
+					<img src={`/img/home/cert-${c.img}.webp`} srcset={`/img/home/cert-${c.img}-s.webp 1x, /img/home/cert-${c.img}.webp 2x`} alt={`${c.name} course certification`} width="200" height="200" loading="lazy" decoding="async" />
 					<h3>{c.name}</h3>
 				</li>
 			))}

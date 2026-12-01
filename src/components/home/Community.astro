@@ -1,6 +1,6 @@
 ---
 import Icon from './Icon.astro';
-import { communityPhotos, shorts } from '../../data/home';
+import { communityPhotos, shorts, srcset } from '../../data/home';
 ---
 
 <section class="sec community" aria-labelledby="community-events-heading">
@@ -25,7 +25,7 @@ import { communityPhotos, shorts } from '../../data/home';
 			<div class="marq-track" style="--dur:75s">
 				{[0, 1].map((c) => communityPhotos.map((alt, i) => (
 					<button type="button" class="ph" data-src={`/img/th/Im${i + 1}.webp`} data-alt={alt} aria-label={`View photo: ${alt}`} aria-hidden={c ? 'true' : undefined} tabindex={c ? -1 : undefined}>
-						<img src={`/img/home/th-${i + 1}.webp`} alt="" width="520" height="390" loading="lazy" decoding="async" />
+						<img src={`/img/home/th-${i + 1}.webp`} srcset={srcset(`th-${i + 1}`, 340, 520)} sizes="(max-width: 785px) 220px, 340px" alt="" width="520" height="390" loading="lazy" decoding="async" />
 					</button>
 				)))}
 			</div>

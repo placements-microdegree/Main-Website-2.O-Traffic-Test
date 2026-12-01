@@ -3,6 +3,24 @@ import { captureUtmParams, openTallyPopup } from './leads';
 
 captureUtmParams();
 
+// Arriving on /#section: jump again, instantly, once the target's neighbours have their real height.
+const landing = location.hash.length > 1 ? document.getElementById(location.hash.slice(1)) : null;
+if (landing) {
+	const jump = () => landing.scrollIntoView({ behavior: 'instant' });
+	let touched = false;
+	['pointerdown', 'wheel', 'touchstart', 'keydown'].forEach((ev) => addEventListener(ev, () => (touched = true), { once: true, passive: true }));
+	const settle = () => { if (touched) return; jump(); requestAnimationFrame(() => requestAnimationFrame(() => { if (!touched) jump(); })); };
+	settle();
+	addEventListener('load', settle, { once: true });
+}
+
+// Lay out every section before the browser works out where an #anchor link should scroll to (see home.css).
+// Capture phase: this must run before the jump and before other click handlers.
+document.addEventListener('click', (e) => {
+	const href = (e.target as Element | null)?.closest('a[href^="#"]')?.getAttribute('href');
+	if (href && href.length > 1 && document.getElementById(href.slice(1))) document.documentElement.classList.add('cv-off');
+}, true);
+
 // Scroll reveal for .rv elements.
 const reveal = new IntersectionObserver((entries) => {
 	for (const e of entries) {

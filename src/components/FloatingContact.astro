@@ -53,7 +53,7 @@
 		ph.classList.toggle('show', show);
 	};
 	window.addEventListener('scroll', toggle, { passive: true });
-	toggle();
+	requestAnimationFrame(toggle); // reading scrollY during startup would force an early layout
 
 	// Fire the Google Ads conversion, then navigate (callback, with a 1s backup so the click never gets stuck).
 	const convertThenGo = (sendTo: string, url: string) => {

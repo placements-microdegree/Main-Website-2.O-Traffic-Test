@@ -111,6 +111,41 @@ iframe.yt-frame { width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: 1
 .js .rv { opacity: 0; transform: translateY(26px); transition: opacity .6s ease, transform .6s cubic-bezier(.2, .7, .2, 1); transition-delay: var(--d, 0ms); }
 .js .rv.in { opacity: 1; transform: none; }
 
+/* Off-screen sections are not laid out until they get close, which keeps the main thread free during load.
+   The sizes are the rendered content heights (without padding), used until a section has been laid out.
+   Clicking an #anchor link lays everything out first (html.cv-off, see home.ts) so the smooth scroll lands exactly. */
+:where(html:not(.cv-off)) :is(main > .roles, #courses, main > .why, #section2, main > .certs, main > .numbers, #reviews, main > .videos, #ebook, main > .sec-white, main > .community, #faq, #form, body.home > footer) { content-visibility: auto; }
+main > .roles { contain-intrinsic-size: auto 720px; }
+#courses { contain-intrinsic-size: auto 1308px; }
+main > .why { contain-intrinsic-size: auto 1172px; }
+#section2 { contain-intrinsic-size: auto 650px; }
+main > .certs { contain-intrinsic-size: auto 728px; }
+main > .numbers { contain-intrinsic-size: auto 320px; }
+#reviews { contain-intrinsic-size: auto 828px; }
+main > .videos { contain-intrinsic-size: auto 613px; }
+#ebook { contain-intrinsic-size: auto 424px; }
+main > .sec-white { contain-intrinsic-size: auto 1641px; }
+main > .community { contain-intrinsic-size: auto 774px; }
+#faq { contain-intrinsic-size: auto 503px; }
+#form { contain-intrinsic-size: auto 526px; }
+body.home > footer { contain-intrinsic-size: auto 810px; }
+@media (max-width: 760px) {
+	main > .roles { contain-intrinsic-size: auto 997px; }
+	#courses { contain-intrinsic-size: auto 1990px; }
+	main > .why { contain-intrinsic-size: auto 1935px; }
+	#section2 { contain-intrinsic-size: auto 776px; }
+	main > .certs { contain-intrinsic-size: auto 1009px; }
+	main > .numbers { contain-intrinsic-size: auto 445px; }
+	#reviews { contain-intrinsic-size: auto 803px; }
+	main > .videos { contain-intrinsic-size: auto 517px; }
+	#ebook { contain-intrinsic-size: auto 600px; }
+	main > .sec-white { contain-intrinsic-size: auto 1674px; }
+	main > .community { contain-intrinsic-size: auto 677px; }
+	#faq { contain-intrinsic-size: auto 903px; }
+	#form { contain-intrinsic-size: auto 1175px; }
+	body.home > footer { contain-intrinsic-size: auto 1660px; }
+}
+
 /* Floating WhatsApp / call buttons sit above the mobile action bar. */
 @media (max-width: 1023px) {
 	body .md-float { right: 14px; width: 50px; height: 50px; }

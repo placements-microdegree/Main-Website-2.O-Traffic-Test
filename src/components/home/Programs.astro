@@ -1,6 +1,6 @@
 ---
 import Icon from './Icon.astro';
-import { ELEARNING_HREF, programs } from '../../data/home';
+import { ELEARNING_HREF, programs, srcset } from '../../data/home';
 ---
 
 <section class="sec sec-tint" id="courses" aria-labelledby="courses-heading">
@@ -15,7 +15,7 @@ import { ELEARNING_HREF, programs } from '../../data/home';
 			{programs.map((p, i) => (
 				<article class:list={['prog rv', p.tone]} style={`--d:${i * 90}ms`}>
 					<a class="media" href={p.href} tabindex="-1" aria-hidden="true">
-						<img src={p.img} alt="" width="720" height="405" loading="lazy" decoding="async" />
+						<img src={p.img} srcset={srcset(p.img.split('/').pop()!.replace('.webp', ''), 480, p.width)} sizes="(max-width: 860px) 92vw, 560px" alt="" width="720" height="405" loading="lazy" decoding="async" />
 					</a>
 					<span class="dur"><Icon name="calendar" /> {p.duration}</span>
 					<div class="body">
@@ -25,7 +25,7 @@ import { ELEARNING_HREF, programs } from '../../data/home';
 						<ul class="tags" aria-label="Topics">{p.tags.map((t) => <li class="chip">{t}</li>)}</ul>
 						<div class="btns">
 							<a class="btn btn-ink" href={p.href} aria-label={`Know more about the ${p.title}`}>Know More <Icon name="arrow" class="nudge" /></a>
-							<a class="btn btn-line" href={p.demo}><Icon name="play" /> Free Demo</a>
+							<a class="btn btn-line" href={p.demo} aria-label={`Free Demo: ${p.title}`}><Icon name="play" /> Free Demo</a>
 						</div>
 						{p.curriculum
 							? <a class="extra" href="#form" data-modal="curriculum"><Icon name="download" /> Download Curriculum</a>
@@ -43,7 +43,7 @@ import { ELEARNING_HREF, programs } from '../../data/home';
 				<a class="btn btn-hot" href={ELEARNING_HREF} target="_blank" rel="noopener noreferrer">Enroll Now @ ₹399 <Icon name="arrow" class="nudge" /></a>
 			</div>
 			<a class="self-art" href={ELEARNING_HREF} target="_blank" rel="noopener noreferrer" aria-label="MicroDegree E-Learning programme">
-				<img src="/img/home/elearning.webp" alt="Learn Tech 10X faster in Kannada, become a global tech talent" width="960" height="434" loading="lazy" decoding="async" />
+				<img src="/img/home/elearning.webp" srcset={srcset('elearning', 560, 960)} sizes="(max-width: 860px) 92vw, 660px" alt="Learn Tech 10X faster in Kannada, become a global tech talent" width="960" height="434" loading="lazy" decoding="async" />
 			</a>
 		</article>
 	</div>

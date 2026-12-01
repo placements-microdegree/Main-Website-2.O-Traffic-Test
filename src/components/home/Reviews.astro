@@ -1,12 +1,12 @@
 ---
 import Icon from './Icon.astro';
-import { DEMO_HREF, googleReviews, linkedinReviews, linkedinCerts } from '../../data/home';
+import { DEMO_HREF, googleReviews, linkedinReviews, linkedinCerts, srcset } from '../../data/home';
 
 const google = googleReviews.map((r) => ({ ...r, kind: 'google' as const }));
 // A learner certificate follows each LinkedIn post.
 const linkedin = linkedinReviews.flatMap((r, i) => [
 	{ ...r, kind: 'linkedin' as const },
-	{ kind: 'cert' as const, label: linkedinCerts[i], src: `/img/home/li-cert-${i + 1}.webp` },
+	{ kind: 'cert' as const, label: linkedinCerts[i], src: `/img/home/li-cert-${i + 1}.webp`, set: srcset(`li-cert-${i + 1}`, 360, 520) },
 ]);
 const rows = [
 	{ items: google, reverse: false, dur: '60s' },
@@ -29,7 +29,7 @@ const rows = [
 				{[0, 1].map((copy) => row.items.map((it) =>
 					it.kind === 'cert' ? (
 						<figure class="card cert" aria-hidden={copy ? 'true' : undefined}>
-							<img src={it.src} alt={copy ? '' : it.label} width="520" height="480" loading="lazy" decoding="async" />
+							<img src={it.src} srcset={it.set} sizes="300px" alt={copy ? '' : it.label} width="520" height="480" loading="lazy" decoding="async" />
 						</figure>
 					) : (
 						<a class="card rev-card" href={it.href} target="_blank" rel="noreferrer" aria-hidden={copy ? 'true' : undefined} tabindex={copy ? -1 : undefined}>

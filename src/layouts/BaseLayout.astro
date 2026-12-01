@@ -10,8 +10,13 @@ interface Props {
 	robots?: string;
 	themeColor?: string;
 	bodyClass?: string;
+	/**
+	 * Load the tracking tags on the visitor's first interaction, or after 12s, instead of 2.5s after page load.
+	 * Home page only: thank-you pages must keep the early load, they fire ad conversions and redirect after 5s.
+	 */
+	deferTags?: boolean;
 }
-const { title, description, canonical = 'https://www.microdegree.work/', robots, themeColor = '#000000', bodyClass } = Astro.props;
+const { title, description, canonical = 'https://www.microdegree.work/', robots, themeColor = '#000000', bodyClass, deferTags = false } = Astro.props;
 const schema = {
 	'@context': 'https://schema.org',
 	'@type': 'EducationalOrganization',
@@ -58,8 +63,9 @@ const schema = {
 			The queues/stubs are created immediately so no event is lost; the heavy third-party files are fetched after the
 			page has loaded (or on first interaction), so they never compete with first paint.
 		-->
-		<script is:inline>
+		<script is:inline data-defer={deferTags ? 'true' : undefined}>
 			(function () {
+				var deferred = !!document.currentScript.dataset.defer;
 				var w = window, d = document;
 				w.dataLayer = w.dataLayer || [];
 				function gtag() { w.dataLayer.push(arguments); }
@@ -96,10 +102,11 @@ const schema = {
 				}
 				w.__mdLoadTags = loadTags;
 
-				['pointerdown', 'keydown', 'scroll', 'touchstart'].forEach(function (ev) {
+				// 'scroll' also fires when the browser jumps to a #anchor by itself, so deferred pages listen for real input only.
+				(deferred ? ['pointerdown', 'keydown', 'touchstart', 'mousemove', 'wheel'] : ['pointerdown', 'keydown', 'scroll', 'touchstart']).forEach(function (ev) {
 					w.addEventListener(ev, loadTags, { once: true, passive: true });
 				});
-				function afterLoad() { setTimeout(loadTags, 2500); }
+				function afterLoad() { setTimeout(loadTags, deferred ? 12000 : 2500); }
 				if (d.readyState === 'complete') afterLoad(); else w.addEventListener('load', afterLoad);
 			})();
 		</script>

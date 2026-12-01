@@ -54,6 +54,7 @@ export const roles = [
 export const programs = [
 	{
 		img: '/img/home/course-cloud.webp',
+		width: 640,
 		alt: 'Cloud, DevOps and AI Certification Program by MicroDegree',
 		title: 'Cloud, DevOps + AI Certification Program',
 		desc: 'Master Cloud & DevOps with hands-on labs, real projects, and job-ready skills.',
@@ -67,6 +68,7 @@ export const programs = [
 	},
 	{
 		img: '/img/home/course-genai.webp',
+		width: 720,
 		alt: 'Generative AI course covering LLMs, RAG and Prompt Engineering',
 		title: 'Generative AI & Agentic AI Certification Program',
 		desc: 'Master Generative AI, LLMs, Prompt Engineering, RAG, and Agentic AI Systems.',
@@ -148,10 +150,10 @@ export const courseVideos = [
 ];
 
 export const brandLogos = [
-	{ alt: '100X.VC' },
-	{ alt: 'Startup Karnataka' },
-	{ alt: 'RIIDL' },
-	{ alt: 'Somaiya Vidyavihar University' },
+	{ alt: '100X.VC', width: 169, height: 57 },
+	{ alt: 'Startup Karnataka', width: 320, height: 71 },
+	{ alt: 'RIIDL', width: 183, height: 137 },
+	{ alt: 'Somaiya Vidyavihar University', width: 217, height: 63 },
 ];
 
 export const awards = [
@@ -244,3 +246,6 @@ export const legalLinks = [
 	{ t: 'Refund Policy', h: '/refund-and-course-rescheduling-policy' },
 	{ t: 'Legal & Privacy', h: '/Legal' },
 ];
+
+/** srcset for an image in public/img/home/ that also has a smaller "-s" copy (see scripts-gen-home-images.mjs). */
+export const srcset = (name: string, small: number, large: number) => `/img/home/${name}-s.webp ${small}w, /img/home/${name}.webp ${large}w`;

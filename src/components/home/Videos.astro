@@ -1,6 +1,6 @@
 ---
 import Icon from './Icon.astro';
-import { courseVideos } from '../../data/home';
+import { courseVideos, srcset } from '../../data/home';
 ---
 
 <section class="sec videos" aria-labelledby="course-videos-heading">
@@ -14,7 +14,7 @@ import { courseVideos } from '../../data/home';
 			{courseVideos.map((v) => (
 				<figure class="card">
 					<button type="button" class="yt" data-yt={v.id} data-title={v.title} aria-label={`Play video: ${v.title}`}>
-						<img src={`/img/home/yt-${v.id}.webp`} alt="" width="480" height="270" loading="lazy" decoding="async" />
+						<img src={`/img/home/yt-${v.id}.webp`} srcset={srcset(`yt-${v.id}`, 380, 480)} sizes="(max-width: 640px) 80vw, (max-width: 960px) 45vw, 370px" alt="" width="480" height="270" loading="lazy" decoding="async" />
 						<span class="yt-play"><Icon name="play" /></span>
 					</button>
 					<figcaption>{v.title}</figcaption>

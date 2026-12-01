@@ -12,7 +12,7 @@ interface Props {
 const props = Astro.props;
 ---
 
-<BaseLayout {...props} themeColor="#14123a" bodyClass="home">
+<BaseLayout {...props} themeColor="#14123a" bodyClass="home" deferTags>
 	<Fragment slot="head">
 		<link rel="preload" href={headFont} as="font" type="font/woff2" crossorigin />
 		<link rel="preload" href={bodyFont} as="font" type="font/woff2" crossorigin />

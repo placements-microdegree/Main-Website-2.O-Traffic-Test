@@ -1,12 +1,13 @@
 ---
 import Icon from './Icon.astro';
+import { srcset } from '../../data/home';
 ---
 
 <section class="ebook" id="ebook" aria-labelledby="ebook-heading">
 	<div class="wrap">
 		<div class="panel rv">
 			<div class="cover">
-				<img src="/img/home/ebook.webp" alt="Free IT Career Guide Ebook for Cloud Computing, DevOps, AWS, Azure and Generative AI learners in Kannada" width="520" height="586" loading="lazy" decoding="async" />
+				<img src="/img/home/ebook.webp" srcset={srcset('ebook', 300, 520)} sizes="(max-width: 760px) 210px, 280px" alt="Free IT Career Guide Ebook for Cloud Computing, DevOps, AWS, Azure and Generative AI learners in Kannada" width="520" height="586" loading="lazy" decoding="async" />
 			</div>
 			<div class="info">
 				<span class="chip">Free download</span>

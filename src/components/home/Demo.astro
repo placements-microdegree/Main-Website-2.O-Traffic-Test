@@ -19,7 +19,7 @@ import { DEMO_HREF, demoPoints } from '../../data/home';
 				</div>
 			</div>
 			<a class="video" href={DEMO_HREF} aria-label="Preview of MicroDegree's free Cloud and DevOps demo session">
-				<video muted loop playsinline preload="none" width="1152" height="648" data-poster="/img/home/demo-poster.webp" data-src="/img/misc/demo.mp4" aria-hidden="true"></video>
+				<video muted loop playsinline preload="none" width="1152" height="648" data-poster="/img/home/demo-poster.webp" data-poster-small="/img/home/demo-poster-s.webp" data-src="/img/misc/demo.mp4" aria-hidden="true"></video>
 				<span class="play"><Icon name="play" /></span>
 			</a>
 		</div>
@@ -60,7 +60,7 @@ import { DEMO_HREF, demoPoints } from '../../data/home';
 		new IntersectionObserver((entries) => {
 			const on = entries.some((e) => e.isIntersecting);
 			if (!on) { v.pause(); return; }
-			v.poster ||= v.dataset.poster!;
+			if (!v.poster) v.poster = v.clientWidth * devicePixelRatio <= 560 ? v.dataset.posterSmall! : v.dataset.poster!;
 			if (saver) return;
 			if (!v.src) v.src = v.dataset.src!;
 			v.play().catch(() => {});
