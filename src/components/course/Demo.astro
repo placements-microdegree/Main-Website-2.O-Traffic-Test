@@ -49,7 +49,10 @@ const { id, headingId, heading, lead, points, subheading, video, href } = Astro.
 	h3 { font-size: 1.2rem; }
 	.video { position: relative; display: block; width: 100%; aspect-ratio: 16 / 9; border-radius: 20px; overflow: hidden; background: #26235a center / cover no-repeat; border: 2px solid rgba(255, 255, 255, .25); }
 	video { width: 100%; height: 100%; object-fit: cover; }
-	.play { position: absolute; right: 12px; bottom: 12px; width: 48px; height: 48px; display: grid; place-items: center; border-radius: 50%; background: var(--pink); }
+	/* Centred, and large enough to cover the play icon recorded inside the clip. */
+	.play { position: absolute; left: 50%; top: 50%; translate: -50% -50%; width: 15%; min-width: 48px; aspect-ratio: 1; display: grid; place-items: center; border-radius: 50%; background: var(--pink); font-size: clamp(1rem, 2.2vw, 1.8rem); box-shadow: 0 8px 24px -6px rgba(0, 0, 0, .6); transition: scale .2s; }
+	.play :global(svg) { margin-left: .15em; }
+	.video:hover .play { scale: 1.08; }
 	@media (max-width: 900px) {
 		.panel { grid-template-columns: minmax(0, 1fr); border-radius: 28px; }
 		.info .btn { width: 100%; }

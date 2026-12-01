@@ -43,7 +43,10 @@ import { DEMO_HREF, demoPoints } from '../../data/home';
 	.video { position: relative; z-index: 1; display: block; border-radius: 24px; overflow: hidden; aspect-ratio: 16 / 9; background: #26235a center / cover no-repeat; border: 2px solid rgba(255, 255, 255, .25); rotate: 1.5deg; transition: rotate .3s; }
 	.video:hover { rotate: 0deg; }
 	video { width: 100%; height: 100%; object-fit: cover; }
-	.play { position: absolute; right: 14px; bottom: 14px; width: 52px; height: 52px; display: grid; place-items: center; border-radius: 50%; background: var(--pink); box-shadow: 0 8px 20px -6px rgba(0, 0, 0, .6); }
+	/* Centred, and large enough to cover the play icon recorded inside the clip. */
+	.play { position: absolute; left: 50%; top: 50%; translate: -50% -50%; width: 15%; min-width: 48px; aspect-ratio: 1; display: grid; place-items: center; border-radius: 50%; background: var(--pink); font-size: clamp(1rem, 2.2vw, 1.8rem); box-shadow: 0 8px 24px -6px rgba(0, 0, 0, .6); transition: scale .2s; }
+	.play :global(svg) { margin-left: .15em; }
+	.video:hover .play { scale: 1.08; }
 	@media (max-width: 900px) {
 		.panel { grid-template-columns: minmax(0, 1fr); border-radius: 28px; }
 		.video { order: -1; rotate: 0deg; }
