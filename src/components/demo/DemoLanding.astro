@@ -1,0 +1,265 @@
+---
+// Shared body of the free demo pages: headline, one video card per demo (opens its lead form), what you'll learn,
+// social proof and the "Featured In" logos.
+import HomeLayout from '../../layouts/HomeLayout.astro';
+import Header from '../home/Header.astro';
+import Footer from '../home/Footer.astro';
+import Icon from '../home/Icon.astro';
+import DemoForm from './DemoForm.astro';
+import { brandLogos, googleReviews, srcset } from '../../data/home';
+import { noOrphan } from '../../data/course';
+
+interface Props {
+	title: string;
+	description: string;
+	path: string;
+	/** Main headline; `highlight` is the part shown in the brand gradient. */
+	headline: string;
+	highlight: string;
+	subheadline: string;
+	demos: {
+		table: string;
+		redirect: string;
+		heading: string;
+		video: string;
+		poster: string;
+		videoLabel: string;
+	}[];
+	points: string[];
+	/** Alt text prefix of the "Featured In" logos. */
+	logoAlt: string;
+}
+const { title, description, path, headline, highlight, subheadline, demos, points, logoAlt } = Astro.props;
+const [before, after] = headline.split(highlight);
+const single = demos.length === 1;
+---
+
+<HomeLayout title={title} description={description} path={path} bodyClass="course demo-page">
+	<link slot="head" rel="preload" as="image" href={demos[0].poster} fetchpriority="high" />
+	<a class="skip" href="#main">Skip to content</a>
+	<Header demoHref="#demos" />
+	<main id="main">
+		<section id="hero" class:list={['hero', { single }]}>
+			<div class="wrap layout">
+				<div class="intro">
+					<span class="eyebrow"><Icon name="play" /> Free demo</span>
+					<h1>{before}<span class="grad">{highlight}</span>{after}</h1>
+					<h2>{subheadline}</h2>
+					<p class="nudge-text">Take a Free Demo Now 👇🏼</p>
+				</div>
+
+				<ul class="demos" id="demos">
+					{demos.map((d, i) => (
+						<li class="demo-card">
+							<button type="button" class="screen" data-open-modal={`modal-form${i + 1}`} aria-label={`Watch free demo: ${d.heading}`}>
+								<video muted loop playsinline preload="none" poster={d.poster} data-src={d.video} width="720" height="405" aria-label={d.videoLabel}></video>
+								<span class="play"><Icon name="play" /></span>
+							</button>
+							<div class="meta">
+								<span class="tag">Free Demo</span>
+								<h3>{d.heading}</h3>
+								<button type="button" class="btn btn-hot" data-open-modal={`modal-form${i + 1}`}>Watch Free Demo <Icon name="arrow" class="nudge" /></button>
+							</div>
+						</li>
+					))}
+				</ul>
+			</div>
+		</section>
+
+		<section class="proof" aria-label="Learners trained">
+			<div class="wrap">
+				<span class="stars" role="img" aria-label="5 stars">★★★★★</span>
+				<h2>1,00,000+ working IT professionals have been trained by MicroDegree.</h2>
+			</div>
+		</section>
+
+		<section class="sec" aria-labelledby="learn-heading">
+			<div class="wrap">
+				<div class="head rv">
+					<span class="eyebrow"><Icon name="check" /> Inside the session</span>
+					<h2 id="learn-heading">What you will learn in this free demo</h2>
+				</div>
+				<ol class="points">
+					{points.map((p, i) => <li class="card rv" style={`--d:${(i % 2) * 70}ms`}><span>{i + 1}</span>{p}</li>)}
+				</ol>
+				<div class="actions">
+					<button type="button" class="btn btn-ink" data-open-modal="modal-form1">Watch Free Demo <Icon name="arrow" class="nudge" /></button>
+				</div>
+			</div>
+		</section>
+
+		<section class="sec sec-tint" aria-labelledby="reviews-heading" id="reviews">
+			<div class="wrap">
+				<div class="head rv">
+					<span class="eyebrow"><Icon name="star" /> 4.7 on Google Reviews</span>
+					<h2 id="reviews-heading">What learners say</h2>
+				</div>
+				<div class="rail">
+					{googleReviews.map((r) => (
+						<a class="card review" href={r.href} target="_blank" rel="noreferrer">
+							<span class="stars" aria-hidden="true">★★★★★</span>
+							<span class="text">{noOrphan(r.text)}</span>
+							<b>{r.name}</b>
+						</a>
+					))}
+				</div>
+			</div>
+		</section>
+
+		<section class="featured" aria-labelledby="featured-heading">
+			<div class="wrap">
+				<h2 id="featured-heading">Featured In</h2>
+				<ul>
+					{brandLogos.map((b, i) => <li><img src={`/img/home/brand-${i + 1}.webp`} srcset={srcset(`brand-${i + 1}`, 180, b.width)} sizes="180px" width={b.width} height={b.height} alt={`${logoAlt} ${i + 1}: ${b.alt}`} loading="lazy" decoding="async" /></li>)}
+				</ul>
+			</div>
+		</section>
+	</main>
+
+	{demos.map((d, i) => (
+		<dialog id={`modal-form${i + 1}`} class="demo-modal" aria-labelledby={`demo-heading-${i + 1}`}>
+			<button type="button" class="close" data-close-modal aria-label="Close"><Icon name="close" /></button>
+			<DemoForm table={d.table} redirect={d.redirect} heading={d.heading} headingId={`demo-heading-${i + 1}`} />
+		</dialog>
+	))}
+
+	<div class="dbar" id="dbar" inert>
+		<button type="button" class="btn btn-hot" data-open-modal="modal-form1"><Icon name="play" /> Watch Free Demo</button>
+	</div>
+	<Footer />
+</HomeLayout>
+
+<style>
+	.hero { position: relative; isolation: isolate; overflow: hidden; padding-block: clamp(28px, 4.5vw, 64px) clamp(48px, 6vw, 80px); }
+	.hero::before { content: ""; position: absolute; inset: 0; z-index: -1; background-image: radial-gradient(rgba(20, 18, 58, .13) 1.1px, transparent 1.2px); background-size: 22px 22px; -webkit-mask-image: linear-gradient(180deg, #000, transparent 85%); mask-image: linear-gradient(180deg, #000, transparent 85%); }
+	.layout { display: grid; gap: clamp(28px, 4vw, 48px); }
+	.intro { display: grid; gap: 16px; justify-items: center; text-align: center; max-width: 900px; margin-inline: auto; }
+	h1 { font-size: clamp(2rem, 5vw, 3.7rem); }
+	.intro h2 { font-family: 'Jakarta', 'Jakarta Fallback', sans-serif; font-size: clamp(1.05rem, 2vw, 1.4rem); font-weight: 700; letter-spacing: 0; line-height: 1.5; color: var(--muted); }
+	.nudge-text { padding: 5px 16px; border-radius: 99px; background: var(--yellow); font-weight: 800; rotate: -2deg; }
+	.demos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(20px, 3vw, 32px); max-width: 1080px; width: 100%; margin-inline: auto; }
+	.demo-card { display: flex; flex-direction: column; background: #fff; border: 2px solid var(--ink); border-radius: 28px; overflow: hidden; box-shadow: 8px 8px 0 var(--violet); }
+	.demo-card:nth-child(2) { box-shadow: 8px 8px 0 var(--pink); }
+	.screen { position: relative; display: block; width: 100%; padding: 0; border: 0; border-bottom: 2px solid var(--ink); background: #0b0a22; aspect-ratio: 16 / 9; }
+	video { width: 100%; height: 100%; object-fit: cover; }
+	/* Centred, and large enough to cover the play icon recorded inside the clips. */
+	.play { position: absolute; left: 50%; top: 50%; translate: -50% -50%; width: 15%; min-width: 52px; aspect-ratio: 1; display: grid; place-items: center; border-radius: 50%; background: var(--pink); color: #fff; font-size: clamp(1.1rem, 2.2vw, 1.8rem); box-shadow: 0 8px 24px -6px rgba(0, 0, 0, .6); transition: scale .2s; }
+	.play :global(svg) { margin-left: .15em; }
+	.screen:hover .play { scale: 1.08; }
+	.meta { flex: 1; display: grid; gap: 14px; align-content: start; justify-items: start; padding: clamp(18px, 2.6vw, 28px); }
+	.tag { padding: 4px 12px; border-radius: 99px; background: var(--mint); font-size: .74rem; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; }
+	h3 { font-size: clamp(1.2rem, 2vw, 1.5rem); }
+	.meta .btn { width: 100%; margin-top: auto; }
+
+	/* Two demos on desktop: compact enough that both buttons show on the first screen. */
+	@media (min-width: 960px) {
+		.hero:not(.single) { padding-top: 24px; }
+		.hero:not(.single) .layout { gap: 22px; }
+		.hero:not(.single) .intro { gap: 8px; }
+		.hero:not(.single) h1 { font-size: clamp(2.2rem, 4vw, 3rem); }
+		.hero:not(.single) .intro h2 { font-size: 1.15rem; }
+		.hero:not(.single) .demos { max-width: 900px; }
+		.hero:not(.single) .meta { gap: 10px; padding: 16px 22px 20px; }
+		.hero:not(.single) .tag { display: none; }
+		.hero:not(.single) h3 { font-size: 1.15rem; }
+	}
+
+	/* One demo (GenAI): headline beside the video on desktop. */
+	@media (min-width: 960px) {
+		.single .layout { grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr); align-items: center; }
+		.single .intro { justify-items: start; text-align: left; margin: 0; }
+		.single h1 { font-size: clamp(2.2rem, 4vw, 3.3rem); }
+	}
+	.single .demos { grid-template-columns: minmax(0, 1fr); max-width: 640px; }
+
+	.proof { background: var(--yellow); border-block: 2px solid var(--ink); padding-block: clamp(32px, 4.5vw, 56px); text-align: center; }
+	.proof .wrap { display: grid; justify-items: center; gap: 10px; }
+	.proof .stars { color: var(--ink); font-size: 1.5rem; letter-spacing: 6px; }
+	.proof h2 { font-size: clamp(1.4rem, 3.2vw, 2.3rem); max-width: 24ch; }
+
+	.points { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; max-width: 900px; margin: 0 auto 32px; }
+	.points li { display: flex; align-items: center; gap: 16px; padding: 20px; font-weight: 700; }
+	.points span { flex: none; width: 42px; height: 42px; display: grid; place-items: center; border-radius: 14px; background: var(--lav); color: var(--violet); font-family: var(--head); font-weight: 800; }
+
+	.review { width: min(360px, 82%); display: flex; flex-direction: column; gap: 14px; padding: 22px; }
+	.review:hover { border-color: var(--ink); }
+	.review .stars { color: #e79a00; letter-spacing: 2px; font-size: .85rem; }
+	.review .text { flex: 1; font-size: .9rem; color: var(--muted); }
+
+	.featured { padding-block: 48px var(--space); }
+	.featured h2 { text-align: center; font-size: clamp(1.4rem, 2.8vw, 2rem); margin-bottom: 24px; }
+	.featured ul { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+	.featured li { display: grid; place-items: center; height: 96px; padding: 14px 20px; background: #fff; border: 1px solid var(--line); border-radius: 18px; }
+	.featured img { max-height: 60px; width: auto; max-width: 100%; object-fit: contain; }
+	.featured li:nth-child(3) img { max-height: 76px; }
+
+	.demo-modal { padding: 6px 14px 14px 6px; border: 0; background: transparent; width: 100%; max-width: 29rem; max-height: 100dvh; overflow-y: auto; scrollbar-width: none; }
+	.demo-modal[open] { animation: pop .22s ease-out; }
+	.demo-modal::backdrop { background: rgba(20, 18, 58, .65); }
+	:global(body:has(dialog.demo-modal[open])) { overflow: hidden; }
+	.close { position: absolute; right: 28px; top: 20px; z-index: 3; width: 36px; height: 36px; display: grid; place-items: center; border: 0; border-radius: 50%; background: var(--tint); color: var(--ink); }
+	@keyframes pop { from { opacity: 0; translate: 0 14px; scale: .97; } }
+
+	.dbar { position: fixed; inset: auto 0 0; z-index: 95; padding: 10px 14px calc(10px + env(safe-area-inset-bottom)); background: #fff; border-top: 2px solid var(--ink); translate: 0 110%; transition: translate .28s ease; }
+	.dbar.show { translate: 0; }
+	.dbar .btn { width: 100%; min-height: 48px; }
+	@media (min-width: 1024px) { .dbar { display: none; } }
+
+	@media (max-width: 760px) {
+		.demos { grid-template-columns: minmax(0, 1fr); }
+		.demo-card { box-shadow: 6px 6px 0 var(--violet); }
+		.demo-card:nth-child(2) { box-shadow: 6px 6px 0 var(--pink); }
+		.points { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+		.points li { padding: 14px; font-size: .9rem; }
+		.featured ul { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+		.featured li { height: 80px; padding: 12px; }
+		.featured img { max-height: 46px; }
+		.featured li:nth-child(3) img { max-height: 58px; }
+		.proof .stars { font-size: 1.2rem; }
+	}
+	@media (max-width: 560px) { .actions .btn { width: 100%; } }
+</style>
+
+<script>
+	import '../../scripts/lead-form';
+
+	// Open/close the demo-form dialogs (native <dialog>: focus trap + Escape for free).
+	document.querySelectorAll<HTMLElement>('[data-open-modal]').forEach((btn) => {
+		btn.addEventListener('click', () => {
+			(document.getElementById(btn.dataset.openModal!) as HTMLDialogElement | null)?.showModal();
+		});
+	});
+	document.querySelectorAll<HTMLDialogElement>('dialog.demo-modal').forEach((dlg) => {
+		dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+		dlg.querySelector('[data-close-modal]')?.addEventListener('click', () => dlg.close());
+	});
+
+	// Preview clips play (muted) once the page has loaded and only while visible; never on data-saver or reduced motion.
+	const saver = (navigator as any).connection?.saveData || matchMedia('(prefers-reduced-motion: reduce)').matches;
+	const watch = () => {
+		if (saver) return;
+		const io = new IntersectionObserver((entries) => {
+			for (const e of entries) {
+				const v = e.target as HTMLVideoElement;
+				if (!e.isIntersecting) { v.pause(); continue; }
+				if (!v.src) v.src = v.dataset.src!;
+				v.play().catch(() => {});
+			}
+		}, { threshold: 0.25 });
+		document.querySelectorAll('.demo-card video').forEach((v) => io.observe(v));
+	};
+	const start = () => setTimeout(watch, 1500);
+	if (document.readyState === 'complete') start(); else addEventListener('load', start, { once: true });
+
+	// Phone/tablet bar: shown after the demo cards scroll away, hidden again over the footer.
+	const bar = document.getElementById('dbar')!;
+	const seen = new Map<Element, boolean>();
+	const targets = [document.getElementById('hero')!, document.querySelector('footer')!];
+	const io = new IntersectionObserver((entries) => {
+		for (const e of entries) seen.set(e.target, e.isIntersecting);
+		const hide = targets.some((t) => seen.get(t) ?? true);
+		bar.classList.toggle('show', !hide);
+		bar.inert = hide;
+	});
+	targets.forEach((t) => io.observe(t));
+</script>

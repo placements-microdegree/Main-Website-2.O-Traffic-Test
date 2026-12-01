@@ -1,19 +1,33 @@
 ---
-import LPLayout from '../layouts/LPLayout.astro';
-import Hero from '../components/lp/demo/Hero.astro';
-import Review from '../components/lp/demo/Review.astro';
-import Logo from '../components/lp/demo/Logo.astro';
-
-const description =
-	"Watch MicroDegree's free Cloud & DevOps demo for working IT professionals.";
+import DemoLanding from '../components/demo/DemoLanding.astro';
+import { demoPoints } from '../data/home';
 ---
 
-<LPLayout
+<DemoLanding
 	title="Free Cloud & DevOps Demo | MicroDegree"
-	description={description}
+	description="Watch MicroDegree's free Cloud & DevOps demo for working IT professionals."
 	path="/demopage"
->
-	<Hero />
-	<Review />
-	<Logo />
-</LPLayout>
+	headline="Still stuck in low paying IT roles?"
+	highlight="low paying"
+	subheadline="Master Cloud & DevOps and Transition into 4x Salary Roles"
+	demos={[
+		{
+			table: 'demo_cloud',
+			redirect: '/demovideo1',
+			heading: 'How IT professionals are moving to Cloud & DevOps in 2026',
+			video: '/lp/demo/gif2.mp4',
+			poster: '/img/course/demo-aws-poster.webp',
+			videoLabel: 'Cloud and DevOps free demo session for IT professionals',
+		},
+		{
+			table: 'demo_devops',
+			redirect: '/demovideo2',
+			heading: 'DevOps Engineer Job 2026 | Real Work, Tools & Salary',
+			video: '/lp/demo/gif1.mp4',
+			poster: '/img/course/demo-devops-poster.webp',
+			videoLabel: 'DevOps engineer career roadmap, tools and salary overview',
+		},
+	]}
+	points={demoPoints}
+	logoAlt="MicroDegree featured in media publication"
+/>

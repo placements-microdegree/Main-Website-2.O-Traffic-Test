@@ -1,0 +1,51 @@
+---
+// Lead form inside the demo popup. Submission (validation, Supabase insert, redirect) is in src/scripts/lead-form.ts.
+// Field names, data attributes and button text are the same as before.
+import Icon from '../home/Icon.astro';
+interface Props { table: string; redirect: string; heading: string; headingId: string; }
+const { table, redirect, heading, headingId } = Astro.props;
+---
+
+<div class="box" data-form-wrap>
+	<div class="loading hidden" data-loading role="status">
+		<span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+		<p>Redirecting you to the video...</p>
+	</div>
+	<form data-lead-form data-table={table} data-redirect={redirect} novalidate>
+		<span class="badge">🎟️ Free demo</span>
+		<h2 id={headingId}>{heading}</h2>
+		<p class="lead">Enter your details to watch the video 👇</p>
+		<p class="err" data-error hidden role="alert"></p>
+		<input type="text" name="name" placeholder="Enter your name" autocomplete="name" aria-label="Your name" />
+		<input type="email" name="email" placeholder="Enter your email" autocomplete="email" aria-label="Your email" />
+		<input type="tel" name="number" placeholder="Enter your phone number" autocomplete="tel" aria-label="Your phone number" />
+		<select aria-label="Select Experience" name="experience">
+			<option value="">Select Experience</option>
+			<option value="it_working_professional">IT Professional</option>
+			<option value="non-it_working_professional">Non-IT Professional</option>
+			<option value="fresher-looking_for_job">Fresher</option>
+			<option value="student">Student</option>
+		</select>
+		<button type="submit" class="btn btn-hot">Watch the Video Now <Icon name="arrow" class="nudge" /></button>
+	</form>
+</div>
+
+<style>
+	.box { position: relative; background: #fff; color: var(--ink); border: 2px solid var(--ink); border-radius: 28px; box-shadow: 8px 8px 0 var(--violet); padding: 26px; overflow: hidden; }
+	form { display: grid; gap: 12px; }
+	.badge { justify-self: start; padding: 4px 12px; border-radius: 99px; background: var(--yellow); font-size: .74rem; font-weight: 800; }
+	h2 { font-size: 1.4rem; line-height: 1.25; padding-right: 20px; }
+	.lead { color: var(--muted); font-size: .92rem; font-weight: 600; }
+	.err { padding: 8px 12px; border-radius: 10px; background: #fef2f2; color: #b91c1c; text-align: center; font-size: .86rem; font-weight: 700; }
+	input, select { width: 100%; height: 50px; padding: 0 14px; border-radius: 13px; border: 1.5px solid #d7d4ea; background: var(--paper); font-size: 1rem; font-weight: 500; outline: none; }
+	input:focus, select:focus { border-color: var(--violet); box-shadow: 0 0 0 4px rgba(75, 27, 224, .14); background: #fff; }
+	input::placeholder { color: #716f90; }
+	.btn { width: 100%; margin-top: 4px; }
+	.loading { position: absolute; inset: 0; z-index: 2; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; background: rgba(255, 255, 255, .97); font-weight: 800; }
+	.loading.hidden { display: none; }
+	.dots { display: flex; gap: 8px; }
+	.dots i { width: 12px; height: 12px; border-radius: 50%; background: var(--violet); animation: hop .8s ease-in-out infinite; }
+	.dots i:nth-child(2) { background: var(--pink); animation-delay: .12s; }
+	.dots i:nth-child(3) { background: var(--yellow); animation-delay: .24s; }
+	@keyframes hop { 50% { translate: 0 -9px; } }
+</style>

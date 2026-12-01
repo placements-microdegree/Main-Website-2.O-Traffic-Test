@@ -1,19 +1,25 @@
 ---
-import LPLayout from '../layouts/LPLayout.astro';
-import Hero from '../components/lp/genaidemo/Hero.astro';
-import Review from '../components/lp/genaidemo/Review.astro';
-import Logo from '../components/lp/genaidemo/Logo.astro';
-
-const description =
-	"Join MicroDegree's free Gen AI demo class for working IT professionals. Learn AI tools, prompt engineering, AI agents, and future-proof your IT career.";
+import DemoLanding from '../components/demo/DemoLanding.astro';
+import { content } from '../data/courses/genai-content';
 ---
 
-<LPLayout
+<DemoLanding
 	title="Free Gen AI Demo for IT Professionals | MicroDegree"
-	description={description}
+	description="Join MicroDegree's free Gen AI demo class for working IT professionals. Learn AI tools, prompt engineering, AI agents, and future-proof your IT career."
 	path="/genaidemo"
->
-	<Hero />
-	<Review />
-	<Logo />
-</LPLayout>
+	headline="Still stuck in the roles getting replaced by AI?"
+	highlight="replaced by AI?"
+	subheadline="Master Gen AI & Future-Proof Your Career for High-Paying Roles"
+	demos={[
+		{
+			table: 'demo_genai',
+			redirect: '/demovideo3',
+			heading: 'AI for IT Professionals: Where Do I Start in 2026',
+			video: '/lp/genaidemo/genai-hero.mp4',
+			poster: '/img/course/demo-genai-frame.webp',
+			videoLabel: 'Generative AI career demo covering AI tools and AI agents',
+		},
+	]}
+	points={content.demoPoints}
+	logoAlt="MicroDegree featured in publication"
+/>

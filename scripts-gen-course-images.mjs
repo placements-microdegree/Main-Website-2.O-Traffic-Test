@@ -1,5 +1,8 @@
 // Builds the right-sized images for /awsdevops and /genai into public/img/course/.  Run: node scripts-gen-course-images.mjs
-// The demo video posters come from ffmpeg:  ffmpeg -ss 1 -i public/lp/demo/gif2.mp4 -frames:v 1 public/img/course/demo-aws-poster.webp
+// Video posters are first frames, made with ffmpeg:
+//   ffmpeg -ss 1 -i <video> -frames:v 1 -vf scale=720:-2 -quality 62 public/img/course/<name>.webp
+//   demo-aws-poster = public/lp/demo/gif2.mp4, demo-devops-poster = public/lp/demo/gif1.mp4,
+//   demo-genai-frame = public/lp/genaidemo/genai-hero.mp4
 import sharp from 'sharp';
 import { mkdirSync, readFileSync } from 'node:fs';
 import { content as aws } from './src/data/courses/awsdevops-content.ts';

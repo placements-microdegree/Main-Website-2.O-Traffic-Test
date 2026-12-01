@@ -1,6 +1,7 @@
 // Shared client behaviour for the course / demo / thank-you landing pages:
 // Tally popups, count-up numbers, demo-form submission and the thank-you redirect.
-import { captureUtmParams, getUtmValues, insertRow, openTallyPopup } from './leads';
+import { captureUtmParams, openTallyPopup } from './leads';
+import './lead-form';
 import './ui';
 
 captureUtmParams();
@@ -40,30 +41,6 @@ if (counters.length) {
 	}, { threshold: 0.5 });
 	counters.forEach((el) => io.observe(el));
 }
-
-// Lead forms: <form data-lead-form data-table="demo_cloud" data-redirect="/demovideo1">
-document.querySelectorAll<HTMLFormElement>('form[data-lead-form]').forEach((form) => {
-	const errorEl = form.querySelector<HTMLElement>('[data-error]');
-	const overlay = form.closest('[data-form-wrap]')?.querySelector<HTMLElement>('[data-loading]');
-	form.addEventListener('submit', async (e) => {
-		e.preventDefault();
-		const data = new FormData(form);
-		const name = String(data.get('name') || '').trim();
-		const email = String(data.get('email') || '').trim();
-		const number = String(data.get('number') || '').trim();
-		const experience = String(data.get('experience') || '');
-		const showError = (m: string) => { if (errorEl) { errorEl.textContent = m; errorEl.hidden = !m; } };
-		if (!name || !email || !number || !experience) { showError('All fields are required'); return; }
-		showError('');
-		overlay?.classList.remove('hidden');
-		const err = await insertRow(form.dataset.table!, {
-			name, email, phone: number, experience, ...getUtmValues(), submitted_at: new Date().toISOString(),
-		});
-		if (err) { overlay?.classList.add('hidden'); if (form.hasAttribute('data-inline-errors')) showError(err); else alert(err); return; }
-		form.reset();
-		setTimeout(() => { window.location.href = form.dataset.redirect || '/'; }, 500);
-	});
-});
 
 // Thank-you pages: fire the Google Ads conversion (when gtag is present) and send the visitor to the download after 5s.
 const auto = document.querySelector<HTMLElement>('[data-auto-redirect]');
