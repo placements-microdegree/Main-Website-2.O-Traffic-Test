@@ -1,5 +1,5 @@
 ---
-// Home page layout: BaseLayout plus the home design system. No Tailwind or external font requests.
+// Layout for the redesigned pages (home and courses): BaseLayout plus the new design system. No Tailwind or external font requests.
 import '../styles/home.css';
 import BaseLayout from './BaseLayout.astro';
 import headFont from '@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-wght-normal.woff2?url';
@@ -8,16 +8,35 @@ import bodyFont from '@fontsource-variable/plus-jakarta-sans/files/plus-jakarta-
 interface Props {
 	title: string;
 	description: string;
+	/** Page path for the canonical URL; leave out for the home page. */
+	path?: string;
+	keywords?: string;
+	/** Extra JSON-LD for the page. */
+	schema?: Record<string, unknown>;
+	bodyClass?: string;
 }
-const props = Astro.props;
+const { title, description, path, keywords, schema, bodyClass = 'home' } = Astro.props;
+// Same head tags as LPLayout gave these pages before.
+const page = path ? { canonical: `https://www.microdegree.work${path}`, robots: 'index, follow' } : {};
 ---
 
-<BaseLayout {...props} themeColor="#14123a" bodyClass="home" deferTags>
+<BaseLayout title={title} description={description} {...page} themeColor="#14123a" bodyClass={bodyClass} deferTags>
 	<Fragment slot="head">
 		<link rel="preload" href={headFont} as="font" type="font/woff2" crossorigin />
 		<link rel="preload" href={bodyFont} as="font" type="font/woff2" crossorigin />
-		<link rel="preload" as="image" href="/img/home/hero-720.webp" imagesrcset="/img/home/hero-440.webp 440w, /img/home/hero-720.webp 660w" imagesizes="(max-width: 959px) min(88vw, 420px), 470px" fetchpriority="high" />
 		<meta property="og:type" content="website" />
+		{keywords && <meta name="keywords" content={keywords} />}
+		{path && (
+			<>
+				<meta name="author" content="MicroDegree" />
+				<meta property="og:site_name" content="MicroDegree" />
+				<meta name="twitter:card" content="summary_large_image" />
+				<meta name="twitter:title" content={title} />
+				<meta name="twitter:description" content={description} />
+			</>
+		)}
+		{schema && <script type="application/ld+json" set:html={JSON.stringify(schema)} />}
+		<slot name="head" />
 		<script is:inline>document.documentElement.classList.add('js');</script>
 	</Fragment>
 	<slot />

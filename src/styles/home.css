@@ -116,7 +116,7 @@ iframe.yt-frame { width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: 1
 /* Off-screen sections are not laid out until they get close, which keeps the main thread free during load.
    The sizes are the rendered content heights (without padding), used until a section has been laid out.
    Clicking an #anchor link lays everything out first (html.cv-off, see home.ts) so the smooth scroll lands exactly. */
-:where(html:not(.cv-off)) :is(main > .roles, #courses, main > .why, #section2, main > .certs, main > .numbers, #reviews, main > .videos, #ebook, main > .sec-white, main > .community, #faq, #form, body.home > footer) { content-visibility: auto; }
+:where(html:not(.cv-off) body:not(.course)) :is(main > .roles, #courses, main > .why, #section2, main > .certs, main > .numbers, #reviews, main > .videos, #ebook, main > .sec-white, main > .community, #faq, #form, body.home > footer) { content-visibility: auto; }
 main > .roles { contain-intrinsic-size: auto 720px; }
 #courses { contain-intrinsic-size: auto 1308px; }
 main > .why { contain-intrinsic-size: auto 1172px; }
@@ -147,6 +147,15 @@ body.home > footer { contain-intrinsic-size: auto 810px; }
 	#form { contain-intrinsic-size: auto 1171px; }
 	body.home > footer { contain-intrinsic-size: auto 1595px; }
 }
+
+/* Long running text: avoid a lone last word (balancing only covers short blocks). */
+blockquote, .bio, .role { text-wrap: pretty; }
+
+/* Course pages: sections after the hero use the same skip-until-near rendering. */
+:where(html:not(.cv-off)) body.course main > :not(#hero) { content-visibility: auto; contain-intrinsic-size: auto 800px; }
+
+/* Decorative motion starts shortly after the page has loaded, so it doesn't compete with first paint. */
+html.js:not(.ready) :is(.marq-track, .sticker) { animation: none !important; }
 
 /* Floating WhatsApp / call buttons sit above the mobile action bar. */
 @media (max-width: 1023px) {

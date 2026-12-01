@@ -1,16 +1,22 @@
 ---
 import Icon from './Icon.astro';
 import { PHONE, PHONE_HREF, faqs } from '../../data/home';
+interface Props {
+	headingId?: string;
+	/** Attributes for the call-back button; defaults to the home page's counsellor popup. */
+	call?: Record<string, string>;
+}
+const { headingId = 'faq-heading', call = { href: '#form', 'data-modal': 'counsellor' } } = Astro.props;
 ---
 
-<section class="sec sec-tint" id="faq" aria-labelledby="faq-heading">
+<section class="sec sec-tint" id="faq" aria-labelledby={headingId}>
 	<div class="wrap grid">
 		<div class="side">
 			<span class="eyebrow"><Icon name="question" /> Good to know</span>
-			<h2 id="faq-heading">Frequently Asked Questions</h2>
+			<h2 id={headingId}>Frequently Asked Questions</h2>
 			<p>Still have a doubt? Talk to a human. Our career counsellors are happy to help.</p>
 			<div class="btns">
-				<a class="btn btn-ink btn-sm" href="#form" data-modal="counsellor">Request a call back</a>
+				<a class="btn btn-ink btn-sm" {...call}>Request a call back</a>
 				<a class="btn btn-line btn-sm" href={PHONE_HREF}><Icon name="phone" /> {PHONE}</a>
 			</div>
 		</div>

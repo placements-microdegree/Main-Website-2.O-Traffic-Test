@@ -1,33 +1,47 @@
 ---
-import LPLayout from '../layouts/LPLayout.astro';
-import Herox from '../components/lp/awsdevops/Herox.astro';
-import Highlights from '../components/lp/awsdevops/Highlights.astro';
-import Counter from '../components/lp/Counter.astro';
-import JobRolesAndSkills from '../components/lp/awsdevops/JobRolesAndSkills.astro';
-import Compare from '../components/lp/awsdevops/Compare.astro';
-import Tools from '../components/lp/awsdevops/Tools.astro';
-import Cert from '../components/lp/awsdevops/Cert.astro';
-import CurriculumSection from '../components/lp/awsdevops/CurriculumSection.astro';
-import Demo from '../components/lp/awsdevops/Demo.astro';
-import Pricing from '../components/lp/awsdevops/Pricing.astro';
-import Certificate from '../components/lp/awsdevops/Certificate.astro';
-import Trainers from '../components/lp/awsdevops/Trainers.astro';
-import CareerServices from '../components/lp/awsdevops/CareerServices.astro';
-import Demovideo from '../components/lp/awsdevops/Demovideo.astro';
-import Awards from '../components/Awards.astro'; // the home page's Awards & Recognition section
-import Reviews from '../components/lp/awsdevops/Reviews.astro';
-import Logoslider from '../components/Trainers.astro'; // the home page's company-logo marquee
-import Supportedby from '../components/lp/awsdevops/Supportedby.astro';
-import Faq from '../components/lp/Faq.astro';
+import HomeLayout from '../layouts/HomeLayout.astro';
+import Header from '../components/home/Header.astro';
+import Footer from '../components/home/Footer.astro';
+import MobileBar from '../components/home/MobileBar.astro';
+import Numbers from '../components/home/Numbers.astro';
+import Certs from '../components/home/Certs.astro';
+import Recognition from '../components/home/Recognition.astro';
+import TrainerLogos from '../components/home/TrainerLogos.astro';
+import Faq from '../components/home/Faq.astro';
+import Hero from '../components/course/Hero.astro';
+import Highlights from '../components/course/Highlights.astro';
+import Trainers from '../components/course/Trainers.astro';
+import Roles from '../components/course/Roles.astro';
+import Compare from '../components/course/Compare.astro';
+import Tools from '../components/course/Tools.astro';
+import Curriculum from '../components/course/Curriculum.astro';
+import Demo from '../components/course/Demo.astro';
+import CareerServices from '../components/course/CareerServices.astro';
+import Certificate from '../components/course/Certificate.astro';
+import Pricing from '../components/course/Pricing.astro';
+import Videos from '../components/course/Videos.astro';
+import Reviews from '../components/course/Reviews.astro';
+import BackedBy from '../components/course/BackedBy.astro';
+import { content as c } from '../data/courses/awsdevops-content';
+import { courseVideos } from '../data/home';
+import { srcset } from '../data/course';
 
 const description =
 	"Become a certified Cloud & DevOps professional with MicroDegree — Karnataka's No.1 tech skilling platform. Master Linux, Docker, Kubernetes, CI/CD & AWS Cloud.";
+
+// Same links and Tally forms as before.
+const DEMO = 'https://www.microdegree.work/demopage?utm_source=website&utm_medium=organic&utm_campaign=demo_page&utm_content=cloud_section';
+const HERO_DEMO = 'https://www.microdegree.work/demopage?utm_source=website&utm_medium=organic&utm_campaign=demo_page&utm_content=cloud_hero_section';
+const counsellor = { 'data-tally': 'wbOQP7' };
+const call = { href: '#', ...counsellor };
+const videos = courseVideos.map((v) => ({ ...v, base: `/img/home/yt-${v.id}` }));
 ---
 
-<LPLayout
+<HomeLayout
 	title="AWS & DevOps Course in Bangalore | MicroDegree"
 	description={description}
 	path="/awsdevops"
+	bodyClass="course"
 	keywords="AWS course, DevOps course, AWS DevOps training, cloud computing course Bangalore, DevOps certification, Docker, Kubernetes, CI/CD, Linux, MicroDegree"
 	schema={{
 		'@context': 'https://schema.org',
@@ -38,23 +52,62 @@ const description =
 		url: 'https://www.microdegree.work/awsdevops',
 	}}
 >
-	<Herox />
-	<Highlights />
-	<Counter />
-	<JobRolesAndSkills />
-	<Compare />
-	<Tools />
-	<Cert />
-	<CurriculumSection />
-	<Demo />
-	<Pricing />
-	<Certificate />
-	<Trainers />
-	<CareerServices />
-	<Demovideo />
-	<Awards hideBrands />
-	<Reviews />
-	<Logoslider hideRule />
-	<Supportedby />
-	<Faq />
-</LPLayout>
+	<link slot="head" rel="preload" as="image" href="/img/course/yt-Lyh2O6JxYro.webp" imagesrcset={srcset('yt-Lyh2O6JxYro', 440, 800)} imagesizes="(max-width: 959px) 92vw, 560px" fetchpriority="high" />
+	<a class="skip" href="#main">Skip to content</a>
+	<Header demoHref={DEMO} />
+	<main id="main">
+		<Hero
+			title="Cloud, DevOps & AI Certification Program"
+			highlight="DevOps & AI"
+			facts={['3 - 8 months, by plan', 'Live online classes', 'Taught in Kannada']}
+			bullets={[
+				'Build 20+ Real Capstone Projects.',
+				'Showcase as 5+ year work Experience.',
+				'Learn 10x faster in Kannada.',
+				'Get Trained by Industry experts (Google, Flipkart, Walmart & more).',
+			]}
+			video={{ id: 'Lyh2O6JxYro', title: 'Cloud, DevOps & AI Certification Program Introduction' }}
+			demoHref={HERO_DEMO}
+			counsellor={counsellor}
+		/>
+		<Highlights items={c.highlights} />
+		<Numbers ctaHref="#curriculum" ctaLabel="View Curriculum" />
+		<Roles heading="What are the top job roles for Cloud & DevOps?" roles={c.roles} />
+		<Compare rows={c.compare} />
+		<Tools tools={c.tools} courseName="Cloud & DevOps" />
+		<div class="certs-wrap"><Certs ask={call} /></div>
+		<Curriculum heading="Course Curriculum" plans={c.plans} tally="mV2RpN" downloadLabel="Download Complete Curriculum" />
+		<Demo
+			headingId="demo-session-heading"
+			heading="Take a Free Demo today"
+			lead="In this Power Packed Demo Session, you will learn:"
+			points={c.demoPoints}
+			subheading="How IT professionals are moving to Cloud & DevOps in 2026"
+			video={{ src: '/lp/demo/gif2.mp4', poster: '/img/course/demo-aws-poster.webp', label: 'Cloud, DevOps and AI free demo session' }}
+			href={DEMO}
+		/>
+		<Pricing tally="mVaBPM" />
+		<div class="gap"></div>
+		<Certificate
+			text="Showcase your skills with Course Completion Certificate from Industry experts, validating your Cloud & DevOps expertise and boosting your career."
+			button="Join Cloud, DevOps & AI Program"
+			imageAlt="Cloud, DevOps and AI Course Completion Certificate from MicroDegree"
+			tally="wbOQP7"
+		/>
+		<Trainers trainers={c.trainers} />
+		<CareerServices services={c.services} imageAlt="Career Services" />
+		<Videos heading="Checkout our Full Course Videos" videos={videos} />
+		<Recognition showBrands={false} showNews={false} />
+		<Reviews />
+		<TrainerLogos />
+		<BackedBy />
+		<Faq call={call} />
+	</main>
+	<Footer />
+	<MobileBar demoHref={DEMO} call={call} />
+</HomeLayout>
+
+<style>
+	.certs-wrap { padding-top: var(--space); }
+	.gap { height: var(--space); }
+</style>

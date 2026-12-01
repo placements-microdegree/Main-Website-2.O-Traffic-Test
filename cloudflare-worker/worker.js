@@ -17,7 +17,7 @@ const OVERRIDE_COOKIE = 'md_variant';
 const COOKIE_MAX_AGE = 60 * 60 * 24 * 30;
 
 // Always served by the old site (they are proxied to separate apps by both sites anyway).
-const PIN_OLD_PREFIXES = ['/blog', '/learning', '/e-learning', '/tech-courses', '/_lp', '/cloudprograms', '/genaiprograms', '/cloudcertification', '/genaicertification'];
+const PIN_OLD_PREFIXES = ['/blog', '/learning', '/e-learning', '/tech-courses', '/_lp', '/cloudprograms', '/genaiprograms', '/cloudcertification', '/genaicertification', '/agentic-ai-programs'];
 
 const BOT_UA = /googlebot|adsbot|mediapartners|google-inspectiontool|bingbot|slurp|duckduckbot|baiduspider|yandex|applebot|facebookexternalhit|linkedinbot|twitterbot|whatsapp|telegrambot|ahrefs|semrush|lighthouse|pagespeed|gtmetrix|pingdom|uptimerobot/i;
 

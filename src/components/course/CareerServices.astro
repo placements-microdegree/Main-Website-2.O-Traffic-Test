@@ -1,0 +1,31 @@
+---
+import Icon from '../home/Icon.astro';
+import { serviceIcons, srcset } from '../../data/course';
+interface Props { services: string[]; imageAlt: string; }
+const { services, imageAlt } = Astro.props;
+---
+
+<section class="sec" aria-labelledby="career-heading">
+	<div class="wrap">
+		<div class="head rv">
+			<span class="eyebrow"><Icon name="handshake" /> Beyond the classes</span>
+			<h2 id="career-heading">Career Services</h2>
+		</div>
+		<div class="grid">
+			<img class="rv" src="/img/course/career.webp" srcset={srcset('career', 440, 720)} sizes="(max-width: 860px) 92vw, 500px" alt={imageAlt} width="720" height="480" loading="lazy" decoding="async" />
+			<ul>
+				{services.map((s, i) => <li class="card rv" style={`--d:${(i % 2) * 70}ms`}><span><Icon name={serviceIcons[i % serviceIcons.length]} /></span>{s}</li>)}
+			</ul>
+		</div>
+	</div>
+</section>
+
+<style>
+	.grid { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: clamp(24px, 4vw, 48px); align-items: center; }
+	img { width: 100%; height: auto; border-radius: 26px; border: 2px solid var(--ink); box-shadow: 10px 10px 0 var(--yellow); }
+	ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+	li { display: flex; align-items: center; gap: 14px; padding: 18px; font-weight: 650; font-size: .93rem; line-height: 1.45; }
+	li span { flex: none; width: 44px; height: 44px; display: grid; place-items: center; border-radius: 14px; background: var(--lav); color: var(--violet); font-size: 1.05rem; }
+	@media (max-width: 860px) { .grid { grid-template-columns: minmax(0, 1fr); } img { box-shadow: 6px 6px 0 var(--yellow); } }
+	@media (max-width: 560px) { ul { grid-template-columns: minmax(0, 1fr); gap: 10px; } li { padding: 12px 14px; font-size: .88rem; } }
+</style>

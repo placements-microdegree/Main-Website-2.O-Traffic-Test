@@ -1,0 +1,77 @@
+---
+import Icon from '../home/Icon.astro';
+interface Props { rows: { feature: string; micro: string; competitor: string }[]; }
+const { rows } = Astro.props;
+const VISIBLE = 5;
+---
+
+<section class="sec compare" aria-labelledby="compare-heading">
+	<div class="wrap">
+		<div class="head rv">
+			<span class="eyebrow"><Icon name="bolt" /> Side by side</span>
+			<h2 id="compare-heading">MicroDegree vs Competition: Feature Comparison</h2>
+		</div>
+		<div class="table" role="table" aria-label="Feature comparison">
+			<div class="row th" role="row">
+				<span role="columnheader">Feature</span>
+				<span role="columnheader">MicroDegree</span>
+				<span role="columnheader">Typical Competitors</span>
+			</div>
+			{rows.map((r, i) => (
+				<div class="row" role="row" hidden={i >= VISIBLE} data-extra={i >= VISIBLE ? '' : undefined}>
+					<span class="f" role="rowheader">{r.feature}</span>
+					<span class="us" role="cell"><small aria-hidden="true">MicroDegree</small><i><Icon name="check" /></i>{r.micro}</span>
+					<span class="them" role="cell"><small aria-hidden="true">Typical Competitors</small><i><Icon name="close" /></i>{r.competitor}</span>
+				</div>
+			))}
+		</div>
+		{rows.length > VISIBLE && (
+			<div class="actions"><button type="button" class="btn btn-line btn-sm" data-compare-toggle aria-expanded="false">Show More ↓</button></div>
+		)}
+	</div>
+</section>
+
+<style>
+	.table { border: 2px solid var(--ink); border-radius: 26px; overflow: hidden; background: #fff; max-width: 1060px; margin-inline: auto; }
+	.row { display: grid; grid-template-columns: .8fr 1.2fr 1.2fr; }
+	.row + .row { border-top: 1px solid var(--line); }
+	.row > span { display: flex; align-items: center; gap: 12px; padding: 18px 22px; font-size: .93rem; }
+	.th > span { font-family: var(--head); font-weight: 800; font-size: 1.05rem; background: var(--ink); color: #fff; }
+	.th > span:nth-child(2) { background: var(--violet); }
+	.f { font-weight: 800; }
+	.us { background: var(--tint); font-weight: 700; }
+	.them { color: var(--muted); }
+	i { flex: none; width: 24px; height: 24px; display: grid; place-items: center; border-radius: 50%; font-size: .72rem; }
+	.us i { background: var(--mint); color: #08663a; }
+	.them i { background: var(--peach); color: var(--pink); }
+	small { display: none; }
+	.actions { margin-top: 24px; }
+	@media (max-width: 760px) {
+		/* Phones: one card per feature, MicroDegree above the typical alternative. */
+		.table { border: 0; background: none; border-radius: 0; display: grid; gap: 14px; }
+		.th { display: none; }
+		.row { grid-template-columns: minmax(0, 1fr); background: #fff; border: 2px solid var(--ink); border-radius: 20px; overflow: hidden; }
+		.row + .row { border-top: 2px solid var(--ink); }
+		.row > span { padding: 12px 16px; font-size: .88rem; }
+		.row > .f { justify-content: center; text-align: center; background: var(--ink); color: #fff; font-family: var(--head); font-size: 1rem; }
+		.row > .us, .row > .them { display: grid; grid-template-columns: auto 1fr; column-gap: 12px; row-gap: 2px; }
+		.them { border-top: 1px solid var(--line); }
+		small { display: block; grid-column: 2; font-size: .68rem; font-weight: 800; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
+		i { grid-column: 1; grid-row: 1 / span 2; align-self: center; }
+	}
+	@media (max-width: 560px) { .actions .btn { width: 100%; } }
+	@media (max-width: 359px) { .row > span { padding-inline: 12px; font-size: .82rem; } }
+</style>
+
+<script>
+	document.querySelectorAll<HTMLButtonElement>('[data-compare-toggle]').forEach((btn) => {
+		const section = btn.closest('section')!;
+		btn.addEventListener('click', () => {
+			const open = btn.getAttribute('aria-expanded') !== 'true';
+			btn.setAttribute('aria-expanded', String(open));
+			section.querySelectorAll<HTMLElement>('[data-extra]').forEach((el) => (el.hidden = !open));
+			btn.textContent = open ? 'Show Less ↑' : 'Show More ↓';
+			if (!open) section.scrollIntoView({ behavior: 'smooth' });
+		});
+	});
+</script>

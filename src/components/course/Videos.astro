@@ -1,0 +1,48 @@
+---
+import Icon from '../home/Icon.astro';
+interface Props {
+	heading: string;
+	sub?: string;
+	/** `base` is the poster path without ".webp"; a "-s" copy sits next to it. */
+	videos: { id: string; title: string; base: string }[];
+}
+const { heading, sub, videos } = Astro.props;
+---
+
+<section class="sec videos" aria-labelledby="videos-heading">
+	<div class="wrap">
+		<div class="head rv">
+			<span class="eyebrow"><Icon name="youtube" /> Learn before you join</span>
+			<h2 id="videos-heading">{heading}</h2>
+			{sub && <p>{sub}</p>}
+		</div>
+		<div class:list={['rail', { few: videos.length < 3 }]} id="vid-rail">
+			{videos.map((v) => (
+				<figure class="card">
+					<button type="button" class="yt" data-yt={v.id} data-title={v.title} aria-label={`Play video: ${v.title}`}>
+						<img src={`${v.base}.webp`} srcset={`${v.base}-s.webp 380w, ${v.base}.webp 480w`} sizes="(max-width: 640px) 80vw, (max-width: 960px) 45vw, 370px" alt="" width="480" height="270" loading="lazy" decoding="async" />
+						<span class="yt-play"><Icon name="play" /></span>
+					</button>
+					<figcaption>{v.title}</figcaption>
+				</figure>
+			))}
+		</div>
+		{videos.length > 2 && (
+			<div class="rail-ctrl">
+				<button type="button" class="round" aria-label="Previous video" data-rail="vid-rail" data-dir="-1"><Icon name="left" /></button>
+				<button type="button" class="round" aria-label="Next video" data-rail="vid-rail" data-dir="1"><Icon name="right" /></button>
+			</div>
+		)}
+	</div>
+</section>
+
+<style>
+	.videos { padding-bottom: 0; }
+	figure { width: calc((100% - 36px) / 3); padding: 10px; }
+	figure :global(.yt-frame) { display: block; }
+	figcaption { padding: 14px 8px 8px; font-weight: 750; font-size: .95rem; line-height: 1.4; }
+	.few { justify-content: center; }
+	.few figure { width: calc((100% - 18px) / 2); max-width: 520px; }
+	@media (max-width: 960px) { figure { width: calc((100% - 18px) / 2); } }
+	@media (max-width: 640px) { figure { width: 86%; } .few { flex-direction: column; } .few figure { width: 100%; } }
+</style>

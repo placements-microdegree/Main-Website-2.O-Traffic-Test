@@ -1,0 +1,42 @@
+---
+import Icon from '../home/Icon.astro';
+import { learnerReviews } from '../../data/courses/reviews';
+import { noOrphan } from '../../data/course';
+---
+
+<section class="sec sec-tint" id="reviews" aria-labelledby="rv-heading">
+	<div class="wrap">
+		<div class="head rv">
+			<span class="eyebrow"><Icon name="star" /> In their words</span>
+			<h2 id="rv-heading">Learners Review</h2>
+		</div>
+		<ul>
+			{learnerReviews.map((r, i) => (
+				<li class="card rv" style={`--d:${(i % 2) * 70}ms`}>
+					<figure>
+						<blockquote>{noOrphan(r.description)}</blockquote>
+						<figcaption>
+							<img src={r.avatar} alt="" width="48" height="48" loading="lazy" decoding="async" />
+							<div>
+								<b>{r.name}</b>
+								<span class="stars" role="img" aria-label={`${r.rating} out of 5 stars`}>{'★'.repeat(r.rating)}</span>
+							</div>
+						</figcaption>
+					</figure>
+				</li>
+			))}
+		</ul>
+	</div>
+</section>
+
+<style>
+	ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; max-width: 1060px; margin-inline: auto; }
+	li { padding: 26px; }
+	figure { height: 100%; display: flex; flex-direction: column; justify-content: space-between; gap: 18px; }
+	blockquote { margin: 0; color: var(--muted); font-size: .94rem; }
+	figcaption { display: flex; align-items: center; gap: 14px; padding-top: 16px; border-top: 1px solid var(--line); line-height: 1.4; }
+	figcaption div { display: grid; }
+	img { width: 48px; height: 48px; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 3px var(--lav); }
+	.stars { color: #e79a00; letter-spacing: 2px; font-size: .85rem; }
+	@media (max-width: 760px) { ul { grid-template-columns: minmax(0, 1fr); gap: 12px; } li { padding: 18px; } blockquote { font-size: .89rem; } }
+</style>

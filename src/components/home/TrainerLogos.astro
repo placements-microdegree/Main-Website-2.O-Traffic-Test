@@ -1,0 +1,22 @@
+---
+import { trainerLogos } from '../../data/home';
+---
+
+<section class="trainers" aria-labelledby="trainers-heading">
+	<div class="wrap"><h2 id="trainers-heading">Our expert trainers are from</h2></div>
+	<div class="marq">
+		<div class="marq-track" style="--dur:32s">
+			{[0, 1].map((copy) => trainerLogos.map(([f, n]) => (
+				<div class="logo" aria-hidden={copy ? 'true' : undefined}><img src={`/img/home/logo-${f}.webp`} alt={copy ? '' : `${n} company logo`} width="256" height="83" loading="lazy" decoding="async" /></div>
+			)))}
+		</div>
+	</div>
+</section>
+
+<style>
+	.trainers { padding-block: clamp(48px, 6vw, 72px) 8px; text-align: center; }
+	h2 { font-family: 'Jakarta', 'Jakarta Fallback', sans-serif; font-size: .78rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin-bottom: 22px; }
+	.logo { flex: none; width: 168px; margin-right: 28px; display: grid; place-items: center; }
+	.logo img { height: 44px; width: 100%; object-fit: contain; filter: grayscale(1); opacity: .72; transition: filter .3s, opacity .3s; }
+	.logo:hover img { filter: none; opacity: 1; }
+</style>

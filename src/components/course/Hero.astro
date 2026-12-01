@@ -1,0 +1,91 @@
+---
+import Icon from '../home/Icon.astro';
+import { srcset } from '../../data/course';
+
+interface Props {
+	title: string;
+	/** Part of the title shown in the brand gradient. */
+	highlight: string;
+	bullets: string[];
+	video: { id: string; title: string };
+	/** Short facts shown as chips above the title. */
+	facts: string[];
+	demoHref: string;
+	/** Attributes of the career counsellor button (Tally popup). */
+	counsellor: Record<string, string>;
+}
+const { title, highlight, bullets, video, facts, demoHref, counsellor } = Astro.props;
+const [before, after] = title.split(highlight);
+const params = `loop=1&playlist=${video.id}&controls=1&modestbranding=1&rel=0`;
+---
+
+<section id="hero" class="hero">
+	<div class="wrap grid">
+		<div class="intro">
+			<ul class="facts">{facts.map((f) => <li>{f}</li>)}</ul>
+			<h1>{before}<span class="grad keep">{highlight}</span><span class="keep">{after.replace(' Certification Program', '')}</span> <span class="keep">Certification Program</span></h1>
+			<p class="rating"><b>4.7</b><span class="stars" aria-hidden="true">★★★★★</span> Google Reviews</p>
+		</div>
+
+		<div class="media">
+			<div class="frame">
+				<button type="button" class="yt" data-yt={video.id} data-yt-params={params} data-title={video.title} aria-label={`Play video: ${video.title}`}>
+					<img src={`/img/course/yt-${video.id}.webp`} srcset={srcset(`yt-${video.id}`, 440, 800)} sizes="(max-width: 959px) 92vw, 560px" alt="" width="800" height="450" fetchpriority="high" decoding="async" />
+					<span class="yt-play"><Icon name="play" /></span>
+				</button>
+			</div>
+			<span class="sticker">▶ Watch the program intro</span>
+		</div>
+
+		<div class="body">
+			<ul class="points">{bullets.map((b) => <li><span><Icon name="check" /></span>{b}</li>)}</ul>
+			<div class="cta">
+				<a class="btn btn-hot" href={demoHref}><Icon name="play" /> Take a FREE Demo Now</a>
+				<a class="btn btn-line" href="#" {...counsellor}><Icon name="phone" /> Talk to our Career Counsellor</a>
+			</div>
+			<p class="jump">Jump to: <a href="#curriculum">Curriculum</a> <a href="#pricing">Pricing</a> <a href="#faq">FAQ</a></p>
+		</div>
+	</div>
+</section>
+
+<style>
+	.hero { position: relative; isolation: isolate; overflow: hidden; padding-block: clamp(28px, 5vw, 72px) clamp(48px, 6vw, 80px); }
+	.hero::before { content: ""; position: absolute; inset: 0; z-index: -1; background-image: radial-gradient(rgba(20, 18, 58, .13) 1.1px, transparent 1.2px); background-size: 22px 22px; -webkit-mask-image: linear-gradient(180deg, #000, transparent 85%); mask-image: linear-gradient(180deg, #000, transparent 85%); }
+	.grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-areas: "intro media" "body media"; grid-template-rows: auto auto; column-gap: clamp(32px, 5vw, 64px); row-gap: 22px; align-content: center; }
+	.intro { grid-area: intro; align-self: end; display: grid; gap: 18px; justify-items: start; }
+	.body { grid-area: body; align-self: start; display: grid; gap: 24px; }
+	.media { grid-area: media; align-self: center; position: relative; }
+	.facts { display: flex; flex-wrap: wrap; gap: 10px; }
+	.facts li { padding: 5px 13px; border-radius: 99px; background: #fff; border: 1.5px solid var(--ink); box-shadow: 3px 3px 0 var(--ink); font-size: .76rem; font-weight: 800; }
+	.facts li:first-child { background: var(--yellow); }
+	h1 { font-size: clamp(2rem, 4.4vw, 3.4rem); line-height: 1.1; }
+	.keep { white-space: nowrap; }
+	.rating { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; font-size: .95rem; color: var(--muted); }
+	.rating b { font-family: var(--head); font-size: 1.35rem; color: var(--ink); }
+	.stars { color: #e79a00; letter-spacing: 1px; }
+	.frame { border: 2px solid var(--ink); border-radius: 26px; padding: 8px; background: #fff; box-shadow: 12px 12px 0 var(--violet); }
+	.frame :global(.yt), .frame :global(.yt-frame) { display: block; border-radius: 18px; }
+	.sticker { position: absolute; left: -14px; bottom: -20px; padding: 8px 16px; border-radius: 14px; background: var(--ink); color: #fff; font-size: .8rem; font-weight: 800; rotate: -3deg; pointer-events: none; }
+	.points { display: grid; gap: 12px; font-weight: 650; }
+	.points li { display: flex; align-items: flex-start; gap: 12px; }
+	.points span { flex: none; width: 24px; height: 24px; margin-top: 1px; display: grid; place-items: center; border-radius: 50%; background: var(--mint); font-size: .7rem; }
+	.cta { display: flex; flex-wrap: wrap; gap: 14px; }
+	.cta .btn { padding-inline: 22px; }
+	.jump { font-size: .88rem; color: var(--muted); font-weight: 600; }
+	.jump a { display: inline-block; margin-left: 12px; padding-block: 4px; color: var(--violet); font-weight: 800; text-decoration: underline; text-underline-offset: 4px; }
+
+	@media (max-width: 959px) {
+		.grid { grid-template-columns: minmax(0, 1fr); grid-template-areas: "intro" "media" "body"; row-gap: 30px; }
+		.intro { justify-items: center; text-align: center; }
+		.facts { justify-content: center; }
+		.media { width: 100%; max-width: 620px; justify-self: center; padding-right: 8px; }
+		.body { max-width: 620px; width: 100%; justify-self: center; }
+		.jump { text-align: center; }
+	}
+	@media (max-width: 560px) {
+		h1 { font-size: clamp(1.55rem, 7.6vw, 2.4rem); }
+		.cta .btn { width: 100%; padding-inline: 16px; font-size: .93rem; }
+		.sticker { display: none; }
+		.frame { box-shadow: 8px 8px 0 var(--violet); }
+	}
+</style>

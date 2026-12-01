@@ -1,32 +1,47 @@
 ---
-import LPLayout from '../layouts/LPLayout.astro';
-import Herox from '../components/lp/genai/Herox.astro';
-import Highlights from '../components/lp/genai/Highlights.astro';
-import Counter from '../components/lp/Counter.astro';
-import Trainers from '../components/lp/genai/Trainers.astro';
-import JobRolesAndSkills from '../components/lp/genai/JobRolesAndSkills.astro';
-import Compare from '../components/lp/genai/Compare.astro';
-import Tools from '../components/lp/genai/Tools.astro';
-import CurriculumSection from '../components/lp/genai/CurriculumSection.astro';
-import Demo from '../components/lp/genai/Demo.astro';
-import CareerServices from '../components/lp/genai/CareerServices.astro';
-import Certificate from '../components/lp/genai/Certificate.astro';
-import Pricing from '../components/lp/genai/Pricing.astro';
-import Demovideo from '../components/lp/genai/Demovideo.astro';
-import Awards from '../components/Awards.astro'; // the home page's Awards & Recognition section
-import Reviews from '../components/lp/genai/Reviews.astro';
-import Logoslider from '../components/Trainers.astro'; // the home page's company-logo marquee
-import Supportedby from '../components/lp/genai/Supportedby.astro';
-import Faq from '../components/lp/Faq.astro';
+import HomeLayout from '../layouts/HomeLayout.astro';
+import Header from '../components/home/Header.astro';
+import Footer from '../components/home/Footer.astro';
+import MobileBar from '../components/home/MobileBar.astro';
+import Numbers from '../components/home/Numbers.astro';
+import Recognition from '../components/home/Recognition.astro';
+import TrainerLogos from '../components/home/TrainerLogos.astro';
+import Faq from '../components/home/Faq.astro';
+import Hero from '../components/course/Hero.astro';
+import Highlights from '../components/course/Highlights.astro';
+import Trainers from '../components/course/Trainers.astro';
+import Roles from '../components/course/Roles.astro';
+import Compare from '../components/course/Compare.astro';
+import Tools from '../components/course/Tools.astro';
+import Curriculum from '../components/course/Curriculum.astro';
+import Demo from '../components/course/Demo.astro';
+import CareerServices from '../components/course/CareerServices.astro';
+import Certificate from '../components/course/Certificate.astro';
+import Pricing from '../components/course/Pricing.astro';
+import Videos from '../components/course/Videos.astro';
+import Reviews from '../components/course/Reviews.astro';
+import BackedBy from '../components/course/BackedBy.astro';
+import { content as c } from '../data/courses/genai-content';
+import { srcset } from '../data/course';
 
 const description =
 	'Future-proof your tech career with Generative AI Certification. Learn LLMs, Prompt Engineering & AI tools in Kannada — by industry experts.';
+
+// Same links and Tally forms as before.
+const DEMO = '/genaidemo';
+const counsellor = { 'data-tally': 'wbOQP7', 'data-tally-fields': '{"course":"genai"}' };
+const call = { href: '#', ...counsellor };
+const videos = [
+	{ id: 'gQ7Kb8Vzgh4', title: 'AI Agents vs Generative AI vs Agentic AI', base: '/img/course/yt-gQ7Kb8Vzgh4' },
+	{ id: 'ltaorALQulw', title: 'Gen AI Roadmap for 2026', base: '/img/course/yt-ltaorALQulw' },
+];
 ---
 
-<LPLayout
+<HomeLayout
 	title="GenAI Course for IT Professionals | MicroDegree"
 	description={description}
 	path="/genai"
+	bodyClass="course"
 	keywords="GenAI course, Generative AI certification, LLM training, Prompt Engineering, AI tools course, GenAI for IT professionals, AI course Kannada, MicroDegree GenAI, AI training Bangalore"
 	schema={{
 		'@context': 'https://schema.org',
@@ -38,22 +53,56 @@ const description =
 		url: 'https://www.microdegree.work/genai',
 	}}
 >
-	<Herox />
-	<Highlights />
-	<Counter />
-	<Trainers />
-	<JobRolesAndSkills />
-	<Compare />
-	<Tools />
-	<CurriculumSection />
-	<Demo />
-	<CareerServices />
-	<Certificate />
-	<Pricing />
-	<Demovideo />
-	<Awards hideBrands />
-	<Reviews />
-	<Logoslider hideRule />
-	<Supportedby />
-	<Faq />
-</LPLayout>
+	<link slot="head" rel="preload" as="image" href="/img/course/yt-dXkr1kcdiRs.webp" imagesrcset={srcset('yt-dXkr1kcdiRs', 440, 800)} imagesizes="(max-width: 959px) 92vw, 560px" fetchpriority="high" />
+	<a class="skip" href="#main">Skip to content</a>
+	<Header demoHref={DEMO} />
+	<main id="main">
+		<Hero
+			title="Generative AI & Agentic AI Certification Program"
+			highlight="Agentic AI"
+			facts={['3 - 4 months', 'Live online classes', 'Taught in Kannada']}
+			bullets={[
+				'Build projects and learn.',
+				'Learn 10x Faster in Kannada.',
+				'Get Trained by Experts from OpenAI, Amazon, Google, NVIDIA & more.',
+				'Master Generative AI, LLMs, Prompt Engineering, RAG, and Agentic AI Systems',
+			]}
+			video={{ id: 'dXkr1kcdiRs', title: 'Generative AI & Agentic AI Certification Program Demo by MicroDegree' }}
+			demoHref="https://www.microdegree.work/genaidemo"
+			counsellor={counsellor}
+		/>
+		<Highlights items={c.highlights} />
+		<Numbers ctaHref="#curriculum" ctaLabel="View Curriculum" />
+		<Trainers trainers={c.trainers} />
+		<Roles heading="What are the top job roles in Generative AI?" roles={c.roles} />
+		<Compare rows={c.compare} />
+		<Tools tools={c.tools} courseName="Generative AI" />
+		<Curriculum heading="Generative AI Course Curriculum" plans={c.plans} initial="premium" tally="mZ46gA" downloadLabel="Click here to Download" />
+		<Demo
+			id="abcd"
+			headingId="genai-demo"
+			heading="Take a Free Demo Today"
+			lead="In this Exclusive Demo Session, you will learn:"
+			points={c.demoPoints}
+			subheading="AI for IT Professionals: Where Do I Start in 2026"
+			video={{ src: '/lp/genaidemo/genai-hero.mp4', poster: '/img/course/demo-genai-poster.webp', label: 'Preview of the MicroDegree Generative AI free demo session' }}
+			href={DEMO}
+		/>
+		<CareerServices services={c.services} imageAlt="Career services and placement assistance for Generative AI students at MicroDegree" />
+		<Certificate
+			text="Showcase your skills with Course Completion Certificate from Industry experts, validating your Generative AI expertise and boosting your career."
+			button="Join Generative AI Certification Program"
+			imageAlt="Sample Generative AI course completion certificate awarded by MicroDegree"
+			tally="wbOQP7"
+		/>
+		<Pricing tally="w8vg6A" />
+		<Videos heading="Checkout our GenAI Videos" sub="Start learning Generative AI in Kannada, from the roadmap to building AI agents." videos={videos} />
+		<Recognition showBrands={false} showNews={false} />
+		<Reviews />
+		<TrainerLogos />
+		<BackedBy />
+		<Faq call={call} />
+	</main>
+	<Footer />
+	<MobileBar demoHref={DEMO} call={call} />
+</HomeLayout>

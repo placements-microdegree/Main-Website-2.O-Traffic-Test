@@ -1,7 +1,10 @@
-// Shared behaviour for the home page. Section-specific behaviour lives with its component.
+// Shared behaviour for the home and course pages. Section-specific behaviour lives with its component.
 import { captureUtmParams, openTallyPopup } from './leads';
 
 captureUtmParams();
+
+const ready = () => setTimeout(() => document.documentElement.classList.add('ready'), 2500);
+if (document.readyState === 'complete') ready(); else addEventListener('load', ready, { once: true });
 
 // Arriving on /#section: jump again, instantly, once the target's neighbours have their real height.
 const landing = location.hash.length > 1 ? document.getElementById(location.hash.slice(1)) : null;
@@ -60,7 +63,7 @@ document.addEventListener('click', (e) => {
 	if (yt) {
 		const f = document.createElement('iframe');
 		f.className = 'yt-frame';
-		f.src = `https://www.youtube.com/embed/${yt.dataset.yt}?autoplay=1&rel=0`;
+		f.src = `https://www.youtube.com/embed/${yt.dataset.yt}?autoplay=1&${yt.dataset.ytParams || 'rel=0'}`;
 		f.title = yt.dataset.title || 'Video';
 		f.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
 		f.allowFullscreen = true;
@@ -81,6 +84,8 @@ document.addEventListener('click', (e) => {
 	const tally = t?.closest<HTMLElement>('[data-tally]');
 	if (tally) {
 		e.preventDefault();
-		openTallyPopup(tally.dataset.tally!);
+		let hiddenFields: Record<string, string> | undefined;
+		try { hiddenFields = tally.dataset.tallyFields ? JSON.parse(tally.dataset.tallyFields) : undefined; } catch { /* ignore bad JSON */ }
+		openTallyPopup(tally.dataset.tally!, { hiddenFields });
 	}
 });

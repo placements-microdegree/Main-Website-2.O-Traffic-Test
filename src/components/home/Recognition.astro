@@ -1,6 +1,8 @@
 ---
 import Icon from './Icon.astro';
 import { awards, brandLogos, newsVideos, srcset } from '../../data/home';
+interface Props { showBrands?: boolean; showNews?: boolean; }
+const { showBrands = true, showNews = true } = Astro.props;
 ---
 
 <section class="sec sec-white" aria-labelledby="recognition-heading">
@@ -11,9 +13,9 @@ import { awards, brandLogos, newsVideos, srcset } from '../../data/home';
 			<p>MicroDegree is proud to be acknowledged by some prominent publications and organizations.</p>
 		</div>
 
-		<ul class="brands rv">
+		{showBrands && <ul class="brands rv">
 			{brandLogos.map((b, i) => <li><img src={`/img/home/brand-${i + 1}.webp`} srcset={srcset(`brand-${i + 1}`, 180, b.width)} sizes="180px" width={b.width} height={b.height} alt={b.alt} loading="lazy" decoding="async" /></li>)}
-		</ul>
+		</ul>}
 
 		<div class="rail awards" id="award-rail">
 			{awards.map((e, i) => (
@@ -29,7 +31,7 @@ import { awards, brandLogos, newsVideos, srcset } from '../../data/home';
 		</div>
 		<div class="more"><a class="btn btn-line btn-sm" href="/Recognition" target="_blank" rel="noopener noreferrer">View More Events <Icon name="arrow" class="nudge" /></a></div>
 
-		<div id="news" class="news">
+		{showNews && <div id="news" class="news">
 			<h2 id="news-media-heading" class="rv">News &amp; Media Coverage</h2>
 			<div class="grid">
 				<img class="card clip" src="/img/home/news.webp" srcset={srcset('news', 460, 760)} sizes="(max-width: 760px) 90vw, 570px" alt="MicroDegree featured in news and media coverage" width="760" height="643" loading="lazy" decoding="async" />
@@ -42,7 +44,7 @@ import { awards, brandLogos, newsVideos, srcset } from '../../data/home';
 					))}
 				</div>
 			</div>
-		</div>
+		</div>}
 	</div>
 </section>
 

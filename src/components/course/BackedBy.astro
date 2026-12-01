@@ -1,0 +1,27 @@
+---
+import { brandLogos, srcset } from '../../data/home';
+---
+
+<section class="backed" aria-labelledby="backed-heading">
+	<div class="wrap">
+		<h2 id="backed-heading">We are backed by</h2>
+		<ul>
+			{brandLogos.map((b, i) => <li><img src={`/img/home/brand-${i + 1}.webp`} srcset={srcset(`brand-${i + 1}`, 180, b.width)} sizes="180px" width={b.width} height={b.height} alt={b.alt} loading="lazy" decoding="async" /></li>)}
+		</ul>
+	</div>
+</section>
+
+<style>
+	.backed { padding-block: 40px var(--space); }
+	h2 { text-align: center; font-size: clamp(1.4rem, 2.8vw, 2rem); margin-bottom: 24px; }
+	ul { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+	li { display: grid; place-items: center; height: 96px; padding: 14px 20px; background: #fff; border: 1px solid var(--line); border-radius: 18px; }
+	img { max-height: 60px; width: auto; max-width: 100%; object-fit: contain; }
+	li:nth-child(3) img { max-height: 76px; }
+	@media (max-width: 760px) {
+		ul { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+		li { height: 80px; padding: 12px; }
+		img { max-height: 46px; }
+		li:nth-child(3) img { max-height: 58px; }
+	}
+</style>

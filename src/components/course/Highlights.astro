@@ -1,0 +1,57 @@
+---
+import Icon from '../home/Icon.astro';
+import { highlightIcons, ratings } from '../../data/course';
+interface Props { items: string[]; }
+const { items } = Astro.props;
+---
+
+<section class="sec sec-tint" aria-labelledby="highlights-heading">
+	<div class="wrap">
+		<div class="head rv">
+			<span class="eyebrow"><Icon name="star" /> At a glance</span>
+			<h2 id="highlights-heading">Key Highlights</h2>
+		</div>
+		<ul class="list">
+			{items.map((t, i) => <li class="card rv" style={`--d:${(i % 4) * 60}ms`}><span><Icon name={highlightIcons[i % highlightIcons.length]} /></span>{t}</li>)}
+		</ul>
+		<ul class="ratings">
+			{ratings.map((r) => (
+				<li class="rv">
+					<b>{r.score}</b>
+					<span class="stars" role="img" aria-label={`${r.score} out of 5`}>★★★★<i>★</i></span>
+					<small>{r.source}</small>
+				</li>
+			))}
+		</ul>
+	</div>
+</section>
+
+<style>
+	.list { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+	.list li { display: grid; gap: 14px; align-content: start; padding: 22px; font-weight: 650; font-size: .94rem; line-height: 1.5; }
+	.list span { width: 46px; height: 46px; display: grid; place-items: center; border-radius: 14px; background: var(--lav); color: var(--violet); font-size: 1.1rem; }
+	.list li:nth-child(4n + 2) span { background: var(--peach); color: var(--pink); }
+	.list li:nth-child(4n + 3) span { background: var(--mint); color: #08663a; }
+	.list li:nth-child(4n) span { background: #fff0c2; color: var(--ink); }
+	.ratings { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; max-width: 760px; margin: 32px auto 0; }
+	.ratings li { display: grid; justify-items: center; gap: 4px; padding: 20px 10px; background: #fff; border: 2px solid var(--ink); border-radius: 20px; box-shadow: 5px 5px 0 var(--ink); }
+	.ratings b { font-family: var(--head); font-size: 2rem; line-height: 1; }
+	.stars { color: #e79a00; letter-spacing: 1px; }
+	.stars i { font-style: normal; opacity: .55; }
+	.ratings small { font-weight: 700; color: var(--muted); font-size: .8rem; }
+	@media (max-width: 900px) { .list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+	@media (max-width: 560px) {
+		.list { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+		.list li { grid-template-columns: auto 1fr; align-items: center; padding: 12px 14px; font-size: .88rem; }
+		.list span { width: 42px; height: 42px; }
+		.ratings { gap: 10px; }
+		.ratings li { padding: 14px 4px; box-shadow: 3px 3px 0 var(--ink); }
+		.ratings b { font-size: 1.5rem; }
+		.stars { font-size: .78rem; }
+		.ratings small { font-size: .68rem; text-align: center; }
+	}
+	@media (max-width: 359px) {
+		.list li { gap: 10px; padding: 10px; font-size: .8rem; }
+		.list span { width: 34px; height: 34px; }
+	}
+</style>

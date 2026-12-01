@@ -1,0 +1,36 @@
+---
+import Icon from '../home/Icon.astro';
+interface Props { tools: { name: string; logo: string }[]; courseName: string; }
+const { tools, courseName } = Astro.props;
+---
+
+<section class="sec sec-white" aria-labelledby="tools-heading">
+	<div class="wrap">
+		<div class="head rv">
+			<span class="eyebrow"><Icon name="bolt" /> Hands-on stack</span>
+			<h2 id="tools-heading">Tools Used</h2>
+		</div>
+		<ul>
+			{tools.map((t, i) => (
+				<li class="rv" style={`--d:${(i % 5) * 50}ms`}>
+					<img src={t.logo} alt={`${t.name} logo used in the ${courseName} course`} width="56" height="56" loading="lazy" decoding="async" />
+					<span>{t.name}</span>
+				</li>
+			))}
+		</ul>
+	</div>
+</section>
+
+<style>
+	ul { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; max-width: 980px; margin-inline: auto; }
+	li { width: calc((100% - 56px) / 5); display: grid; justify-items: center; gap: 10px; padding: 20px 8px 16px; background: var(--paper); border: 1px solid var(--line); border-radius: 20px; transition: translate .2s, border-color .2s, box-shadow .2s; }
+	li:hover { translate: 0 -4px; border-color: var(--ink); box-shadow: 0 6px 0 var(--ink); }
+	img { width: 56px; height: 56px; object-fit: contain; }
+	li span { font-size: .85rem; font-weight: 800; }
+	@media (max-width: 760px) {
+		ul { gap: 10px; }
+		li { width: calc((100% - 20px) / 3); padding: 14px 4px 12px; border-radius: 16px; }
+		img { width: 42px; height: 42px; }
+		li span { font-size: .75rem; }
+	}
+</style>

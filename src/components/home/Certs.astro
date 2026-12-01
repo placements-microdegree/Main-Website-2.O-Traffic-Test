@@ -1,6 +1,11 @@
 ---
 import Icon from './Icon.astro';
 import { certs } from '../../data/home';
+interface Props {
+	/** Attributes for the "Ask a counsellor" button; defaults to the home page's popup. */
+	ask?: Record<string, string>;
+}
+const { ask = { href: '#form', 'data-modal': 'counsellor' } } = Astro.props;
 ---
 
 <section class="sec certs" aria-labelledby="certs-heading">
@@ -19,7 +24,7 @@ import { certs } from '../../data/home';
 			))}
 			<li class="card ask rv" style="--d:180ms">
 				<p>Not sure which one fits your experience?</p>
-				<a class="btn btn-ink btn-sm" href="#form" data-modal="counsellor">Ask a counsellor</a>
+				<a class="btn btn-ink btn-sm" {...ask}>Ask a counsellor</a>
 			</li>
 		</ul>
 	</div>

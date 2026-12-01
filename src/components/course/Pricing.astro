@@ -1,0 +1,27 @@
+---
+import Icon from '../home/Icon.astro';
+interface Props { tally: string; }
+const { tally } = Astro.props;
+---
+
+<section class="pricing" id="pricing" aria-labelledby="pricing-heading">
+	<div class="wrap">
+		<div class="panel rv">
+			<div>
+				<h2 id="pricing-heading">Pricing Plan</h2>
+				<p>Get our detailed pricing straight to your inbox. Just fill out the form with your details.</p>
+			</div>
+			<a class="btn btn-ink" href="#" data-tally={tally}>Get Your Plan Now <Icon name="arrow" class="nudge" /></a>
+		</div>
+	</div>
+</section>
+
+<style>
+	.pricing { background: var(--yellow); border-block: 2px solid var(--ink); padding-block: clamp(44px, 6vw, 76px); }
+	.panel { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 28px; max-width: 980px; margin-inline: auto; }
+	.panel > div { display: grid; gap: 12px; max-width: 600px; }
+	h2 { font-size: clamp(2rem, 4.4vw, 3.2rem); }
+	p { font-size: 1.1rem; font-weight: 600; }
+	.btn { min-height: 60px; padding-inline: 34px; font-size: 1.05rem; box-shadow: 6px 6px 0 #fff; }
+	@media (max-width: 760px) { .panel { justify-content: center; text-align: center; } .btn { width: 100%; box-shadow: 4px 4px 0 #fff; } }
+</style>

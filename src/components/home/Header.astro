@@ -1,6 +1,8 @@
 ---
 import Icon from './Icon.astro';
+interface Props { /** Where the header's "Free Demo" buttons go. */ demoHref?: string; }
 import { PHONE, PHONE_HREF, LOGIN_HREF, DEMO_HREF, courses, demos, tools, announcements as a, srcset } from '../../data/home';
+const { demoHref = DEMO_HREF } = Astro.props;
 ---
 
 <div class="announce">
@@ -44,7 +46,7 @@ import { PHONE, PHONE_HREF, LOGIN_HREF, DEMO_HREF, courses, demos, tools, announ
 		<div class="right">
 			<a class="phone" href={PHONE_HREF}><Icon name="phone" /> {PHONE}</a>
 			<a class="login" href={LOGIN_HREF} target="_blank" rel="noopener noreferrer">Login</a>
-			<a class="btn btn-hot btn-sm cta" href={DEMO_HREF}>Free Demo</a>
+			<a class="btn btn-hot btn-sm cta" href={demoHref}>Free Demo</a>
 			<button type="button" id="burger" aria-label="Open navigation menu" aria-controls="drawer" aria-expanded="false"><Icon name="bars" /></button>
 		</div>
 	</div>
@@ -71,7 +73,7 @@ import { PHONE, PHONE_HREF, LOGIN_HREF, DEMO_HREF, courses, demos, tools, announ
 			</details>
 		</nav>
 		<div class="d-foot">
-			<a class="btn btn-hot" href={DEMO_HREF}>Join Free Demo Session</a>
+			<a class="btn btn-hot" href={demoHref}>Join Free Demo Session</a>
 			<a class="btn btn-line" href={PHONE_HREF}><Icon name="phone" /> {PHONE}</a>
 			<a class="btn btn-ink" href={LOGIN_HREF}>Login <Icon name="arrow" class="nudge" /></a>
 		</div>

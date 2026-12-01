@@ -2,11 +2,17 @@
 // Phone/tablet action bar: appears once the hero buttons scroll away and hides while the enquiry form is on screen.
 import Icon from './Icon.astro';
 import { DEMO_HREF } from '../../data/home';
+interface Props {
+	demoHref?: string;
+	/** Attributes for the "Call back" button; defaults to the home page's counsellor popup. */
+	call?: Record<string, string>;
+}
+const { demoHref = DEMO_HREF, call = { href: '#form', 'data-modal': 'counsellor' } } = Astro.props;
 ---
 
 <div class="mbar" id="mbar" inert>
-	<a class="btn btn-line" href="#form" data-modal="counsellor"><Icon name="phone" /> Call back</a>
-	<a class="btn btn-hot" href={DEMO_HREF}><Icon name="play" /> Free Demo</a>
+	<a class="btn btn-line" {...call}><Icon name="phone" /> Call back</a>
+	<a class="btn btn-hot" href={demoHref}><Icon name="play" /> Free Demo</a>
 </div>
 
 <style>

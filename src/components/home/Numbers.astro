@@ -1,6 +1,8 @@
 ---
 import Icon from './Icon.astro';
 import { stats } from '../../data/home';
+interface Props { ctaHref?: string; ctaLabel?: string; }
+const { ctaHref = '#courses', ctaLabel = 'Explore Courses' } = Astro.props;
 const fmt = new Intl.NumberFormat('en-IN');
 ---
 
@@ -18,7 +20,7 @@ const fmt = new Intl.NumberFormat('en-IN');
 		</dl>
 		<div class="mission rv">
 			<p><Icon name="medal" /> Our Mission: <strong>Skill 5 lakh learners by 2027</strong></p>
-			<a class="btn btn-ink" href="#courses">Explore Courses <Icon name="arrow" class="nudge" /></a>
+			<a class="btn btn-ink" href={ctaHref}>{ctaLabel} <Icon name="arrow" class="nudge" /></a>
 		</div>
 	</div>
 </section>

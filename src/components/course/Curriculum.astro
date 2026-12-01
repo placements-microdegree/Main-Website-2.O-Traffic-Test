@@ -1,0 +1,106 @@
+---
+import Icon from '../home/Icon.astro';
+interface Plan { value: string; label: string; modules: { title: string; desc: string[] }[]; }
+interface Props {
+	heading: string;
+	plans: Plan[];
+	/** Plan tab selected on load (only relevant with more than one plan). */
+	initial?: string;
+	/** Tally form that sends the complete curriculum. */
+	tally: string;
+	downloadLabel: string;
+}
+const { heading, plans, initial = plans[0].value, tally, downloadLabel } = Astro.props;
+const VISIBLE = 10;
+---
+
+<section class="sec sec-tint curriculum" id="curriculum" aria-labelledby="curriculum-heading">
+	<div class="wrap grid">
+		<div class="side">
+			<span class="eyebrow"><Icon name="book" /> Syllabus</span>
+			<h2 id="curriculum-heading">{heading}</h2>
+			<p>Download Complete Curriculum for more details.</p>
+			<a class="btn btn-hot" href="#" data-tally={tally}><Icon name="download" /> {downloadLabel}</a>
+		</div>
+
+		<div class="main">
+			{plans.length > 1 && (
+				<div class="tabs" role="tablist" aria-label="Plans">
+					{plans.map((p) => <button type="button" role="tab" id={`plan-tab-${p.value}`} aria-controls={`plan-${p.value}`} data-plan-tab={p.value} aria-selected={p.value === initial ? 'true' : 'false'}>{p.label}</button>)}
+				</div>
+			)}
+			{plans.map((p) => (
+				<div class="plan" id={`plan-${p.value}`} data-plan={p.value} hidden={p.value !== initial} role={plans.length > 1 ? 'tabpanel' : undefined} aria-labelledby={plans.length > 1 ? `plan-tab-${p.value}` : undefined}>
+					{plans.length > 1 && <p class="count">{p.modules.length} modules</p>}
+					{p.modules.map((m, i) => (
+						<details hidden={i >= VISIBLE} data-extra={i >= VISIBLE ? '' : undefined}>
+							<summary>{!m.title.startsWith('Module') && <span class="n" aria-hidden="true">{i + 1}</span>}<h3>{m.title}</h3><Icon name="down" class="chev" /></summary>
+							<ul>{m.desc.map((d) => <li>{d}</li>)}</ul>
+						</details>
+					))}
+					{p.modules.length > VISIBLE && (
+						<button type="button" class="btn btn-line btn-sm more" data-more data-count={p.modules.length - VISIBLE} aria-expanded="false">Show {p.modules.length - VISIBLE} more modules</button>
+					)}
+				</div>
+			))}
+			<a class="btn btn-ink bottom" href="#" data-tally={tally}><Icon name="download" /> {downloadLabel}</a>
+		</div>
+	</div>
+</section>
+
+<style>
+	.grid { display: grid; grid-template-columns: minmax(0, .75fr) minmax(0, 1.25fr); gap: clamp(32px, 5vw, 64px); align-items: start; }
+	.side { position: sticky; top: 100px; display: grid; gap: 18px; justify-items: start; }
+	h2 { font-size: clamp(1.8rem, 3.8vw, 2.8rem); }
+	.side p { color: var(--muted); }
+	.main { display: grid; gap: 14px; }
+	.tabs { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 4px; padding: 5px; border-radius: 99px; background: #fff; border: 2px solid var(--ink); }
+	.tabs button { padding: 10px 6px; border: 0; border-radius: 99px; background: none; font-weight: 800; font-size: .92rem; color: var(--muted); }
+	.tabs button[aria-selected="true"] { background: var(--ink); color: #fff; }
+	.plan { display: grid; gap: 10px; }
+	.count { font-size: .84rem; font-weight: 800; color: var(--muted); }
+	details { background: #fff; border: 2px solid transparent; border-radius: 18px; transition: border-color .2s; }
+	details[open] { border-color: var(--ink); box-shadow: 5px 5px 0 var(--violet); }
+	summary { list-style: none; display: flex; align-items: center; gap: 14px; padding: 15px 18px; cursor: pointer; }
+	summary::-webkit-details-marker { display: none; }
+	.n { flex: none; width: 34px; height: 34px; display: grid; place-items: center; border-radius: 11px; background: var(--lav); color: var(--violet); font-weight: 800; font-size: .85rem; }
+	h3 { flex: 1; font-family: 'Jakarta', 'Jakarta Fallback', sans-serif; font-size: .98rem; font-weight: 750; letter-spacing: 0; line-height: 1.45; }
+	summary :global(.chev) { flex: none; font-size: .75rem; transition: rotate .2s; }
+	details[open] summary :global(.chev) { rotate: 180deg; }
+	ul { list-style: disc; display: grid; gap: 8px; padding: 0 20px 20px 52px; color: var(--muted); font-size: .92rem; }
+	.more { justify-self: center; }
+	.bottom { justify-self: center; margin-top: 10px; }
+	@media (max-width: 860px) {
+		.grid { grid-template-columns: minmax(0, 1fr); }
+		.side { position: static; justify-items: center; text-align: center; }
+	}
+	@media (max-width: 560px) {
+		.side .btn, .bottom, .more { width: 100%; padding-inline: 14px; }
+		summary { gap: 12px; padding: 12px; }
+		.n { width: 30px; height: 30px; font-size: .78rem; }
+		h3 { font-size: .9rem; }
+		ul { padding: 0 14px 16px 34px; font-size: .87rem; }
+		details ul { padding-left: 32px; }
+		.tabs button { font-size: .85rem; }
+	}
+	@media (max-width: 359px) {
+		.n { display: none; }
+		.side .btn, .bottom { font-size: .86rem; }
+	}
+</style>
+
+<script>
+	document.querySelectorAll<HTMLElement>('.curriculum').forEach((root) => {
+		const tabs = root.querySelectorAll<HTMLButtonElement>('[data-plan-tab]');
+		tabs.forEach((tab) => tab.addEventListener('click', () => {
+			tabs.forEach((t) => t.setAttribute('aria-selected', String(t === tab)));
+			root.querySelectorAll<HTMLElement>('[data-plan]').forEach((p) => (p.hidden = p.dataset.plan !== tab.dataset.planTab));
+		}));
+		root.querySelectorAll<HTMLButtonElement>('[data-more]').forEach((btn) => btn.addEventListener('click', () => {
+			const open = btn.getAttribute('aria-expanded') !== 'true';
+			btn.setAttribute('aria-expanded', String(open));
+			btn.closest('[data-plan]')!.querySelectorAll<HTMLElement>('[data-extra]').forEach((el) => (el.hidden = !open));
+			btn.textContent = open ? 'Show less' : `Show ${btn.dataset.count} more modules`;
+		}));
+	});
+</script>
