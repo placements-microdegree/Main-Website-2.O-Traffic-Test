@@ -6,7 +6,6 @@ import Header from '../home/Header.astro';
 import Footer from '../home/Footer.astro';
 import Icon from '../home/Icon.astro';
 import DemoForm from './DemoForm.astro';
-import Numbers from '../home/Numbers.astro';
 import TrainerLogos from '../home/TrainerLogos.astro';
 import Trainers from '../course/Trainers.astro';
 import Roles from '../course/Roles.astro';
@@ -192,7 +191,6 @@ const single = demos.length === 1;
 			</div>
 		</section>
 
-		<Numbers ctaHref="#curriculum" ctaLabel="See the Curriculum" />
 		<Roles heading={course.rolesHeading} roles={course.roles} />
 		<Trainers trainers={course.trainers} />
 		<TrainerLogos />
@@ -201,7 +199,7 @@ const single = demos.length === 1;
 		<section class="sec" id="curriculum" aria-labelledby="curriculum-heading">
 			<div class="wrap">
 				<div class="head rv">
-					<span class="eyebrow"><Icon name="book" /> What you can build next</span>
+					<span class="eyebrow"><Icon name="book" /> Inside the program</span>
 					<h2 id="curriculum-heading">{course.topic} course curriculum preview</h2>
 					<p>Loved the demo? This is the live, project-based program that follows ({course.duration}).</p>
 				</div>
@@ -223,7 +221,7 @@ const single = demos.length === 1;
 					<span class="eyebrow"><Icon name="star" /> 4.7 on Google Reviews</span>
 					<h2 id="reviews-heading">What learners say</h2>
 				</div>
-				<div class="rail">
+				<div class="rail" id="review-rail" data-autoscroll>
 					{googleReviews.map((r) => (
 						<a class="card review" href={r.href} target="_blank" rel="noreferrer">
 							<span class="stars" aria-hidden="true">★★★★★</span>
@@ -231,6 +229,10 @@ const single = demos.length === 1;
 							<b>{r.name}</b>
 						</a>
 					))}
+				</div>
+				<div class="rail-ctrl">
+					<button type="button" class="round" aria-label="Previous review" data-rail="review-rail" data-dir="-1"><Icon name="left" /></button>
+					<button type="button" class="round" aria-label="Next review" data-rail="review-rail" data-dir="1"><Icon name="right" /></button>
 				</div>
 			</div>
 		</section>
@@ -261,7 +263,7 @@ const single = demos.length === 1;
 			</div>
 		</section>
 
-		<section class="final" aria-labelledby="final-heading">
+		<section class="final" id="final" aria-labelledby="final-heading">
 			<div class="wrap">
 				<h2 id="final-heading">Your next role starts with one free session.</h2>
 				<p>Join 1,00,000+ working IT professionals who learn with MicroDegree. {ratings[0].score}★ on {ratings[0].source}.</p>
@@ -331,7 +333,7 @@ const single = demos.length === 1;
 	.proof .stars { color: var(--ink); font-size: 1.5rem; letter-spacing: 6px; }
 	.proof h2 { font-size: clamp(1.4rem, 3.2vw, 2.3rem); max-width: 24ch; }
 
-	.points { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; max-width: 900px; margin: 0 auto 32px; }
+	.points { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; max-width: 1080px; margin: 0 auto 14px; }
 	.points li { display: flex; align-items: center; gap: 16px; padding: 20px; font-weight: 700; }
 	.points span { flex: none; width: 42px; height: 42px; display: grid; place-items: center; border-radius: 14px; background: var(--lav); color: var(--violet); font-family: var(--head); font-weight: 800; }
 
@@ -349,6 +351,7 @@ const single = demos.length === 1;
 	.steps h3 { font-size: 1.15rem; }
 	.steps p { font-size: .9rem; color: var(--muted); }
 	.mods { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; max-width: 900px; margin: 0 auto 28px; }
+	.mods li:last-child:nth-child(odd) { grid-column: 1 / -1; }
 	.mods li { display: flex; align-items: center; gap: 14px; padding: 16px 18px; font-weight: 700; font-size: .95rem; }
 	.mods span { flex: none; width: 36px; height: 36px; display: grid; place-items: center; border-radius: 12px; background: var(--lav); color: var(--violet); font-family: var(--head); font-weight: 800; }
 	.more { color: var(--muted); font-weight: 700; }
@@ -368,7 +371,7 @@ const single = demos.length === 1;
 	.review { width: min(360px, 82%); display: flex; flex-direction: column; gap: 14px; padding: 22px; }
 	.review:hover { border-color: var(--ink); }
 	.review .stars { color: #e79a00; letter-spacing: 2px; font-size: .85rem; }
-	.review .text { flex: 1; font-size: .9rem; color: var(--muted); }
+	.review .text { flex: 1; text-wrap: pretty; font-size: .9rem; color: var(--muted); }
 
 	.featured { padding-block: 48px var(--space); }
 	.featured h2 { text-align: center; font-size: clamp(1.4rem, 2.8vw, 2rem); margin-bottom: 24px; }
@@ -438,10 +441,29 @@ const single = demos.length === 1;
 	const start = () => setTimeout(watch, 1500);
 	if (document.readyState === 'complete') start(); else addEventListener('load', start, { once: true });
 
+	// Reviews rail: advances one card every few seconds, loops back at the end. Pauses on hover/focus/touch and while off screen.
+	const rail = document.querySelector<HTMLElement>('[data-autoscroll]');
+	if (rail && !saver) {
+		let paused = false, visible = false, timer = 0;
+		const next = () => {
+			if (paused || !visible) return;
+			const step = (rail.firstElementChild as HTMLElement).offsetWidth + 18;
+			const end = rail.scrollLeft + rail.clientWidth >= rail.scrollWidth - 4;
+			rail.scrollTo({ left: end ? 0 : rail.scrollLeft + step, behavior: 'smooth' });
+		};
+		const hold = (v: boolean) => () => { paused = v; };
+		['mouseenter', 'focusin', 'touchstart', 'pointerdown'].forEach((e) => rail.addEventListener(e, hold(true), { passive: true }));
+		['mouseleave', 'focusout'].forEach((e) => rail.addEventListener(e, hold(false)));
+		rail.addEventListener('touchend', () => setTimeout(() => { paused = false; }, 4000), { passive: true });
+		new IntersectionObserver(([e]) => { visible = e.isIntersecting; }, { threshold: 0.4 }).observe(rail);
+		timer = window.setInterval(next, 3500);
+		document.addEventListener('visibilitychange', () => { if (document.hidden) clearInterval(timer); else timer = window.setInterval(next, 3500); });
+	}
+
 	// Phone/tablet bar: shown after the demo cards scroll away, hidden again over the footer.
 	const bar = document.getElementById('dbar')!;
 	const seen = new Map<Element, boolean>();
-	const targets = [document.getElementById('hero')!, document.querySelector('footer')!];
+	const targets = [document.getElementById('hero')!, document.getElementById('final')!, document.querySelector('footer')!];
 	const io = new IntersectionObserver((entries) => {
 		for (const e of entries) seen.set(e.target, e.isIntersecting);
 		const hide = targets.some((t) => seen.get(t) ?? true);
