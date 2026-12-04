@@ -241,8 +241,8 @@ const slug = (t: string) => `sec-${t.replace(/[^a-z]/gi, '')}`;
 	.sh { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 24px; padding-bottom: 14px; border-bottom: 2px solid var(--ink); }
 	.sh h2 { font-size: clamp(1.5rem, 3vw, 2.2rem); scroll-margin-top: calc(var(--nav-h, 70px) + 80px); }
 	.sh span { flex: none; padding: 3px 12px; border-radius: 99px; background: var(--yellow); font-size: .78rem; font-weight: 800; }
-	.vgrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
-	.yt-card { display: flex; flex-direction: column; overflow: hidden; background: #fff; transition: translate .2s, border-color .2s, box-shadow .2s; }
+	.vgrid { display: flex; flex-wrap: wrap; justify-content: center; gap: 20px; }
+	.yt-card { width: calc((100% - 40px) / 3); display: flex; flex-direction: column; overflow: hidden; background: #fff; transition: translate .2s, border-color .2s, box-shadow .2s; }
 	.yt-card:hover { translate: -3px -3px; border-color: var(--ink); box-shadow: 6px 6px 0 var(--violet); }
 	.vframe { position: relative; aspect-ratio: 16 / 9; flex: none; background: linear-gradient(135deg, #1e1b4b, var(--violet)); overflow: hidden; }
 	.yt-thumb { position: absolute; inset: 0; display: block; width: 100%; height: 100%; padding: 0; border: 0; background: none; }
@@ -276,10 +276,11 @@ const slug = (t: string) => `sec-${t.replace(/[^a-z]/gi, '')}`;
 	.ask p { font-size: .9rem; font-weight: 700; padding-right: 22px; }
 	.ask-x { position: absolute; right: 8px; top: 8px; width: 28px; height: 28px; display: grid; place-items: center; border: 0; border-radius: 50%; background: var(--tint); font-size: .75rem; }
 	@media (max-width: 760px) {
-		.vgrid { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+		.vgrid { gap: 14px; }
+		.yt-card { width: 100%; }
 		.ask { display: none; }
 	}
-	@media (min-width: 761px) and (max-width: 1000px) { .vgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+	@media (min-width: 761px) and (max-width: 1000px) { .yt-card { width: calc((100% - 20px) / 2); } }
 	@media (max-width: 560px) { .hero .btn, .final .btn { width: 100%; } }
 </style>
 
