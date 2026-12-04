@@ -1,0 +1,565 @@
+---
+// Landing page for the live-recorded / self-paced courses (/PowerBi, /dockerandkubernetes, /java-at, /Pythonfull-stack)
+// in the same design as /awsdevops. Each page passes only its own copy; shared copy lives in components/lp/course/data.ts.
+import HomeLayout from '../../layouts/HomeLayout.astro';
+import Header from '../home/Header.astro';
+import Footer from '../home/Footer.astro';
+import Icon from '../home/Icon.astro';
+import TrainerLogos from '../home/TrainerLogos.astro';
+import Numbers from '../home/Numbers.astro';
+import { PHONE, PHONE_HREF } from '../../data/home';
+import * as shared from '../lp/course/data';
+
+type Action = { label: string; attrs: Record<string, string> };
+interface Props {
+	/** SEO */
+	title: string;
+	description: string;
+	path: string;
+	keywords: string;
+	/** Hero */
+	heading: string;
+	subtitle: string;
+	tags: string[];
+	heroVideo: string;
+	primary: Action;
+	secondary?: Action;
+	/** Main "enrol" link (Razorpay / checkout). */
+	enroll: { label: string; href: string };
+	/** Facts chips above the heading. */
+	facts?: string[];
+	highlightsTitle?: string;
+	highlights: { icon: string; label: string }[];
+	apply: string[];
+	/** Syllabus accordion (course content) or a phased roadmap. */
+	questions?: { question: string; answer: string[] }[];
+	roadmap?: { phase: string; title: string; items: string[] }[];
+	roadmapHeading?: string;
+	jobs?: { icon: string; title: string }[];
+	courseVideos: string[];
+	pricing?: boolean;
+	/** Images for the certificate section (one or several documents). */
+	certificates?: { src: string; alt: string }[];
+	certificateHeading?: string;
+	colleges?: { src: string; alt: string }[];
+	successStories?: string[];
+	awards?: { src: string; title: string; text: string }[];
+	feedbackImages?: string[];
+	reviews?: { avatar: string; name: string; text: string }[];
+	team?: string[];
+	googleReview?: boolean;
+	/** Course name used in alt text. */
+	topic: string;
+}
+const {
+	title, description, path, keywords, heading, subtitle, tags, heroVideo, primary, secondary, enroll, facts = [],
+	highlightsTitle = 'Course highlights', highlights, apply, questions = [], roadmap = [], roadmapHeading = 'Your learning roadmap', jobs = [], courseVideos,
+	pricing = true, certificates = [{ src: '/img/course/certificate.webp', alt: 'Course completion certificate from MicroDegree' }],
+	certificateHeading = 'Get your course completion certificate', colleges = [],
+	successStories = shared.successStories,
+	awards = shared.awards.map((a) => ({ src: a.imageUrl, title: a.title1, text: a.title2 })),
+	feedbackImages = shared.trainerFeedback, reviews = shared.reviews.map((r) => ({ avatar: r.avatar, name: r.name, text: r.text })),
+	team = shared.team, googleReview = false, topic,
+} = Astro.props;
+
+const ytId = (u: string) => u.split('/embed/')[1].split(/[?&]/)[0];
+const thumb = (id: string) => `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
+// Course icons come from the old Font Awesome class names.
+const icons: Record<string, string> = {
+	laptop: 'laptop', 'chalkboard-user': 'language', award: 'certificate', 'clock-rotate-left': 'clock', 'building-user': 'userCheck',
+	users: 'users', desktop: 'file', 'paper-plane': 'comments', database: 'projects', 'arrow-trend-up': 'bolt', 'chart-pie': 'calculator',
+	'chart-column': 'calculator', cloud: 'cloud', infinity: 'rotate', robot: 'robot', calendar: 'calendar', clock: 'clock', rupee: 'calculator',
+};
+const ic = (cls: string) => icons[cls.replace('fa-solid ', '').replace('fa-', '')] ?? 'bolt';
+const topicVideos = [...new Set(courseVideos)];
+const mobileCta = primary;
+---
+
+<HomeLayout
+	title={title}
+	description={description}
+	path={path}
+	keywords={keywords}
+	bodyClass="course live"
+	schema={{
+		'@context': 'https://schema.org',
+		'@type': 'Course',
+		name: heading,
+		description,
+		inLanguage: 'kn',
+		provider: { '@type': 'Organization', name: 'MicroDegree', sameAs: 'https://www.microdegree.work' },
+		url: `https://www.microdegree.work${path}`,
+		...(pricing ? { offers: { '@type': 'Offer', price: shared.pricing.price.replace(/[^0-9]/g, ''), priceCurrency: 'INR', url: enroll.href } } : {}),
+	}}
+>
+	<link slot="head" rel="preload" as="image" href={thumb(ytId(heroVideo))} fetchpriority="high" />
+	<a class="skip" href="#main">Skip to content</a>
+	<Header />
+	<main id="main">
+		<section class="hero" id="hero">
+			<div class="wrap grid">
+				<div class="intro">
+					{facts.length > 0 && <ul class="facts">{facts.map((f) => <li>{f}</li>)}</ul>}
+					<h1>{heading}</h1>
+					<p class="sub">{subtitle}</p>
+					<ul class="tags" aria-label="Topics covered">{tags.map((t) => <li>{t}</li>)}</ul>
+				</div>
+				<div class="media">
+					<div class="frame">
+						<button type="button" class="yt" data-yt={ytId(heroVideo)} data-yt-params="rel=0&modestbranding=1" data-title={`${heading} introduction`} aria-label={`Play video: ${heading} introduction`}>
+							<img src={thumb(ytId(heroVideo))} alt="" width="480" height="360" fetchpriority="high" decoding="async" />
+							<span class="play"><Icon name="play" /></span>
+						</button>
+					</div>
+				</div>
+				<div class="cta">
+					<a class="btn btn-hot" href="#" {...primary.attrs}><Icon name="play" /> {primary.label}</a>
+					{secondary && <a class="btn btn-line" href={secondary.attrs.href ?? '#'} {...secondary.attrs}><Icon name="phone" /> {secondary.label}</a>}
+				</div>
+			</div>
+		</section>
+
+		<section class="sec sec-white" aria-labelledby="hl-heading">
+			<div class="wrap">
+				<div class="head rv">
+					<span class="eyebrow"><Icon name="star" /> Why this course</span>
+					<h2 id="hl-heading">{highlightsTitle}</h2>
+				</div>
+				<ul class="hl">
+					{highlights.map((h, i) => <li class="card rv" style={`--d:${(i % 4) * 60}ms`}><i aria-hidden="true"><Icon name={ic(h.icon)} /></i>{h.label}</li>)}
+				</ul>
+				<div class="actions"><a class="btn btn-ink" href={enroll.href} target="_blank" rel="noopener noreferrer">Reserve Your Seat Now <Icon name="arrow" class="nudge" /></a></div>
+			</div>
+		</section>
+
+		<section class="sec" aria-labelledby="apply-heading">
+			<div class="wrap">
+				<div class="head rv">
+					<span class="eyebrow"><Icon name="userCheck" /> Eligibility</span>
+					<h2 id="apply-heading">Who can apply?</h2>
+				</div>
+				<ul class="apply">
+					{apply.map((a, i) => <li class="card rv" style={`--d:${(i % 3) * 60}ms`}><span aria-hidden="true"><Icon name="check" /></span>{a}</li>)}
+				</ul>
+			</div>
+		</section>
+
+		{colleges.length > 0 && (
+			<section class="colleges" aria-labelledby="col-heading">
+				<div class="wrap">
+					<h2 id="col-heading">Empowering colleges across Karnataka</h2>
+					<ul>{colleges.map((c) => <li><img src={c.src} alt={c.alt} width="115" height="55" loading="lazy" decoding="async" /></li>)}</ul>
+				</div>
+			</section>
+		)}
+
+		<Numbers ctaHref="#enroll" ctaLabel="Enrol Now" />
+
+		{roadmap.length > 0 && (
+			<section class="sec sec-tint" id="curriculum" aria-labelledby="road-heading">
+				<div class="wrap">
+					<div class="head rv">
+						<span class="eyebrow"><Icon name="projects" /> Roadmap</span>
+						<h2 id="road-heading">{roadmapHeading}</h2>
+					</div>
+					<ol class="road">
+						{roadmap.map((p, i) => (
+							<li class="card rv" style={`--d:${(i % 3) * 60}ms`}>
+								<span class="ph">Phase {p.phase}</span>
+								<h3>{p.title}</h3>
+								<ul>{p.items.map((it) => <li>{it}</li>)}</ul>
+							</li>
+						))}
+					</ol>
+					<div class="actions"><a class="btn btn-hot" href="#" {...primary.attrs}>{primary.label} <Icon name="arrow" class="nudge" /></a></div>
+				</div>
+			</section>
+		)}
+
+		{questions.length > 0 && (
+			<section class="sec sec-tint" id="curriculum" aria-labelledby="content-heading">
+				<div class="wrap">
+					<div class="head rv">
+						<span class="eyebrow"><Icon name="book" /> Syllabus</span>
+						<h2 id="content-heading">Course content</h2>
+					</div>
+					<div class="acc">
+						{questions.map((q) => (
+							<details name="course-content" class="card">
+								<summary><span>{q.question}</span><Icon name="down" /></summary>
+								<ul>{q.answer.map((a) => <li>{a}</li>)}</ul>
+							</details>
+						))}
+					</div>
+				</div>
+			</section>
+		)}
+
+		{jobs.length > 0 && (
+			<section class="sec" aria-labelledby="jobs-heading">
+				<div class="wrap">
+					<div class="head rv">
+						<span class="eyebrow"><Icon name="briefcase" /> Where it takes you</span>
+						<h2 id="jobs-heading">Job opportunities</h2>
+					</div>
+					<ul class="jobs">
+						{jobs.map((j, i) => <li class="card rv" style={`--d:${(i % 3) * 60}ms`}><i aria-hidden="true"><Icon name={ic(j.icon)} /></i><b>{j.title}</b></li>)}
+					</ul>
+				</div>
+			</section>
+		)}
+
+		<section class="sec sec-white" aria-labelledby="vid-heading">
+			<div class="wrap">
+				<div class="head rv">
+					<span class="eyebrow"><Icon name="video" /> Watch first</span>
+					<h2 id="vid-heading">Course videos</h2>
+				</div>
+				<ul class:list={['vids', { one: topicVideos.length === 1 }]}>
+					{topicVideos.map((v, i) => (
+						<li class="rv">
+							<div class="frame">
+								<button type="button" class="yt" data-yt={ytId(v)} data-title={`${topic} course video ${i + 1}`} aria-label={`Play ${topic} course video ${i + 1}`}>
+									<img src={thumb(ytId(v))} alt="" width="480" height="360" loading="lazy" decoding="async" />
+									<span class="play"><Icon name="play" /></span>
+								</button>
+							</div>
+						</li>
+					))}
+				</ul>
+				{secondary && <div class="actions"><a class="btn btn-hot" href={secondary.attrs.href ?? '#'} {...secondary.attrs}><Icon name="phone" /> {secondary.label}</a></div>}
+			</div>
+		</section>
+
+		{pricing && (
+			<section class="price" id="enroll" aria-labelledby="price-heading">
+				<div class="wrap">
+					<div class="panel rv">
+						<div>
+							<h2 id="price-heading">Pricing plan</h2>
+							<p class="amt">{shared.pricing.price} <sup>{shared.pricing.gst}</sup></p>
+							<p class="was">{shared.pricing.strike}</p>
+						</div>
+						<div class="right">
+							<ul>{shared.pricing.points.map((p) => <li><span aria-hidden="true"><Icon name="check" /></span>{p}</li>)}</ul>
+							<a class="btn btn-ink" href={enroll.href} target="_blank" rel="noopener noreferrer">Enroll Now <Icon name="arrow" class="nudge" /></a>
+						</div>
+					</div>
+				</div>
+			</section>
+		)}
+
+		<section class="sec" id={pricing ? undefined : 'enroll'} aria-labelledby="cert-heading">
+			<div class="wrap">
+				<div class="cert rv">
+					<ul class:list={['docs', { many: certificates.length > 1 }]}>
+						{certificates.map((c) => <li><img src={c.src} alt={c.alt} loading="lazy" decoding="async" /></li>)}
+					</ul>
+					<div class="info">
+						<h2 id="cert-heading">{certificateHeading}</h2>
+						<a class="btn btn-hot" href={enroll.href} target="_blank" rel="noopener noreferrer"><Icon name="play" /> {enroll.label}</a>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<section class="sec sec-tint" aria-labelledby="stories-heading">
+			<div class="wrap">
+				<div class="head rv">
+					<span class="eyebrow"><Icon name="medal" /> Results</span>
+					<h2 id="stories-heading">Our success stories</h2>
+				</div>
+				<div class="rail stories" id="story-rail">
+					{successStories.map((src, i) => <img class="card" src={src} alt={`MicroDegree learner success story ${i + 1}`} loading="lazy" decoding="async" />)}
+				</div>
+				<div class="rail-ctrl">
+					<button type="button" class="round" aria-label="Previous story" data-rail="story-rail" data-dir="-1"><Icon name="left" /></button>
+					<button type="button" class="round" aria-label="Next story" data-rail="story-rail" data-dir="1"><Icon name="right" /></button>
+				</div>
+				<div class="actions"><a class="btn btn-line btn-sm" href="https://www.microdegree.work/Testimonials" target="_blank" rel="noopener noreferrer">View all</a></div>
+			</div>
+		</section>
+
+		<section class="sec" aria-labelledby="awards-heading">
+			<div class="wrap">
+				<div class="head rv">
+					<span class="eyebrow"><Icon name="medal" /> Trusted &amp; recognised</span>
+					<h2 id="awards-heading">Awards &amp; recognition</h2>
+				</div>
+				<ul class="awards">
+					{awards.map((a, i) => (
+						<li class="card rv" style={`--d:${i * 60}ms`}>
+							<img src={a.src} alt={a.title} width="480" height="270" loading="lazy" decoding="async" />
+							<div><h3>{a.title}</h3><p>{a.text}</p></div>
+						</li>
+					))}
+				</ul>
+			</div>
+		</section>
+
+		<section class="sec sec-white" aria-labelledby="students-heading">
+			<div class="wrap">
+				<div class="head rv">
+					<span class="eyebrow"><Icon name="video" /> Real journeys</span>
+					<h2 id="students-heading">What our students say</h2>
+				</div>
+				<ul class="stu">
+					{shared.testimonials.map((t, i) => (
+						<li class="card rv" style={`--d:${i * 60}ms`}>
+							<div class="frame">
+								<button type="button" class="yt" data-yt={t.videoId} data-title={`${t.title1}, ${t.title2}`} aria-label={`Play: ${t.title1}, ${t.title2}`}>
+									<img src={thumb(t.videoId)} alt="" width="480" height="360" loading="lazy" decoding="async" />
+									<span class="play"><Icon name="play" /></span>
+								</button>
+							</div>
+							<div class="cap"><b>{t.title1}</b><span>{t.title2}</span></div>
+						</li>
+					))}
+				</ul>
+			</div>
+		</section>
+
+		<section class="sec" aria-labelledby="fb-heading">
+			<div class="wrap">
+				<div class="head rv">
+					<span class="eyebrow"><Icon name="comments" /> From our trainers</span>
+					<h2 id="fb-heading">Trainers feedback stories</h2>
+				</div>
+				<ul class="fb">
+					{feedbackImages.map((src, i) => <li class="rv" style={`--d:${(i % 2) * 60}ms`}><img class="card" src={src} alt={`Trainer feedback about MicroDegree learners ${i + 1}`} loading="lazy" decoding="async" /></li>)}
+				</ul>
+				<div class="actions"><a class="btn btn-hot" href={enroll.href} target="_blank" rel="noopener noreferrer"><Icon name="play" /> Enroll Now</a></div>
+			</div>
+		</section>
+
+		<section class="sec sec-tint" aria-labelledby="rv-heading">
+			<div class="wrap">
+				<div class="head rv">
+					<span class="eyebrow"><Icon name="star" /> Learner reviews</span>
+					<h2 id="rv-heading">Our reviews</h2>
+				</div>
+				<div class="rail revs" id="rev-rail">
+					{reviews.map((r) => (
+						<figure class="card review">
+							<span class="stars" aria-label="5 out of 5 stars">★★★★★</span>
+							<blockquote>{r.text}</blockquote>
+							<figcaption><img src={r.avatar} alt="" width="40" height="40" loading="lazy" decoding="async" />{r.name}</figcaption>
+						</figure>
+					))}
+				</div>
+				<div class="rail-ctrl">
+					<button type="button" class="round" aria-label="Previous review" data-rail="rev-rail" data-dir="-1"><Icon name="left" /></button>
+					<button type="button" class="round" aria-label="Next review" data-rail="rev-rail" data-dir="1"><Icon name="right" /></button>
+				</div>
+				{googleReview && <div class="actions"><img src="/img/courses/google-review/review.jpeg" alt="MicroDegree Google reviews rating" width="370" height="68" loading="lazy" decoding="async" /></div>}
+			</div>
+		</section>
+
+		<TrainerLogos />
+
+		<section class="sec" aria-labelledby="news-heading">
+			<div class="wrap">
+				<div class="head rv">
+					<span class="eyebrow"><Icon name="news" /> In the news</span>
+					<h2 id="news-heading">ಕನ್ನಡದ No.1 Tech-Skilling Platform</h2>
+				</div>
+				<div class="news">
+					<img class="card" src={shared.newsImage} alt="MicroDegree featured in news and media coverage" width="760" height="643" loading="lazy" decoding="async" />
+					<ul>
+						{shared.newsVideos.map((v, i) => (
+							<li>
+								<div class="frame">
+									<button type="button" class="yt" data-yt={ytId(v)} data-title={`MicroDegree in the media ${i + 1}`} aria-label={`Play: MicroDegree in the media ${i + 1}`}>
+										<img src={thumb(ytId(v))} alt="" width="480" height="360" loading="lazy" decoding="async" />
+										<span class="play"><Icon name="play" /></span>
+									</button>
+								</div>
+							</li>
+						))}
+					</ul>
+				</div>
+			</div>
+		</section>
+
+		<section class="sec sec-white" aria-labelledby="team-heading">
+			<div class="wrap">
+				<div class="head rv">
+					<span class="eyebrow"><Icon name="users" /> The team</span>
+					<h2 id="team-heading">Meet our stellar team</h2>
+				</div>
+				<ul class="team">
+					{team.map((src, i) => <li class:list={['rv', { wide: i === 1 || i === 2 }]}><img src={src} alt={`MicroDegree team photo ${i + 1}`} loading="lazy" decoding="async" /></li>)}
+				</ul>
+			</div>
+		</section>
+
+		<section class="final" aria-labelledby="final-heading">
+			<div class="wrap">
+				<h2 id="final-heading">Ready to start learning {topic}?</h2>
+				<p>Join 1,00,000+ learners. Live recorded classes, taught in Kannada.</p>
+				<div class="actions">
+					<a class="btn btn-hot" href={enroll.href} target="_blank" rel="noopener noreferrer"><Icon name="play" /> {enroll.label}</a>
+					<a class="btn btn-line" href={PHONE_HREF}><Icon name="phone" /> Call {PHONE}</a>
+				</div>
+			</div>
+		</section>
+	</main>
+	<Footer />
+
+	<div class="dbar" id="dbar" inert>
+		<a class="btn btn-hot" href="#" {...mobileCta.attrs}><Icon name="play" /> {mobileCta.label}</a>
+	</div>
+</HomeLayout>
+
+<style>
+	.hero { position: relative; isolation: isolate; overflow: hidden; padding-block: clamp(28px, 5vw, 72px) clamp(40px, 6vw, 72px); }
+	.hero::before { content: ""; position: absolute; inset: 0; z-index: -1; background-image: radial-gradient(rgba(20, 18, 58, .13) 1.1px, transparent 1.2px); background-size: 22px 22px; -webkit-mask-image: linear-gradient(180deg, #000, transparent 85%); mask-image: linear-gradient(180deg, #000, transparent 85%); }
+	.grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-areas: "intro media" "cta media"; column-gap: clamp(28px, 5vw, 64px); row-gap: 24px; align-items: center; }
+	.intro { grid-area: intro; align-self: end; display: grid; gap: 16px; justify-items: start; }
+	.media { grid-area: media; }
+	.cta { grid-area: cta; align-self: start; display: flex; flex-wrap: wrap; gap: 12px; }
+	.facts, .tags { display: flex; flex-wrap: wrap; gap: 8px; }
+	.facts li { padding: 5px 13px; border-radius: 99px; background: #fff; border: 1.5px solid var(--ink); box-shadow: 3px 3px 0 var(--ink); font-size: .76rem; font-weight: 800; }
+	.facts li:first-child { background: var(--yellow); }
+	h1 { font-size: clamp(2rem, 4.6vw, 3.4rem); }
+	.sub { color: var(--muted); font-weight: 600; font-size: clamp(1rem, 1.6vw, 1.2rem); max-width: 52ch; }
+	.tags li { padding: 5px 14px; border-radius: 99px; background: var(--lav); color: var(--violet); font-size: .84rem; font-weight: 800; }
+	.frame { position: relative; aspect-ratio: 16 / 9; overflow: hidden; border: 2px solid var(--ink); border-radius: 24px; background: #0b0a22; box-shadow: 8px 8px 0 var(--violet); }
+	.frame :global(.yt), .frame :global(.yt-frame) { position: absolute; inset: 0; display: block; width: 100%; height: 100%; padding: 0; border: 0; background: none; }
+	.frame img { width: 100%; height: 100%; object-fit: cover; }
+	.play { position: absolute; left: 50%; top: 50%; translate: -50% -50%; width: 64px; height: 64px; display: grid; place-items: center; border-radius: 50%; background: var(--pink); color: #fff; font-size: 1.2rem; box-shadow: 0 10px 26px -8px rgba(0, 0, 0, .6); transition: scale .2s; }
+	.play :global(svg) { margin-left: .15em; }
+	.yt:hover .play { scale: 1.1; }
+
+	.hl { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; max-width: 980px; margin: 0 auto 32px; }
+	.hl li { width: calc((100% - 14px) / 2); display: flex; align-items: center; gap: 16px; padding: 16px 18px; font-weight: 700; }
+	.hl i, .jobs i { flex: none; width: 46px; height: 46px; display: grid; place-items: center; border-radius: 14px; background: var(--yellow); }
+	.apply { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; max-width: 980px; margin-inline: auto; }
+	.apply li { width: calc((100% - 28px) / 3); display: flex; align-items: center; gap: 14px; padding: 18px 20px; font-weight: 700; }
+	.apply span { flex: none; width: 30px; height: 30px; display: grid; place-items: center; border-radius: 50%; background: var(--mint); color: #08663a; font-size: .8rem; }
+	.colleges { padding-block: 0 var(--space); text-align: center; }
+	.colleges h2 { font-size: clamp(1.3rem, 2.8vw, 1.9rem); margin-bottom: 20px; }
+	.colleges ul { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+	.colleges li { display: grid; place-items: center; width: 150px; height: 82px; padding: 10px 14px; background: #fff; border: 1px solid var(--line); border-radius: 16px; }
+	.colleges img { max-height: 54px; width: auto; max-width: 100%; object-fit: contain; }
+
+	.road { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+	.road > li { display: grid; gap: 10px; align-content: start; padding: 24px; background: #fff; }
+	.ph { justify-self: start; padding: 3px 12px; border-radius: 99px; background: var(--yellow); font-family: var(--head); font-weight: 800; font-size: .8rem; }
+	.road h3 { font-size: 1.2rem; }
+	.road ul { display: grid; gap: 6px; }
+	.road ul li { position: relative; padding-left: 20px; font-size: .92rem; color: var(--muted); }
+	.road ul li::before { content: ""; position: absolute; left: 0; top: .6em; width: 8px; height: 8px; border-radius: 50%; background: var(--violet); }
+	.acc { display: grid; gap: 10px; max-width: 860px; margin-inline: auto; }
+	.acc details { padding: 0 20px; background: #fff; }
+	.acc details[open] { border-color: var(--ink); box-shadow: 5px 5px 0 var(--violet); }
+	.acc summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 16px 0; font-weight: 800; cursor: pointer; list-style: none; }
+	.acc summary::-webkit-details-marker { display: none; }
+	.acc summary :global(svg) { flex: none; transition: rotate .2s; }
+	.acc details[open] summary :global(svg) { rotate: 180deg; }
+	.acc ul { display: grid; gap: 6px; padding: 0 0 18px 18px; list-style: disc; color: var(--muted); font-size: .94rem; }
+	.jobs { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; max-width: 980px; margin-inline: auto; }
+	.jobs li { display: flex; align-items: center; gap: 14px; width: calc((100% - 28px) / 3); padding: 16px 20px; }
+	.vids { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; max-width: 980px; margin: 0 auto 28px; }
+	.vids.one { grid-template-columns: minmax(0, 720px); justify-content: center; }
+	.vids .frame { box-shadow: 6px 6px 0 var(--violet); }
+	.vids li:nth-child(2) .frame { box-shadow: 6px 6px 0 var(--pink); }
+
+	.price { background: var(--yellow); border-block: 2px solid var(--ink); padding-block: clamp(44px, 6vw, 76px); }
+	.panel { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: clamp(24px, 5vw, 56px); align-items: center; max-width: 980px; margin-inline: auto; }
+	.panel h2 { font-size: clamp(2rem, 4.4vw, 3.2rem); }
+	.amt { margin-top: 10px; font-family: var(--head); font-weight: 800; font-size: clamp(2.6rem, 6vw, 4rem); line-height: 1.1; }
+	.amt sup { font-size: 1rem; font-weight: 700; }
+	.was { font-family: var(--head); font-weight: 800; font-size: 1.6rem; color: var(--pink); text-decoration: line-through; }
+	.right { display: grid; gap: 22px; justify-items: start; }
+	.right ul { display: grid; gap: 12px; }
+	.right li { display: flex; gap: 12px; align-items: flex-start; font-weight: 700; }
+	.right li span { flex: none; width: 26px; height: 26px; display: grid; place-items: center; border-radius: 50%; background: #fff; border: 1.5px solid var(--ink); font-size: .7rem; }
+	.price .btn { min-height: 58px; padding-inline: 32px; box-shadow: 6px 6px 0 #fff; }
+
+	.cert { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(24px, 5vw, 56px); align-items: center; }
+	.docs { display: grid; gap: 14px; }
+	.docs img { width: 100%; height: auto; padding: 8px; background: #fff; border: 2px solid var(--ink); border-radius: 18px; box-shadow: 6px 6px 0 var(--violet); }
+	.docs.many { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+	.docs.many li:first-child { grid-column: 1 / -1; }
+	.info { display: grid; gap: 22px; justify-items: start; }
+	.info h2 { font-size: clamp(1.7rem, 3.6vw, 2.6rem); }
+
+	.rail-ctrl + .actions { margin-top: 28px; }
+	.rail.stories { padding-block: 10px 16px; }
+	.rail.stories .card { width: min(280px, 72%); height: auto; align-self: flex-start; }
+	.revs .review { width: min(380px, 84%); display: flex; flex-direction: column; gap: 12px; padding: 22px; margin: 0; }
+	.review .stars { color: #e79a00; letter-spacing: 2px; font-size: .9rem; }
+	.review blockquote { margin: 0; flex: 1; font-size: .9rem; color: var(--muted); text-wrap: pretty; }
+	.review figcaption { display: flex; align-items: center; gap: 12px; font-weight: 800; }
+	.review img { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; }
+
+	.awards { display: flex; flex-wrap: wrap; justify-content: center; gap: 18px; }
+	.awards li { width: calc((100% - 36px) / 3); overflow: hidden; background: #fff; transition: translate .2s, border-color .2s, box-shadow .2s; }
+	.awards li:hover { translate: -3px -3px; border-color: var(--ink); box-shadow: 6px 6px 0 var(--violet); }
+	.awards img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+	.awards div { display: grid; gap: 6px; padding: 18px 20px 22px; }
+	.awards h3 { font-size: 1.1rem; }
+	.awards p { font-size: .88rem; color: var(--muted); }
+	.stu { display: flex; flex-wrap: wrap; justify-content: center; gap: 18px; }
+	.stu li { width: calc((100% - 36px) / 3); overflow: hidden; background: var(--paper); }
+	.stu .frame { border: 0; border-bottom: 2px solid var(--ink); border-radius: 0; box-shadow: none; }
+	.cap { display: grid; padding: 16px 20px 20px; }
+	.cap b { font-family: var(--head); font-size: 1.15rem; }
+	.cap span { color: var(--violet); font-weight: 800; }
+	.fb { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; align-items: start; max-width: 980px; margin: 0 auto 28px; }
+	.fb img { width: 100%; height: auto; display: block; overflow: hidden; }
+	.news { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 18px; align-items: stretch; }
+	.news > img { width: 100%; height: 100%; object-fit: cover; }
+	.news ul { display: grid; gap: 18px; }
+	.team { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+	.team li { overflow: hidden; height: clamp(170px, 20vw, 280px); border: 2px solid var(--ink); border-radius: 22px; }
+	.team li.wide { grid-column: span 2; }
+	.team img { width: 100%; height: 100%; object-fit: cover; transition: scale .4s; }
+	.team li:hover img { scale: 1.05; }
+	.final { background: var(--ink); color: #fff; text-align: center; padding-block: clamp(48px, 7vw, 88px); }
+	.final .wrap { display: grid; justify-items: center; gap: 16px; }
+	.final h2 { font-size: clamp(1.7rem, 4vw, 2.8rem); max-width: 22ch; }
+	.final p { color: rgba(255, 255, 255, .8); max-width: 52ch; }
+	.final .btn-line { background: transparent; color: #fff; border-color: #fff; }
+	.dbar { position: fixed; inset: auto 0 0; z-index: 95; padding: 10px 14px calc(10px + env(safe-area-inset-bottom)); background: #fff; border-top: 2px solid var(--ink); translate: 0 110%; transition: translate .28s ease; }
+	.dbar.show { translate: 0; }
+	.dbar .btn { width: 100%; min-height: 48px; }
+	@media (min-width: 1024px) { .dbar { display: none; } }
+
+	@media (max-width: 960px) {
+		.grid { grid-template-columns: minmax(0, 1fr); grid-template-areas: "intro" "media" "cta"; }
+		.intro { justify-items: center; text-align: center; }
+		.facts, .tags, .cta { justify-content: center; }
+		.road { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+		.awards li, .stu li { width: calc((100% - 18px) / 2); }
+		.apply li { width: calc((100% - 14px) / 2); }
+		.jobs li { width: calc((100% - 14px) / 2); }
+		.panel, .cert, .news { grid-template-columns: minmax(0, 1fr); }
+	}
+	@media (max-width: 640px) {
+		.road, .fb, .vids { grid-template-columns: minmax(0, 1fr); }
+		.hl, .apply { gap: 10px; }
+		.hl li, .apply li, .awards li, .stu li { width: 100%; }
+		.awards, .stu { gap: 14px; }
+		.jobs li { width: 100%; }
+		.team { grid-template-columns: minmax(0, 1fr); }
+		.team li, .team li.wide { grid-column: auto; height: 190px; }
+		.hero .btn, .final .btn, .actions .btn { width: 100%; }
+		.frame { border-radius: 18px; box-shadow: 5px 5px 0 var(--violet); }
+	}
+</style>
+
+<script>
+	// Phone/tablet bar: shown after the hero buttons scroll away, hidden again over the final CTA and footer.
+	const bar = document.getElementById('dbar')!;
+	const seen = new Map<Element, boolean>();
+	const targets = [document.getElementById('hero')!, document.querySelector('.final')!, document.querySelector('footer')!];
+	const io = new IntersectionObserver((entries) => {
+		for (const e of entries) seen.set(e.target, e.isIntersecting);
+		const hide = targets.some((t) => seen.get(t) ?? true);
+		bar.classList.toggle('show', !hide);
+		bar.inert = hide;
+	});
+	targets.forEach((t) => io.observe(t));
+</script>

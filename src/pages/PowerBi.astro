@@ -1,6 +1,5 @@
 ---
-import LPLayout from '../layouts/LPLayout.astro';
-import CourseLanding from '../components/lp/course/CourseLanding.astro';
+import LiveCourse from '../components/course/LiveCourse.astro';
 
 const description =
 	"Master Business Intelligence with Power BI from industry experts and become a solid professional in data visualization and reporting. Learn in Kannada with MicroDegree.";
@@ -106,25 +105,26 @@ const jobs = [
 	{ icon: 'fa-solid fa-chart-pie', title: 'Power BI Developer' },
 	{ icon: 'fa-solid fa-chart-column', title: 'Data Analyst' },
 ];
+const title = 'Power BI Certification Course | MicroDegree';
 ---
 
-<LPLayout
-	title="Power BI Certification Course | MicroDegree"
+<LiveCourse
+	title={title}
 	description={description}
 	path="/PowerBi"
->
-	<CourseLanding
-		title="Power BI Certification"
-		subtitle="Master Business Intelligence with Power BI from Industry Experts to become a solid Professional in Data Visualization & Reporting"
-		tags={['Visualization', 'Power Query', 'Data Modelling', 'Case Study', 'DAX', 'HR Analytics']}
-		heroVideo="https://www.youtube.com/embed/iHSojRh9Axg?autoplay=1&loop=1&playlist=iHSojRh9Axg&si=KevFNkGwzIC9_ni8"
-		joinLabel="Join Power BI Certification"
-		enrollHref="https://rzp.io/rzp/4VtHY4x"
-		apply={['Project Managers', 'Data Scientists', 'Product Owners', 'Freshers', 'Early Professionals', 'Any Degree Professionals']}
-		highlightsTitle="Course Highlights:"
-		highlights={highlights}
-		jobs={jobs}
-		courseVideos={['https://www.youtube.com/embed/Jlm-UUjWgcw', 'https://www.youtube.com/embed/iHSojRh9Axg']}
-		questions={questions}
-	/>
-</LPLayout>
+	keywords="Power BI course, Power BI certification, Power BI in Kannada, DAX, data visualization course, Power Query, data analyst course Bangalore"
+	topic="Power BI"
+	heading="Power BI Certification"
+	subtitle="Master Business Intelligence with Power BI from Industry Experts to become a solid Professional in Data Visualization & Reporting"
+	tags={['Visualization', 'Power Query', 'Data Modelling', 'Case Study', 'DAX', 'HR Analytics']}
+	heroVideo="https://www.youtube.com/embed/iHSojRh9Axg?autoplay=1&loop=1&playlist=iHSojRh9Axg&si=KevFNkGwzIC9_ni8"
+	primary={{ label: 'Join Power BI Certification', attrs: { 'data-tally': '3XYG2O' } }}
+	secondary={{ label: 'Talk to our Career Counsellor', attrs: { href: 'tel:08047109999' } }}
+	enroll={{ label: 'Join Power BI Certification', href: 'https://rzp.io/rzp/4VtHY4x' }}
+	highlightsTitle="Course Highlights"
+	highlights={highlights}
+	apply={['Project Managers', 'Data Scientists', 'Product Owners', 'Freshers', 'Early Professionals', 'Any Degree Professionals']}
+	jobs={jobs}
+	courseVideos={['https://www.youtube.com/embed/Jlm-UUjWgcw', 'https://www.youtube.com/embed/iHSojRh9Axg']}
+	questions={questions}
+/>

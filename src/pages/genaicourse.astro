@@ -1,13 +1,37 @@
 ---
-import LPLayout from '../layouts/LPLayout.astro';
-import AdPage from '../components/lp/adpage2/AdPage.astro';
+import AdLanding from '../components/ad/AdLanding.astro';
+import { content } from '../data/courses/genai-content';
 ---
 
-<LPLayout
+<AdLanding
 	title="Generative AI & Agentic AI Certification Program in Kannada | MicroDegree"
 	description="Master Generative AI, LLMs, Prompt Engineering, RAG and Agentic AI systems in Kannada. Live online classes and real projects."
 	path="/genaicourse"
-	bare
->
-	<AdPage />
-</LPLayout>
+	keywords="Generative AI course in Kannada, Agentic AI course, LLM training, RAG, prompt engineering course, GenAI for IT professionals, AI course Bangalore"
+	hero={{
+		title: 'Generative AI & Agentic AI Certification Program',
+		highlight: 'Agentic AI',
+		facts: ['3 - 4 months', 'Live online classes', 'Taught in Kannada'],
+		bullets: [
+			'Build projects and learn.',
+			'Learn 10x Faster in Kannada.',
+			'Get Trained by Experts from OpenAI, Amazon, Google, NVIDIA & more.',
+			'Master Generative AI, LLMs, Prompt Engineering, RAG, and Agentic AI Systems',
+		],
+		video: { id: 'dXkr1kcdiRs', title: 'Generative AI & Agentic AI Certification Program Demo by MicroDegree' },
+	}}
+	content={content}
+	topic="Generative AI"
+	rolesHeading="What are the top job roles in Generative AI?"
+	demos={[
+		{ table: 'demo_genai', redirect: '/demovideo3', heading: 'AI for IT Professionals: Where Do I Start in 2026', video: '/lp/genaidemo/genai-hero.mp4', poster: '/img/course/demo-genai-frame.webp', videoLabel: 'Generative AI career demo covering AI tools and AI agents' },
+	]}
+	tally={{ counsellor: 'wbOQP7', counsellorFields: '{"course":"genai"}', curriculum: 'mZ46gA', pricing: 'w8vg6A' }}
+	curriculum={{ heading: 'Generative AI Course Curriculum', initial: 'premium', downloadLabel: 'Click here to Download' }}
+	certificate={{
+		text: 'Showcase your skills with Course Completion Certificate from Industry experts, validating your Generative AI expertise and boosting your career.',
+		button: 'Join Generative AI Certification Program',
+		imageAlt: 'Sample Generative AI course completion certificate awarded by MicroDegree',
+	}}
+	careerAlt="Career services and placement assistance for Generative AI students at MicroDegree"
+/>

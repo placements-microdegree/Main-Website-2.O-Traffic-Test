@@ -1,6 +1,5 @@
 ---
-import LPLayout from '../layouts/LPLayout.astro';
-import CourseLanding from '../components/lp/course/CourseLanding.astro';
+import LiveCourse from '../components/course/LiveCourse.astro';
 
 const description =
 	"Learn Java Automation Testing with Selenium from industry experts and become a job-ready automation tester. Learn in Kannada with MicroDegree.";
@@ -60,25 +59,26 @@ const jobs = [
 	{ icon: 'fa-solid fa-arrow-trend-up', title: 'Manual Test Engineer' },
 	{ icon: 'fa-solid fa-chart-pie', title: 'SDET' },
 ];
+const title = 'Java Automation Testing Course | MicroDegree';
 ---
 
-<LPLayout
-	title="Java Automation Testing Course | MicroDegree"
+<LiveCourse
+	title={title}
 	description={description}
 	path="/java-at"
->
-	<CourseLanding
-		title="Automation Testing - JAVA Certification"
-		subtitle="Master Automation Testing and learn most in-demand skills like Core Java, Selenium & Automation testing to become a solid QA Professional"
-		tags={['Selenium', 'Maven', 'Framework', 'Browser Testing', 'Annotation', 'Resume Building']}
-		heroVideo="https://www.youtube.com/embed/5I24Xi3Ee2U?autoplay=1&loop=1&playlist=5I24Xi3Ee2U&si=OmqMFs5v5Si_8DaV"
-		joinLabel="Join JAVA Automation Testing"
-		enrollHref="https://pages.razorpay.com/pl_JTqvD0Sdy2QcLn/view"
-		apply={['Any Degree, Engineering', 'Students/Freshers', 'Early Professionals', 'No prior coding experience required']}
-		highlightsTitle="Course Highlights:"
-		highlights={highlights}
-		jobs={jobs}
-		courseVideos={['https://www.youtube.com/embed/2w2ggu8vUc0']}
-		questions={questions}
-	/>
-</LPLayout>
+	keywords="Java automation testing course, Selenium course, automation testing in Kannada, SDET course, QA automation training Bangalore"
+	topic="Java Automation Testing"
+	heading="Automation Testing - JAVA Certification"
+	subtitle="Master Automation Testing and learn most in-demand skills like Core Java, Selenium & Automation testing to become a solid QA Professional"
+	tags={['Selenium', 'Maven', 'Framework', 'Browser Testing', 'Annotation', 'Resume Building']}
+	heroVideo="https://www.youtube.com/embed/5I24Xi3Ee2U?autoplay=1&loop=1&playlist=5I24Xi3Ee2U&si=OmqMFs5v5Si_8DaV"
+	primary={{ label: 'Join JAVA Automation Testing', attrs: { 'data-tally': '3XYG2O' } }}
+	secondary={{ label: 'Talk to our Career Counsellor', attrs: { href: 'tel:08047109999' } }}
+	enroll={{ label: 'Join JAVA Automation Testing', href: 'https://pages.razorpay.com/pl_JTqvD0Sdy2QcLn/view' }}
+	highlightsTitle="Course Highlights"
+	highlights={highlights}
+	apply={['Any Degree, Engineering', 'Students/Freshers', 'Early Professionals', 'No prior coding experience required']}
+	jobs={jobs}
+	courseVideos={['https://www.youtube.com/embed/2w2ggu8vUc0']}
+	questions={questions}
+/>

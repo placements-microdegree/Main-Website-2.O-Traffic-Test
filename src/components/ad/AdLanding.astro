@@ -1,0 +1,219 @@
+---
+// Google Ads landing page (/cloud-devops-certification, /tech-course, /genaicourse): the course page content in the new design,
+// with a focused header (no site navigation to leak traffic) and demo sign-up pop-ups instead of links.
+import HomeLayout from '../../layouts/HomeLayout.astro';
+import Footer from '../home/Footer.astro';
+import Icon from '../home/Icon.astro';
+import Numbers from '../home/Numbers.astro';
+import Recognition from '../home/Recognition.astro';
+import TrainerLogos from '../home/TrainerLogos.astro';
+import Faq from '../home/Faq.astro';
+import Hero from '../course/Hero.astro';
+import Highlights from '../course/Highlights.astro';
+import Roles from '../course/Roles.astro';
+import Tools from '../course/Tools.astro';
+import Curriculum from '../course/Curriculum.astro';
+import Certificate from '../course/Certificate.astro';
+import Pricing from '../course/Pricing.astro';
+import Trainers from '../course/Trainers.astro';
+import CareerServices from '../course/CareerServices.astro';
+import Reviews from '../course/Reviews.astro';
+import DemoForm from '../demo/DemoForm.astro';
+import { PHONE, PHONE_HREF, srcset as homeSrcset } from '../../data/home';
+import { srcset } from '../../data/course';
+
+interface Props {
+	title: string;
+	description: string;
+	path: string;
+	keywords: string;
+	hero: { title: string; highlight: string; facts: string[]; bullets: string[]; video: { id: string; title: string } };
+	/** Course content (src/data/courses/*-content.ts). */
+	content: any;
+	topic: string;
+	rolesHeading: string;
+	demos: { table: string; redirect: string; heading: string; video: string; poster: string; videoLabel: string }[];
+	demoHeading?: string;
+	tally: { counsellor: string; counsellorFields?: string; curriculum: string; pricing: string };
+	curriculum: { heading: string; initial?: string; downloadLabel: string };
+	certificate: { text: string; button: string; imageAlt: string };
+	careerAlt: string;
+}
+const { title, description, path, keywords, hero, content: c, topic, rolesHeading, demos, demoHeading = 'Take a Free Demo Now 👇🏼', tally, curriculum, certificate, careerAlt } = Astro.props;
+const counsellor: Record<string, string> = { 'data-tally': tally.counsellor };
+if (tally.counsellorFields) counsellor['data-tally-fields'] = tally.counsellorFields;
+const call = { href: '#', ...counsellor };
+---
+
+<HomeLayout
+	title={title}
+	description={description}
+	path={path}
+	keywords={keywords}
+	bodyClass="course ad"
+	schema={{
+		'@context': 'https://schema.org',
+		'@type': 'Course',
+		name: hero.title,
+		description,
+		inLanguage: 'kn',
+		provider: { '@type': 'Organization', name: 'MicroDegree', sameAs: 'https://www.microdegree.work' },
+		url: `https://www.microdegree.work${path}`,
+	}}
+>
+	<link slot="head" rel="preload" as="image" href={`/img/course/yt-${hero.video.id}.webp`} imagesrcset={srcset(`yt-${hero.video.id}`, 440, 800)} imagesizes="(max-width: 959px) 92vw, 560px" fetchpriority="high" />
+	<a class="skip" href="#main">Skip to content</a>
+
+	<header class="adnav" id="site-nav">
+		<div class="wrap bar">
+			<span class="logo"><img src="/img/home/logo.webp" srcset={homeSrcset('logo', 210, 360)} sizes="(max-width: 379px) 148px, 168px" width="360" height="65" alt="MicroDegree" /></span>
+			<nav aria-label="Page sections">
+				<a href="#demo">Free Demo</a><a href="#curriculum">Curriculum</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a>
+			</nav>
+			<div class="end">
+				<a class="tel" href={PHONE_HREF} aria-label={`Call ${PHONE}`}><Icon name="phone" /><span>{PHONE}</span></a>
+				<button type="button" class="btn btn-hot btn-sm" data-open-modal="modal-form1"><Icon name="play" /> Free Demo</button>
+			</div>
+		</div>
+	</header>
+
+	<main id="main">
+		<Hero title={hero.title} highlight={hero.highlight} facts={hero.facts} bullets={hero.bullets} video={hero.video} demoHref="#demo" counsellor={counsellor} />
+		<Highlights items={c.highlights} />
+
+		<section class="sec sec-tint" id="demo" aria-labelledby="demo-heading">
+			<div class="wrap">
+				<div class="head rv">
+					<span class="eyebrow"><Icon name="play" /> 100% free</span>
+					<h2 id="demo-heading">{demoHeading}</h2>
+				</div>
+				<ul class:list={['demos', { single: demos.length === 1 }]}>
+					{demos.map((d, i) => (
+						<li class="demo-card">
+							<button type="button" class="screen" data-open-modal={`modal-form${i + 1}`} aria-label={`Watch free demo: ${d.heading}`}>
+								<video muted loop playsinline preload="none" poster={d.poster} data-src={d.video} width="720" height="405" aria-label={d.videoLabel}></video>
+								<span class="play"><Icon name="play" /></span>
+							</button>
+							<div class="meta">
+								<h3>{d.heading}</h3>
+								<button type="button" class="btn btn-hot" data-open-modal={`modal-form${i + 1}`}>Watch Free Demo <Icon name="arrow" class="nudge" /></button>
+							</div>
+						</li>
+					))}
+				</ul>
+			</div>
+		</section>
+
+		<Numbers ctaHref="#curriculum" ctaLabel="View Curriculum" />
+		<Roles heading={rolesHeading} roles={c.roles} />
+		<Tools tools={c.tools} courseName={topic} />
+		<Curriculum heading={curriculum.heading} plans={c.plans} initial={curriculum.initial} tally={tally.curriculum} downloadLabel={curriculum.downloadLabel} />
+		<Pricing tally={tally.pricing} />
+		<div class="gap"></div>
+		<Certificate text={certificate.text} button={certificate.button} imageAlt={certificate.imageAlt} tally={tally.counsellor} />
+		<Trainers trainers={c.trainers} />
+		<CareerServices services={c.services} imageAlt={careerAlt} />
+		<Recognition showBrands={false} showNews={false} />
+		<Reviews />
+		<TrainerLogos />
+		<Faq call={call} />
+	</main>
+	<Footer />
+
+	{demos.map((d, i) => (
+		<dialog id={`modal-form${i + 1}`} class="demo-modal" aria-labelledby={`demo-heading-${i + 1}`}>
+			<button type="button" class="close" data-close-modal aria-label="Close"><Icon name="close" /></button>
+			<DemoForm table={d.table} redirect={d.redirect} heading={d.heading} headingId={`demo-heading-${i + 1}`} />
+		</dialog>
+	))}
+
+	<div class="dbar" id="dbar" inert>
+		<a class="btn btn-line" {...call}><Icon name="phone" /> Call back</a>
+		<button type="button" class="btn btn-hot" data-open-modal="modal-form1"><Icon name="play" /> Free Demo</button>
+	</div>
+</HomeLayout>
+
+<style>
+	.gap { height: var(--space); }
+	.adnav { position: sticky; top: 0; z-index: 90; background: rgba(255, 250, 244, .97); border-bottom: 1px solid var(--line); }
+	.bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 68px; }
+	.logo img { display: block; height: auto; width: 168px; }
+	nav { display: flex; gap: 26px; font-weight: 700; }
+	nav a:hover { color: var(--violet); }
+	.end { display: flex; align-items: center; gap: 16px; }
+	.end .btn { white-space: nowrap; }
+	.tel { display: inline-flex; align-items: center; gap: 8px; font-weight: 800; }
+	@media (max-width: 960px) { nav, .tel span { display: none; } .tel { width: 42px; height: 42px; justify-content: center; border-radius: 50%; background: var(--tint); } }
+	@media (max-width: 560px) { .bar { gap: 10px; } .end { gap: 10px; } .end .btn { padding-inline: 14px; } }
+	@media (max-width: 379px) { .logo img { width: 120px; } .end .btn { padding-inline: 10px; } }
+
+	.demos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(20px, 3vw, 32px); max-width: 980px; margin-inline: auto; }
+	.demos.single { grid-template-columns: minmax(0, 560px); justify-content: center; }
+	.demo-card { display: flex; flex-direction: column; background: #fff; border: 2px solid var(--ink); border-radius: 28px; overflow: hidden; box-shadow: 8px 8px 0 var(--violet); }
+	.demo-card:nth-child(2) { box-shadow: 8px 8px 0 var(--pink); }
+	.screen { position: relative; display: block; width: 100%; padding: 0; border: 0; border-bottom: 2px solid var(--ink); background: #0b0a22; aspect-ratio: 16 / 9; }
+	video { width: 100%; height: 100%; object-fit: cover; }
+	.play { position: absolute; left: 50%; top: 50%; translate: -50% -50%; width: 15%; min-width: 52px; aspect-ratio: 1; display: grid; place-items: center; border-radius: 50%; background: var(--pink); color: #fff; font-size: clamp(1.1rem, 2.2vw, 1.8rem); box-shadow: 0 8px 24px -6px rgba(0, 0, 0, .6); transition: scale .2s; }
+	.play :global(svg) { margin-left: .15em; }
+	.screen:hover .play { scale: 1.08; }
+	.meta { flex: 1; display: grid; gap: 14px; align-content: start; padding: clamp(18px, 2.6vw, 26px); }
+	h3 { font-size: clamp(1.1rem, 2vw, 1.4rem); }
+	.meta .btn { width: 100%; margin-top: auto; }
+
+	.demo-modal { padding: 6px 14px 14px 6px; border: 0; background: transparent; width: 100%; max-width: 29rem; max-height: 100dvh; overflow-y: auto; scrollbar-width: none; }
+	.demo-modal[open] { animation: pop .22s ease-out; }
+	.demo-modal::backdrop { background: rgba(20, 18, 58, .65); }
+	:global(body:has(dialog.demo-modal[open])) { overflow: hidden; }
+	.close { position: absolute; right: 28px; top: 20px; z-index: 3; width: 36px; height: 36px; display: grid; place-items: center; border: 0; border-radius: 50%; background: var(--tint); color: var(--ink); }
+	@keyframes pop { from { opacity: 0; translate: 0 14px; scale: .97; } }
+
+	.dbar { position: fixed; inset: auto 0 0; z-index: 95; display: grid; grid-template-columns: 1fr 1.25fr; gap: 10px; padding: 10px 14px calc(10px + env(safe-area-inset-bottom)); background: #fff; border-top: 2px solid var(--ink); translate: 0 110%; transition: translate .28s ease; }
+	.dbar.show { translate: 0; }
+	.dbar .btn { min-height: 48px; padding: 8px 12px; }
+	@media (min-width: 1024px) { .dbar { display: none; } }
+	@media (max-width: 760px) { .demos { grid-template-columns: minmax(0, 1fr); } .demo-card, .demo-card:nth-child(2) { box-shadow: 6px 6px 0 var(--violet); } .demo-card:nth-child(2) { box-shadow: 6px 6px 0 var(--pink); } }
+</style>
+
+<script>
+	import '../../scripts/lead-form';
+
+	// Open/close the demo-form dialogs (native <dialog>: focus trap + Escape for free).
+	document.querySelectorAll<HTMLElement>('[data-open-modal]').forEach((btn) => {
+		btn.addEventListener('click', () => {
+			(document.getElementById(btn.dataset.openModal!) as HTMLDialogElement | null)?.showModal();
+		});
+	});
+	document.querySelectorAll<HTMLDialogElement>('dialog.demo-modal').forEach((dlg) => {
+		dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+		dlg.querySelector('[data-close-modal]')?.addEventListener('click', () => dlg.close());
+	});
+
+	// Preview clips play (muted) once the page has loaded and only while visible; never on data-saver or reduced motion.
+	const saver = (navigator as any).connection?.saveData || matchMedia('(prefers-reduced-motion: reduce)').matches;
+	if (!saver) {
+		const start = () => setTimeout(() => {
+			const io = new IntersectionObserver((entries) => {
+				for (const e of entries) {
+					const v = e.target as HTMLVideoElement;
+					if (!e.isIntersecting) { v.pause(); continue; }
+					if (!v.src) v.src = v.dataset.src!;
+					v.play().catch(() => {});
+				}
+			}, { threshold: 0.25 });
+			document.querySelectorAll('.demo-card video').forEach((v) => io.observe(v));
+		}, 1500);
+		if (document.readyState === 'complete') start(); else addEventListener('load', start, { once: true });
+	}
+
+	// Phone/tablet bar: shown after the hero scrolls away, hidden again over the footer.
+	const bar = document.getElementById('dbar')!;
+	const seen = new Map<Element, boolean>();
+	const targets = [document.getElementById('hero')!, document.querySelector('footer')!];
+	const io = new IntersectionObserver((entries) => {
+		for (const e of entries) seen.set(e.target, e.isIntersecting);
+		const hide = targets.some((t) => seen.get(t) ?? true);
+		bar.classList.toggle('show', !hide);
+		bar.inert = hide;
+	});
+	targets.forEach((t) => io.observe(t));
+</script>

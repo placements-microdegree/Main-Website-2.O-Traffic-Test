@@ -179,7 +179,7 @@ const slug = (t: string) => `sec-${t.replace(/[^a-z]/gi, '')}`;
 					<ul class="vgrid">
 						{s.videos.map((v) => (
 							<li class="card yt-card">
-								<div class="yt-frame" data-yt={ytId(v.videoUrl)}>
+								<div class="vframe" data-vid={ytId(v.videoUrl)}>
 									<button type="button" class="yt-thumb" aria-label={`Play ${v.name}`}>
 										<img src={`https://i.ytimg.com/vi/${ytId(v.videoUrl)}/hqdefault.jpg`} alt="" width="480" height="360" loading="lazy" decoding="async" onerror={`this.onerror=null;this.src='https://img.youtube.com/vi/${ytId(v.videoUrl)}/0.jpg'`} />
 										<span class="play" aria-hidden="true"><Icon name="play" /></span>
@@ -244,7 +244,7 @@ const slug = (t: string) => `sec-${t.replace(/[^a-z]/gi, '')}`;
 	.vgrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
 	.yt-card { display: flex; flex-direction: column; overflow: hidden; background: #fff; transition: translate .2s, border-color .2s, box-shadow .2s; }
 	.yt-card:hover { translate: -3px -3px; border-color: var(--ink); box-shadow: 6px 6px 0 var(--violet); }
-	.yt-frame { position: relative; aspect-ratio: 16 / 9; flex: none; background: linear-gradient(135deg, #1e1b4b, var(--violet)); overflow: hidden; }
+	.vframe { position: relative; aspect-ratio: 16 / 9; flex: none; background: linear-gradient(135deg, #1e1b4b, var(--violet)); overflow: hidden; }
 	.yt-thumb { position: absolute; inset: 0; display: block; width: 100%; height: 100%; padding: 0; border: 0; background: none; }
 	.yt-thumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: scale .4s; }
 	.yt-card:hover .yt-thumb img { scale: 1.05; }
@@ -309,7 +309,7 @@ const slug = (t: string) => `sec-${t.replace(/[^a-z]/gi, '')}`;
 		const target = e.target as HTMLElement;
 		const card = target.closest<HTMLElement>('.yt-card');
 		if (card && (target.closest('.yt-thumb') || target.closest('.yt-watch'))) {
-			openModal(card.querySelector<HTMLElement>('.yt-frame')!.dataset.yt!, card.querySelector('h3')?.textContent || 'YouTube video player');
+			openModal(card.querySelector<HTMLElement>('.vframe')!.dataset.vid!, card.querySelector('h3')?.textContent || 'YouTube video player');
 		}
 	});
 

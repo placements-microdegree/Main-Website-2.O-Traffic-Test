@@ -1,54 +1,59 @@
 ---
-import LPLayout from '../layouts/LPLayout.astro';
-import Herox from '../components/lp/pythonfullstack/Herox.astro';
-import Whocanapply from '../components/lp/pythonfullstack/Whocanapply.astro';
-import Colleges from '../components/lp/pythonfullstack/Colleges.astro';
-import Carousel from '../components/lp/pythonfullstack/Carousel.astro';
-import Coursehighlights from '../components/lp/pythonfullstack/Coursehighlights.astro';
-import Roadmap from '../components/lp/pythonfullstack/Roadmap.astro';
-import Certificate from '../components/lp/pythonfullstack/Certificate.astro';
-import Video from '../components/lp/pythonfullstack/Video.astro';
-import Awards from '../components/lp/pythonfullstack/Awards.astro';
-import Students from '../components/lp/pythonfullstack/Students.astro';
-import Feedback from '../components/lp/pythonfullstack/Feedback.astro';
-import Reviews from '../components/lp/pythonfullstack/Reviews.astro';
-import Logoslider from '../components/lp/pythonfullstack/Logoslider.astro';
-import No1 from '../components/lp/pythonfullstack/No1.astro';
-import Team from '../components/lp/pythonfullstack/Team.astro';
-import Counter from '../components/lp/pythonfullstack/Counter.astro';
-import Supportedby from '../components/lp/pythonfullstack/Supportedby.astro';
+import LiveCourse from '../components/course/LiveCourse.astro';
+import { reviews, phases, successStories } from '../data/courses/pythonfs';
 
 const description =
 	'Become a Python Full-Stack Developer in 12 weeks. Build 5+ projects and learn trending skills like ChatGPT and GenAI with MicroDegree — learn in Kannada from industry experts.';
+
+const highlights = [
+	{ icon: 'laptop', label: 'Build 5 Real-World Projects' },
+	{ icon: 'robot', label: 'Learn Coolest Tech - Gen AI, ChatGPT, Automation' },
+	{ icon: 'calendar', label: 'Learn in 12 Weeks' },
+	{ icon: 'clock', label: 'Daily Live Classes 06:00 PM - 8:00PM' },
+	{ icon: 'building-user', label: 'Trained by Industry Experts - From Top Product Companies' },
+	{ icon: 'users', label: 'Interview Preparation - Hacks' },
+	{ icon: 'desktop', label: 'Profile Building - GitHub, Resume, LinkedIn' },
+	{ icon: 'paper-plane', label: 'Telegram Support - Doubt Clarification' },
+	{ icon: 'rupee', label: 'Pocket Friendly Fees' },
+];
+const colleges = [['sjec.png', 'SJEC'], ['sahyadri.png', 'Sahyadri'], ['sdm.webp', 'SDM'], ['canara.png', 'Canara'], ['nitte.png', 'Nitte'], ['karavali.png', 'Karavali']]
+	.map(([f, n]) => ({ src: `/img/pyfs/${f}`, alt: `${n} college logo` }));
 ---
 
-<LPLayout
+<LiveCourse
 	title="Python Full-Stack Developer Course | MicroDegree"
 	description={description}
 	path="/Pythonfull-stack"
->
-<div class="course-page text-center leading-normal font-poppins overflow-x-clip">
-	<Herox />
-	<Whocanapply />
-	<Colleges />
-	<Carousel />
-	<Coursehighlights />
-	<Roadmap />
-	<Certificate />
-	<Video />
-	<Awards />
-	<Students />
-	<Feedback />
-	<Reviews />
-	<Logoslider />
-	<No1 />
-	<Team />
-	<Counter />
-	<Supportedby />
-</div>
-</LPLayout>
-
-<style is:global>
-	/* The old app wrapped pages in .App { text-align: center } and loaded App.css (.container). */
-	.course-page .container { display: flex; flex-direction: column; align-items: center; padding: 5px; }
-</style>
+	keywords="Python full stack course, Python full-stack developer, Django course, Python course in Kannada, full stack developer training Bangalore, Python with GenAI, placement drive"
+	topic="Python Full-Stack"
+	heading="Become a Python Full-Stack Developer in 12 Weeks"
+	subtitle="Build 5+ projects. Learn trending skills like ChatGPT, GenAI and automation, from industry experts."
+	facts={['12 weeks', 'Daily live classes', 'Taught in Kannada']}
+	tags={['Python', 'Django', 'SQL', 'REST APIs', 'React', 'ChatGPT']}
+	heroVideo="https://www.youtube.com/embed/t137ec05cRM"
+	primary={{ label: 'Download Curriculum', attrs: { 'data-tally': 'wajj9y' } }}
+	secondary={{ label: 'Talk to our Career Counsellor', attrs: { 'data-tally': 'mYooGz' } }}
+	enroll={{ label: 'Join Python Full-Stack', href: 'https://trainings.microdegree.work/learn/fast-checkout/190359' }}
+	highlights={highlights}
+	apply={['B.E /B.Tech /M.Tech /BCA /MCA /B.Sc /M.Sc', 'Tech Graduates from 2020 /2021 /2022 /2023 /2024', 'Final & Pre-final Years', 'Tech Professionals up to 3 years of Work Exp.']}
+	colleges={colleges}
+	roadmap={phases}
+	roadmapHeading="Your journey to become a Python Full-Stack Developer"
+	courseVideos={['https://www.youtube.com/embed/zjWy2r3qi_c', 'https://www.youtube.com/embed/-KDAdXyEWss']}
+	pricing={false}
+	certificates={[
+		{ src: '/img/pyfs/offerletter.jpg', alt: 'Sample letter of recommendation from MicroDegree' },
+		{ src: '/img/pyfs/intership.jpg', alt: 'Sample internship letter from MicroDegree' },
+		{ src: '/img/pyfs/certificates.jpg', alt: 'Sample course completion certificate from MicroDegree' },
+	]}
+	certificateHeading="Get a Letter of Recommendation, Internship Letter & Course Completion Certificate"
+	successStories={successStories}
+	awards={[
+		{ src: '/img/pyfs/image1.jpg', title: 'Best Skilling Platform Award', text: 'MicroDegree honored with prestigious award for its transformative impact at grassroots.' },
+		{ src: '/img/pyfs/image2.jpg', title: 'Winning Elevate 2020', text: 'MicroDegree chosen as one of the top 100 startups by Government of Karnataka.' },
+		{ src: '/img/pyfs/image3.jpg', title: 'Awarded by IEEE', text: 'MicroDegree impacted 3000+ rural talent imparting tech sessions in Kannada.' },
+	]}
+	feedbackImages={[1, 2, 3, 4].map((n) => `/img/pyfs/review${n}.jpg`)}
+	reviews={reviews.map((r) => ({ avatar: r.avatar, name: r.name, text: r.description }))}
+	team={[1, 2, 3, 4].map((n) => `/img/pyfs/team${n}.${n < 3 ? 'jpeg' : 'webp'}`)}
+/>

@@ -1,6 +1,5 @@
 ---
-import LPLayout from '../layouts/LPLayout.astro';
-import CourseLanding from '../components/lp/course/CourseLanding.astro';
+import LiveCourse from '../components/course/LiveCourse.astro';
 
 const description =
 	"Master Docker and Kubernetes with hands-on training from industry experts. Learn container orchestration in Kannada with MicroDegree.";
@@ -22,25 +21,26 @@ const jobs = [
 	{ icon: 'fa-solid fa-infinity', title: 'DevOps Engineer' },
 	{ icon: 'fa-solid fa-laptop', title: 'Test Engineer' },
 ];
+const title = 'Docker & Kubernetes Certification Course | MicroDegree';
 ---
 
-<LPLayout
-	title="Docker & Kubernetes Certification Course | MicroDegree"
+<LiveCourse
+	title={title}
 	description={description}
 	path="/dockerandkubernetes"
->
-	<CourseLanding
-		title="Docker & Kubernetes Certification"
-		subtitle="Master Docker & Kubernetes from Industry Experts to become a Certified Professional with MicroDegree"
-		tags={['Load Balancing', 'CI/CD', 'Container', 'Docker Engine', 'Storage', 'Images']}
-		heroVideo="https://www.youtube.com/embed/or_6-KB9Eyg?autoplay=1&loop=1&playlist=or_6-KB9Eyg&mute=1"
-		joinLabel="Join Docker & Kubernetes Certification"
-		heroJoinLabel="Join Certification"
-		enrollHref="https://pages.razorpay.com/pl_OyUPiUel6YWIZB/view"
-		apply={['Project Managers', 'Data Scientists', 'Product Owners', 'Freshers', 'Early Professionals', 'Any Degree Professionals']}
-		highlights={highlights}
-		jobs={jobs}
-		courseVideos={['https://www.youtube.com/embed/vAy7rhoBa_E?loop=1&playlist=vAy7rhoBa_E', 'https://www.youtube.com/embed/zSrVfT_W7PQ?loop=1&playlist=zSrVfT_W7PQ']}
-		googleReview
-	/>
-</LPLayout>
+	keywords="Docker and Kubernetes course, Kubernetes certification, Docker training in Kannada, container course, CKA preparation, DevOps course Bangalore"
+	topic="Docker & Kubernetes"
+	heading="Docker & Kubernetes Certification"
+	subtitle="Master Docker & Kubernetes from Industry Experts to become a Certified Professional with MicroDegree"
+	tags={['Load Balancing', 'CI/CD', 'Container', 'Docker Engine', 'Storage', 'Images']}
+	heroVideo="https://www.youtube.com/embed/or_6-KB9Eyg?autoplay=1&loop=1&playlist=or_6-KB9Eyg&mute=1"
+	primary={{ label: 'Join Certification', attrs: { 'data-tally': '3XYG2O' } }}
+	secondary={{ label: 'Talk to our Career Counsellor', attrs: { href: 'tel:08047109999' } }}
+	enroll={{ label: 'Join Docker & Kubernetes Certification', href: 'https://pages.razorpay.com/pl_OyUPiUel6YWIZB/view' }}
+	highlightsTitle="Course highlights"
+	highlights={highlights}
+	apply={['Project Managers', 'Data Scientists', 'Product Owners', 'Freshers', 'Early Professionals', 'Any Degree Professionals']}
+	jobs={jobs}
+	courseVideos={['https://www.youtube.com/embed/vAy7rhoBa_E?loop=1&playlist=vAy7rhoBa_E', 'https://www.youtube.com/embed/zSrVfT_W7PQ?loop=1&playlist=zSrVfT_W7PQ']}
+	googleReview
+/>

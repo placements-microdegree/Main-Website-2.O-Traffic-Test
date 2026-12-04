@@ -1,13 +1,40 @@
 ---
-import LPLayout from '../layouts/LPLayout.astro';
-import AdPage from '../components/lp/adpage/AdPage.astro';
+import AdLanding from '../components/ad/AdLanding.astro';
+import { content } from '../data/courses/awsdevops-content';
+
+// Same page as /cloud-devops-certification (a second ad URL).
+const props = {
+	title: 'Cloud, DevOps & AI Certification Program in Kannada | MicroDegree',
+	description: 'Learn Cloud, DevOps & AI in Kannada and transition to 4x salary roles. Live online classes, real projects and placement assistance.',
+	keywords: 'Cloud DevOps AI certification, DevOps course in Kannada, AWS DevOps course, cloud computing course Bangalore, Kubernetes, Docker, Terraform, 4x salary transition',
+	hero: {
+		title: 'Cloud, DevOps & AI Certification Program',
+		highlight: 'DevOps & AI',
+		facts: ['3 - 8 months, by plan', 'Live online classes', 'Taught in Kannada'],
+		bullets: [
+			'Build 20+ Real Capstone Projects.',
+			'Showcase as 5+ year work Experience.',
+			'Learn 10x faster in Kannada.',
+			'Get Trained by Industry experts (Google, Flipkart, Walmart & more).',
+		],
+		video: { id: 'Lyh2O6JxYro', title: 'Cloud, DevOps & AI Certification Program Introduction' },
+	},
+	content,
+	topic: 'Cloud & DevOps',
+	rolesHeading: 'What are the top job roles for Cloud & DevOps?',
+	demos: [
+		{ table: 'demo_cloud', redirect: '/demovideo1', heading: 'How IT professionals are moving to Cloud & DevOps in 2026', video: '/lp/demo/gif2.mp4', poster: '/img/course/demo-aws-poster.webp', videoLabel: 'Cloud and DevOps free demo session for IT professionals' },
+		{ table: 'demo_devops', redirect: '/demovideo2', heading: 'DevOps Engineer Job 2026 | Real Work, Tools & Salary', video: '/lp/demo/gif1.mp4', poster: '/img/course/demo-devops-poster.webp', videoLabel: 'DevOps engineer career roadmap, tools and salary overview' },
+	],
+	tally: { counsellor: 'wbOQP7', curriculum: 'mV2RpN', pricing: 'mVaBPM' },
+	curriculum: { heading: 'Course Curriculum', downloadLabel: 'Download Complete Curriculum' },
+	certificate: {
+		text: 'Showcase your skills with Course Completion Certificate from Industry experts, validating your Cloud & DevOps expertise and boosting your career.',
+		button: 'Join Cloud, DevOps & AI Program',
+		imageAlt: 'Cloud, DevOps and AI Course Completion Certificate from MicroDegree',
+	},
+	careerAlt: 'Career services and placement assistance for Cloud and DevOps students at MicroDegree',
+};
 ---
 
-<LPLayout
-	title="Cloud, DevOps & AI Certification Program in Kannada | MicroDegree"
-	description="Learn Cloud, DevOps & AI in Kannada and transition to 4x salary roles. Live online classes, real projects and placement assistance."
-	path="/tech-course"
-	bare
->
-	<AdPage />
-</LPLayout>
+<AdLanding {...props} path="/tech-course" />
