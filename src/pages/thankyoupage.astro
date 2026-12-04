@@ -1,8 +1,6 @@
 ---
-import LPLayout from '../layouts/LPLayout.astro';
-import ThankYou from '../components/lp/thankyou/ThankyouPageforNonIT.astro';
+import ThankYou from '../components/thanks/ThankYou.astro';
+import { thanks } from '../data/thanks';
 ---
 
-<LPLayout title="Thank You | MicroDegree" description="Thank you for your interest in MicroDegree." path="/thankyoupage" noindex>
-	<ThankYou />
-</LPLayout>
+<ThankYou path="/thankyoupage" {...thanks['thankyoupage']} />

@@ -1,0 +1,143 @@
+---
+// Shared thank-you page: confirmation, what happens next, optional auto-download (+ Google Ads conversion) and links
+// to keep the visitor engaged. Copy and links per page live in src/data/thanks.ts.
+import HomeLayout from '../../layouts/HomeLayout.astro';
+import Header from '../home/Header.astro';
+import Footer from '../home/Footer.astro';
+import Icon from '../home/Icon.astro';
+import { PHONE, PHONE_HREF } from '../../data/home';
+import { CONVERSION, type ThanksPage } from '../../data/thanks';
+
+interface Props extends ThanksPage { path: string; }
+const { path, title, text, lang, eyebrow, note, steps, primary, secondary, download, explore } = Astro.props;
+const links = [
+	{ icon: 'play', t: 'Free Cloud & DevOps demo', d: 'See the roadmap, tools and salary growth.', href: '/demopage' },
+	{ icon: 'robot', t: 'Free Gen AI demo', d: 'LLMs, RAG and AI agents in simple terms.', href: '/genaidemo' },
+	{ icon: 'cap', t: 'Explore our programs', d: 'Live, project-based and taught in Kannada.', href: '/awsdevops' },
+];
+---
+
+<HomeLayout title="Thank You | MicroDegree" description="Thank you for your interest in MicroDegree." path={path} bodyClass="course thanks" noindex deferTags={false}>
+	<a class="skip" href="#main">Skip to content</a>
+	<Header />
+	<main id="main">
+		<section class="hero">
+			<div class="wrap">
+				<div
+					class="box"
+					data-auto-redirect={download?.auto}
+					data-conversion={download ? CONVERSION : undefined}
+				>
+					<span class="tick" aria-hidden="true"><Icon name="check" /></span>
+					{eyebrow && <span class="eyebrow">{eyebrow}</span>}
+					<h1 lang={lang}>{title}</h1>
+					{text.map((t) => <p class="lead" lang={lang}>{t}</p>)}
+					{note && <p class="note" role="status">{note}</p>}
+
+					{download && (
+						<div class="dl" role="status" aria-live="polite">
+							<p>Your <b>{download.label}</b> download starts in <b data-count>5</b> seconds</p>
+							<span class="bar" aria-hidden="true"><i></i></span>
+							<a class="btn btn-hot" href={download.manual}><Icon name="download" /> Download not started? Click here</a>
+						</div>
+					)}
+
+					{steps && (
+						<div class="next">
+							<h2>What happens next</h2>
+							<ol>
+								{steps.map((s, i) => <li><span aria-hidden="true">{i + 1}</span><div><b>{s.t}</b><p>{s.d}</p></div></li>)}
+							</ol>
+						</div>
+					)}
+
+					{(primary || secondary) && (
+						<div class="actions">
+							{primary && <a class="btn btn-hot" href={primary.href} target={primary.external ? '_blank' : undefined} rel={primary.external ? 'noopener noreferrer' : undefined}>{primary.label} <Icon name="arrow" class="nudge" /></a>}
+							{secondary && <a class="btn btn-line" href={secondary.href}>{secondary.label}</a>}
+						</div>
+					)}
+					<p class="call">Prefer to talk now? Call <a href={PHONE_HREF}>{PHONE}</a></p>
+				</div>
+			</div>
+		</section>
+
+		{explore && (
+			<section class="sec sec-white" aria-labelledby="wait-heading">
+				<div class="wrap">
+					<div class="head rv">
+						<span class="eyebrow"><Icon name="bolt" /> While you wait</span>
+						<h2 id="wait-heading">Keep exploring</h2>
+					</div>
+					<ul class="links">
+						{links.map((l, i) => (
+							<li class="rv" style={`--d:${i * 70}ms`}>
+								<a class="card" href={l.href}>
+									<i aria-hidden="true"><Icon name={l.icon} /></i>
+									<b>{l.t}</b>
+									<span>{l.d}</span>
+									<Icon name="arrow" class="go" />
+								</a>
+							</li>
+						))}
+					</ul>
+				</div>
+			</section>
+		)}
+	</main>
+	<Footer />
+</HomeLayout>
+
+<style>
+	.hero { position: relative; isolation: isolate; overflow: hidden; padding-block: clamp(32px, 6vw, 80px); }
+	.hero::before { content: ""; position: absolute; inset: 0; z-index: -1; background-image: radial-gradient(rgba(20, 18, 58, .13) 1.1px, transparent 1.2px); background-size: 22px 22px; -webkit-mask-image: linear-gradient(180deg, #000, transparent 85%); mask-image: linear-gradient(180deg, #000, transparent 85%); }
+	.box { display: grid; gap: 16px; justify-items: center; text-align: center; max-width: 680px; margin-inline: auto; padding: clamp(26px, 5vw, 48px) clamp(20px, 5vw, 44px); background: #fff; border: 2px solid var(--ink); border-radius: 32px; box-shadow: 10px 10px 0 var(--violet); }
+	.tick { width: 68px; height: 68px; display: grid; place-items: center; border-radius: 50%; background: var(--mint); color: #08663a; border: 2px solid var(--ink); font-size: 1.7rem; animation: pop .5s cubic-bezier(.3, 1.6, .5, 1) both; }
+	@keyframes pop { from { scale: .3; opacity: 0; } }
+	h1 { font-size: clamp(1.7rem, 4.6vw, 2.6rem); }
+	.lead { color: var(--muted); font-weight: 600; font-size: clamp(1rem, 1.6vw, 1.12rem); max-width: 52ch; }
+	.note { padding: 10px 16px; border-radius: 14px; background: var(--yellow); font-weight: 800; font-size: .92rem; max-width: 52ch; }
+	.dl { display: grid; gap: 12px; justify-items: center; width: 100%; padding: 20px; border-radius: 22px; background: var(--tint); }
+	.dl p { font-weight: 600; }
+	.bar { width: 100%; max-width: 360px; height: 10px; border-radius: 99px; background: #fff; border: 1.5px solid var(--ink); overflow: hidden; }
+	.bar i { display: block; height: 100%; background: var(--pink); transform-origin: left; animation: fill 5s linear forwards; }
+	@keyframes fill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+	.next { width: 100%; text-align: left; padding: 20px; border-radius: 22px; background: var(--paper); border: 1.5px solid var(--line); }
+	.next h2 { font-size: 1.05rem; font-family: var(--head); margin-bottom: 14px; }
+	.next ol { display: grid; gap: 14px; }
+	.next li { display: flex; gap: 14px; }
+	.next li > span { flex: none; width: 32px; height: 32px; display: grid; place-items: center; border-radius: 50%; background: var(--ink); color: #fff; font-family: var(--head); font-weight: 800; font-size: .9rem; }
+	.next li:nth-child(2) > span { background: var(--pink); }
+	.next li:nth-child(3) > span { background: var(--yellow); color: var(--ink); }
+	.next b { display: block; line-height: 1.35; }
+	.next p { font-size: .88rem; color: var(--muted); }
+	.actions { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+	.call { font-size: .9rem; color: var(--muted); }
+	.call a { font-weight: 800; color: var(--ink); }
+	.links { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; max-width: 980px; margin-inline: auto; }
+	.links .card { position: relative; display: grid; gap: 8px; align-content: start; height: 100%; padding: 22px; transition: translate .2s, border-color .2s, box-shadow .2s; }
+	.links .card:hover { translate: -3px -3px; border-color: var(--ink); box-shadow: 6px 6px 0 var(--pink); }
+	.links i { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 14px; background: var(--yellow); }
+	.links b { font-family: var(--head); font-size: 1.1rem; line-height: 1.3; }
+	.links span { font-size: .88rem; color: var(--muted); }
+	.links .card :global(.go) { position: absolute; right: 20px; top: 24px; color: var(--violet); }
+	@media (max-width: 760px) {
+		.links { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+		.box { box-shadow: 6px 6px 0 var(--violet); border-radius: 26px; }
+	}
+	@media (max-width: 560px) { .actions .btn, .dl .btn { width: 100%; } }
+	@media (prefers-reduced-motion: reduce) { .tick, .bar i { animation: none; } .bar i { transform: none; } }
+</style>
+
+<script>
+	// Download pages: fire the Google Ads conversion, count down, then send the visitor to the file (same 5 s as before).
+	const box = document.querySelector<HTMLElement>('[data-auto-redirect]');
+	if (box) {
+		const gtag = (window as any).gtag;
+		if (gtag && box.dataset.conversion) gtag('event', 'conversion', { send_to: box.dataset.conversion, value: 1.0, currency: 'INR' });
+		const out = box.querySelector('[data-count]');
+		let left = 5;
+		const tick = setInterval(() => { left = Math.max(0, left - 1); if (out) out.textContent = String(left); if (!left) clearInterval(tick); }, 1000);
+		setTimeout(() => { window.location.href = box.dataset.autoRedirect!; }, 5000);
+	}
+</script>

@@ -16,13 +16,15 @@ interface Props {
 	bodyClass?: string;
 	/** Post-signup pages (demo videos) stay out of search results. */
 	noindex?: boolean;
+	/** Defers the tracking tags (default). Thank-you pages pass false so ad conversions fire before their redirect. */
+	deferTags?: boolean;
 }
-const { title, description, path, keywords, schema, bodyClass = 'home', noindex = false } = Astro.props;
+const { title, description, path, keywords, schema, bodyClass = 'home', noindex = false, deferTags = true } = Astro.props;
 // Same head tags as LPLayout gave these pages before.
 const page = path ? { canonical: `https://www.microdegree.work${path}`, robots: noindex ? 'noindex, nofollow' : 'index, follow' } : {};
 ---
 
-<BaseLayout title={title} description={description} {...page} themeColor="#14123a" bodyClass={bodyClass} deferTags>
+<BaseLayout title={title} description={description} {...page} themeColor="#14123a" bodyClass={bodyClass} deferTags={deferTags}>
 	<Fragment slot="head">
 		<link rel="preload" href={headFont} as="font" type="font/woff2" crossorigin />
 		<link rel="preload" href={bodyFont} as="font" type="font/woff2" crossorigin />
