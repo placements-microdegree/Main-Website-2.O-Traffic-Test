@@ -1,8 +1,16 @@
 ---
-import LPLayout from '../layouts/LPLayout.astro';
-import Demo from '../components/lp/demo/Demo2.astro';
+import DemoVideo from '../components/demo/DemoVideo.astro';
+import { content } from '../data/courses/awsdevops-content';
 ---
 
-<LPLayout title="Free DevOps Demo Video | MicroDegree" description="Watch the free MicroDegree demo video." path="/demovideo2" noindex>
-	<Demo />
-</LPLayout>
+<DemoVideo
+	title="Free DevOps Demo Video | MicroDegree"
+	path="/demovideo2"
+	videoId="eGAQw5J4uu4"
+	videoTitle="DevOps Engineer Job 2026 | Real Work, Tools & Salary"
+	topic="Cloud & DevOps"
+	courseHref="/awsdevops"
+	counsellor={{ 'data-tally': 'wbOQP7' }}
+	highlights={content.highlights}
+	other={{ label: 'Watch the Cloud & DevOps demo', href: '/demovideo1' }}
+/>

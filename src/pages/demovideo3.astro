@@ -1,8 +1,16 @@
 ---
-import LPLayout from '../layouts/LPLayout.astro';
-import Demo from '../components/lp/genaidemo/Demo4.astro';
+import DemoVideo from '../components/demo/DemoVideo.astro';
+import { content } from '../data/courses/genai-content';
 ---
 
-<LPLayout title="Free Generative AI Demo Video | MicroDegree" description="Watch the free MicroDegree demo video." path="/demovideo3" noindex>
-	<Demo />
-</LPLayout>
+<DemoVideo
+	title="Free Generative AI Demo Video | MicroDegree"
+	path="/demovideo3"
+	videoId="MGU2YALW-fE"
+	videoTitle="AI for IT Professionals: Where Do I Start in 2026"
+	topic="Generative AI"
+	courseHref="/genai"
+	counsellor={{ 'data-tally': 'wbOQP7', 'data-tally-fields': '{"course":"genai"}' }}
+	highlights={content.highlights}
+	other={{ label: 'Explore the Generative AI program', href: '/genai' }}
+/>

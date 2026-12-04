@@ -10,3 +10,42 @@ Web Fetchhttps://maven.com/
 Fetched from https://maven.com/
 Web Fetchhttps://www.guvi.in/
 Fetched from https://www.guvi.in/
+
+
+Main pages
+
+/about
+/Recognition
+/th (Tech Harate)
+/video, /video2, /video3
+/YTFullCoursePage
+Course landing pages
+
+/PowerBi
+/Pythonfull-stack
+/dockerandkubernetes
+/java-at
+/cloud-devops-certification
+/genaicourse
+/tech-course
+Demo video pages (what visitors see after registering on the redesigned demo pages)
+
+/demovideo1
+/demovideo2
+/demovideo3
+Offer and campaign pages
+
+/prime
+/anniversaryoffer
+/kaoffer
+/newyear
+Thank-you pages
+
+/thankyou1 to /thankyou9
+/thankyoupage (the non-IT version)
+Legal and system pages
+
+/Legal
+/termsandconditions
+/refund-and-course-rescheduling-policy
+/404
