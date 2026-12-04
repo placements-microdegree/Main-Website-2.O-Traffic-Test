@@ -1,31 +1,397 @@
 ---
-import LPLayout from '../layouts/LPLayout.astro';
-import Herox from '../components/lp/prime/Herox.astro';
-import Coursehighlights from '../components/lp/prime/Coursehighlights.astro';
-import Tools from '../components/lp/prime/Tools.astro';
-import Whocanapply from '../components/lp/prime/Whocanapply.astro';
-import Content from '../components/lp/prime/Content.astro';
-import Certificate from '../components/lp/prime/Certificate.astro';
-import Subscription from '../components/lp/prime/Subscription.astro';
-import Counter from '../components/lp/prime/Counter.astro';
-import Supportedby from '../components/lp/prime/Supportedby.astro';
-import Faq from '../components/lp/prime/Faq.astro';
+// MicroDegree Prime: subscription bundle page in the new design. Same copy, prices, course list, FAQs and payment links as before.
+import HomeLayout from '../layouts/HomeLayout.astro';
+import Header from '../components/home/Header.astro';
+import Footer from '../components/home/Footer.astro';
+import Icon from '../components/home/Icon.astro';
+import Numbers from '../components/home/Numbers.astro';
+import TrainerLogos from '../components/home/TrainerLogos.astro';
+import Reviews from '../components/course/Reviews.astro';
+
+const title = 'MicroDegree Prime | Cloud, DevOps, AI & Data Analytics Courses';
+const description = 'Join MicroDegree Prime to learn Cloud Computing, DevOps, Artificial Intelligence, Data Analytics and Automation through affordable, industry-focused training.';
+
+const MONTHLY = 'https://rzp.io/rzp/ejGVnSa';
+const YEARLY = 'https://rzp.io/rzp/TEOOsjj';
+
+const highlights = [
+	{ icon: 'book', t: '25+ expert-designed courses' },
+	{ icon: 'clock', t: '500 hours of content' },
+	{ icon: 'video', t: 'Simple lessons with practice' },
+	{ icon: 'question', t: 'Tests & quizzes' },
+	{ icon: 'certificate', t: 'Completion certificates' },
+	{ icon: 'users', t: 'Interview preparation' },
+	{ icon: 'file', t: 'Profile building' },
+	{ icon: 'calculator', t: 'Practice aptitude' },
+];
+const tools = [
+	['Python', 'python.png'], ['Data Analytics', 'da.png'], ['Power BI', 'pbi.webp'], ['Artificial Intelligence & Machine Learning', 'ai.png'],
+	['AWS', 'aws.png'], ['DevOps', 'devops.webp'], ['ReactJS', 'react.png'], ['Frontend Development', 'frontend.png'],
+	['Web Development', 'web.png'], ['Automation Testing', 'at.png'], ['Manual Testing', 'mt.png'], ['JavaScript', 'js.png'],
+];
+const audience = ['Tech Working Professionals', 'Any BE/MCA/MTech Background', 'Freshers/Students'];
+const sections = [
+	{ title: 'Cloud', hours: '20 Hours', content: ['AWS Mini Course - 8 Hours', 'Azure Mini Course - 6 Hours', 'Project for AWS - 5 Hours'], video: 'BWALffUgl0I' },
+	{ title: 'DevOps', hours: '13 Hours', content: ['DevSecOps Mini Course - 6 Hours', 'Project for DevOps - 5 Hours', 'Git - 5 Hours'], video: '12rqemzT_fM' },
+	{ title: 'Data', hours: '55 Hours', content: ['Data Analytics - 20 Hours', 'Artificial Intelligence & Machine Learning - 20 Hours', 'Power BI Mini Course - 15 Hours'], video: '6IpdcvnuGNE' },
+	{ title: 'Testing', hours: '180 Hours', content: ['Manual Testing Course - 60 Hours', 'Automation Testing – Selenium - 60 Hours', 'JAVA Automation Testing Course - 60 Hours'], video: 'FHdVxrPbxwA' },
+	{ title: 'Development', hours: '105 Hours', content: ['Web Development - 22 Hours', 'Frontend Development - 20 Hours', 'ReactJS - 8 Hours', 'Python Full Stack Course - 40 Hours', 'Software Developer - 15 Hours'], video: 'rviNWQIipzM' },
+	{ title: 'Programming', hours: '65 Hours', content: ['C Programming - 8 Hours', 'C++ - 8 Hours', 'Python - 9 Hours', 'JavaScript - 15 Hours', 'PHP - 10 Hours', 'MySQL - 6 Hours', 'HTML & CSS - 8 Hours'], video: 'Hl_DKn78mF8' },
+	{ title: 'Career Skills', hours: '12 Hours', content: ['Resume Building Course - 6 Hours', 'Aptitude - 6 Hours'], video: 'qVajzEFaCsQ' },
+];
+const included = [
+	'25+ expert-designed courses with 500+ hours of content',
+	'Simple video lessons & practice exercises',
+	'Completion certificates & interview preparation',
+	'Profile building & aptitude practice',
+];
+const faqs = [
+	{ q: 'Do I get Refund?', a: 'Yes, Get a full refund within 3 days of purchase.' },
+	{ q: 'What is included in the Prime Bundle?', a: 'The Prime Bundle gives you access to 25+ premium courses covering Python, Data Analytics, AI/ML, Cloud, DevOps, Full-Stack Development, Testing, and more — all in one package.' },
+	{ q: 'Who can join the Prime Bundle?', a: 'Anyone! It’s designed for students, freshers, and working professionals who want to learn IT skills from scratch or upgrade for better career opportunities.' },
+	{ q: 'Will I get a certificate after completing the courses?', a: 'Yes, Each course in the Prime Bundle comes with a MicroDegree certification that you can showcase on LinkedIn and your resume.' },
+	{ q: 'In which language are the courses taught?', a: 'All our courses are taught in Kannada, making it easier for learners from Karnataka to understand complex tech topics and learn up to 10× faster.' },
+	{ q: 'How long will I have access to the courses?', a: 'You get unlimited access to all courses in the Prime Bundle for as long as you stay subscribed. Learn at your own pace, anytime, anywhere.' },
+];
+const thumb = (id: string) => `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
 ---
 
-<LPLayout
-	title="MicroDegree Prime | Cloud, DevOps, AI & Data Analytics Courses"
-	description="Join MicroDegree Prime to learn Cloud Computing, DevOps, Artificial Intelligence, Data Analytics and Automation through affordable, industry-focused training."
-	keywords="MicroDegree Prime, Cloud Computing Course, DevOps Course, AI Course, Data Analytics Course, Automation Course, IT Skills"
+<HomeLayout
+	title={title}
+	description={description}
 	path="/prime"
+	keywords="MicroDegree Prime, Cloud Computing Course, DevOps Course, AI Course, Data Analytics Course, Automation Course, IT Skills, 25+ courses in Kannada, IT courses subscription"
+	bodyClass="course prime"
+	schema={[
+		{
+			'@context': 'https://schema.org',
+			'@type': 'Product',
+			name: 'MicroDegree Prime',
+			description,
+			brand: { '@type': 'Organization', name: 'MicroDegree' },
+			offers: [
+				{ '@type': 'Offer', name: 'Monthly subscription', price: '299', priceCurrency: 'INR', url: MONTHLY },
+				{ '@type': 'Offer', name: 'Yearly subscription', price: '2499', priceCurrency: 'INR', url: YEARLY },
+			],
+		},
+		{
+			'@context': 'https://schema.org',
+			'@type': 'FAQPage',
+			mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+		},
+	]}
 >
-	<Herox />
-	<Coursehighlights />
-	<Tools />
-	<Whocanapply />
-	<Content />
-	<Certificate />
-	<Subscription />
-	<Counter />
-	<Supportedby />
-	<Faq />
-</LPLayout>
+	<link slot="head" rel="preload" as="image" href="/lp/prime/prime-banner-s.webp" imagesrcset="/lp/prime/prime-banner-s.webp 640w, /lp/prime/prime-banner.webp 1200w" imagesizes="(max-width: 959px) 92vw, 560px" fetchpriority="high" />
+	<a class="skip" href="#main">Skip to content</a>
+	<Header />
+	<main id="main">
+		<section class="hero" id="hero">
+			<img class="map" src="/lp/prime/ka.png" alt="" width="500" height="500" loading="lazy" decoding="async" aria-hidden="true" />
+			<div class="wrap grid">
+				<div class="copy">
+					<span class="eyebrow"><Icon name="bolt" /> MicroDegree Prime</span>
+					<h1>Master Top IT Skills and Become the <span class="grad">#1 Choice</span> of Recruiters</h1>
+					<p class="lead">Build expertise in Cloud Computing, DevOps, Automation, AI and Data Analytics at an affordable price.</p>
+					<ul class="chips">
+						<li>25+ Courses</li>
+						<li>Learn 10x faster in <span lang="kn">ಕನ್ನಡ</span></li>
+					</ul>
+					<div class="cta">
+						<a class="btn btn-hot" href={MONTHLY} target="_blank" rel="noopener noreferrer">Start Now at ₹299/month <Icon name="arrow" class="nudge" /></a>
+						<a class="btn btn-line" href="#content">Learn More</a>
+					</div>
+				</div>
+				<div class="art">
+					<img src="/lp/prime/prime-banner.webp" srcset="/lp/prime/prime-banner-s.webp 640w, /lp/prime/prime-banner.webp 1200w" sizes="(max-width: 959px) 92vw, 560px" alt="MicroDegree Prime: 25+ in-demand tech skills in one place, starting at ₹299 a month" width="1200" height="675" fetchpriority="high" decoding="async" />
+				</div>
+			</div>
+		</section>
+
+		<section class="sec sec-white" aria-labelledby="get-heading">
+			<div class="wrap">
+				<div class="head rv">
+					<span class="eyebrow"><Icon name="star" /> What's inside</span>
+					<h2 id="get-heading">What will you get in MicroDegree Prime?</h2>
+					<p>Learn 10x faster in <span lang="kn">ಕನ್ನಡ</span>.</p>
+				</div>
+				<ul class="hl">
+					{highlights.map((h, i) => <li class="card rv" style={`--d:${(i % 4) * 60}ms`}><i aria-hidden="true"><Icon name={h.icon} /></i>{h.t}</li>)}
+				</ul>
+				<div class="actions"><a class="btn btn-hot" href={MONTHLY} target="_blank" rel="noopener noreferrer">Enrol now just at ₹299/month <Icon name="arrow" class="nudge" /></a></div>
+			</div>
+		</section>
+
+		<section class="sec" aria-labelledby="tech-heading">
+			<div class="wrap">
+				<div class="head rv">
+					<span class="eyebrow"><Icon name="laptop" /> Hands-on stack</span>
+					<h2 id="tech-heading">Technologies covered</h2>
+					<p>Industry-relevant tools you’ll use from day one.</p>
+				</div>
+				<ul class="tools">
+					{tools.map(([n, f], i) => (
+						<li class="rv" style={`--d:${(i % 6) * 50}ms`}>
+							<img src={`/lp/prime/${f}`} alt={`${n} logo`} width="56" height="56" loading="lazy" decoding="async" />
+							<span>{n}</span>
+						</li>
+					))}
+					<li class="more rv"><b>+ Many More</b></li>
+				</ul>
+			</div>
+		</section>
+
+		<section class="sec sec-tint" aria-labelledby="for-heading">
+			<div class="wrap">
+				<div class="head rv">
+					<span class="eyebrow"><Icon name="userCheck" /> Eligibility</span>
+					<h2 id="for-heading">Who is this program for?</h2>
+				</div>
+				<ul class="aud">
+					{audience.map((a, i) => <li class="card rv" style={`--d:${i * 60}ms`}><span aria-hidden="true"><Icon name="check" /></span>{a}</li>)}
+				</ul>
+			</div>
+		</section>
+
+		<section class="sec" id="content" aria-labelledby="content-heading">
+			<div class="wrap">
+				<div class="head rv">
+					<span class="eyebrow"><Icon name="book" /> Syllabus</span>
+					<h2 id="content-heading">Course content</h2>
+					<p>500+ hours across 7 learning paths. Watch a preview of each.</p>
+				</div>
+				<ul class="paths">
+					{sections.map((s, i) => (
+						<li class="card path rv" style={`--d:${(i % 3) * 60}ms`}>
+							<div class="frame">
+								<button type="button" class="yt" data-yt={s.video} data-title={`${s.title} courses preview`} aria-label={`Play ${s.title} courses preview`}>
+									<img src={thumb(s.video)} alt="" width="480" height="360" loading="lazy" decoding="async" />
+									<span class="play"><Icon name="play" /></span>
+								</button>
+							</div>
+							<div class="pb">
+								<div class="ph"><h3>{s.title}</h3><span>{s.hours}</span></div>
+								<ul>{s.content.map((c) => <li>{c}</li>)}</ul>
+							</div>
+						</li>
+					))}
+				</ul>
+			</div>
+		</section>
+
+		<section class="sec sec-white" aria-labelledby="cert-heading">
+			<div class="wrap">
+				<div class="cert rv">
+					<img src="/img/pyfs/certificates.jpg" alt="Sample MicroDegree course completion certificate" loading="lazy" decoding="async" />
+					<div class="info">
+						<h2 id="cert-heading">Industry recognised certification</h2>
+						<p>Completing our courses not only strengthens your skills but also provides you with proof of expertise that you can share with employers, colleagues, and on LinkedIn.</p>
+						<a class="btn btn-hot" href={MONTHLY} target="_blank" rel="noopener noreferrer">Join MicroDegree Prime <Icon name="arrow" class="nudge" /></a>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<section class="sub" id="pricing" aria-labelledby="sub-heading">
+			<div class="wrap">
+				<div class="panel rv">
+					<div class="left">
+						<h2 id="sub-heading">Subscription</h2>
+						<p>With this subscription get unlimited access to premium content.</p>
+						<h3>What's included</h3>
+						<ul>{included.map((t) => <li><span aria-hidden="true"><Icon name="check" /></span>{t}</li>)}</ul>
+					</div>
+					<div class="plan" data-plan>
+						<div class="toggle" role="group" aria-label="Billing period">
+							<button type="button" data-period="monthly" aria-pressed="false">Monthly</button>
+							<button type="button" data-period="yearly" aria-pressed="true" class="on">Yearly</button>
+						</div>
+						<p class="save">Save 30% with Yearly Subscription</p>
+						<p class="kind" data-kind>Yearly subscription</p>
+						<p class="amt"><b data-price>₹2499</b><span data-per>/year</span></p>
+						<p class="tax">Inclusive of all taxes</p>
+						<a class="btn btn-ink" data-enrol href={YEARLY} target="_blank" rel="noopener noreferrer" data-monthly={MONTHLY} data-yearly={YEARLY}>Enrol Now <Icon name="arrow" class="nudge" /></a>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<Numbers ctaHref="#pricing" ctaLabel="Subscribe" />
+		<Reviews />
+		<TrainerLogos />
+
+		<section class="sec sec-white" id="faq" aria-labelledby="faq-heading">
+			<div class="wrap">
+				<div class="head rv">
+					<span class="eyebrow"><Icon name="question" /> Quick answers</span>
+					<h2 id="faq-heading">Frequently asked questions</h2>
+				</div>
+				<div class="qa">
+					{faqs.map((f) => (
+						<details class="card">
+							<summary>{f.q}<Icon name="down" /></summary>
+							<p>{f.a}</p>
+						</details>
+					))}
+				</div>
+			</div>
+		</section>
+
+		<section class="final" aria-labelledby="final-heading">
+			<div class="wrap">
+				<h2 id="final-heading">25+ courses. One subscription.</h2>
+				<p>Start learning today from ₹299 a month. Full refund within 3 days.</p>
+				<div class="actions">
+					<a class="btn btn-hot" href={MONTHLY} target="_blank" rel="noopener noreferrer">Start Now at ₹299/month <Icon name="arrow" class="nudge" /></a>
+					<a class="btn btn-line" href="#pricing">See plans</a>
+				</div>
+			</div>
+		</section>
+	</main>
+	<Footer />
+
+	<div class="dbar" id="dbar" inert>
+		<a class="btn btn-hot" href={MONTHLY} target="_blank" rel="noopener noreferrer"><Icon name="play" /> Start at ₹299/month</a>
+	</div>
+</HomeLayout>
+
+<style>
+	.hero { position: relative; isolation: isolate; overflow: hidden; padding-block: clamp(28px, 5vw, 72px) clamp(40px, 6vw, 80px); }
+	.hero::before { content: ""; position: absolute; inset: 0; z-index: -1; background-image: radial-gradient(rgba(20, 18, 58, .13) 1.1px, transparent 1.2px); background-size: 22px 22px; -webkit-mask-image: linear-gradient(180deg, #000, transparent 85%); mask-image: linear-gradient(180deg, #000, transparent 85%); }
+	.map { position: absolute; z-index: -1; right: -40px; top: 10px; width: 430px; max-width: 70vw; opacity: .12; pointer-events: none; }
+	.grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 64px); align-items: center; }
+	.copy { display: grid; gap: 18px; justify-items: start; }
+	h1 { font-size: clamp(2rem, 4.6vw, 3.4rem); }
+	.lead { color: var(--muted); font-weight: 600; font-size: clamp(1rem, 1.6vw, 1.2rem); max-width: 50ch; }
+	.chips { display: flex; flex-wrap: wrap; gap: 10px; }
+	.chips li { padding: 6px 14px; border-radius: 99px; background: #fff; border: 1.5px solid var(--ink); box-shadow: 3px 3px 0 var(--ink); font-size: .84rem; font-weight: 800; }
+	.chips li:first-child { background: var(--yellow); }
+	.cta { display: flex; flex-wrap: wrap; gap: 12px; }
+	.art img { width: 100%; height: auto; border: 2px solid var(--ink); border-radius: 26px; box-shadow: 8px 8px 0 var(--violet); background: #2a1672; }
+
+	.hl { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; max-width: 1080px; margin: 0 auto 32px; }
+	.hl li { width: calc((100% - 48px) / 4); display: grid; gap: 12px; align-content: start; padding: 22px; font-weight: 750; }
+	.hl i, .aud span { width: 46px; height: 46px; display: grid; place-items: center; border-radius: 14px; background: var(--yellow); }
+	.tools { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; max-width: 980px; margin-inline: auto; }
+	.tools li { width: calc((100% - 70px) / 6); display: grid; justify-items: center; align-content: start; gap: 10px; padding: 20px 8px 16px; text-align: center; background: #fff; border: 1px solid var(--line); border-radius: 20px; transition: translate .2s, border-color .2s, box-shadow .2s; }
+	.tools li:hover { translate: 0 -4px; border-color: var(--ink); box-shadow: 0 6px 0 var(--ink); }
+	.tools img { width: 56px; height: 56px; object-fit: contain; }
+	.tools span { font-size: .8rem; font-weight: 800; line-height: 1.3; }
+	.tools .more { align-content: center; background: var(--ink); color: #fff; border-color: var(--ink); font-family: var(--head); font-size: 1.05rem; }
+	.aud { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; max-width: 980px; margin-inline: auto; }
+	.aud li { width: calc((100% - 32px) / 3); display: flex; align-items: center; gap: 14px; padding: 20px; font-weight: 800; background: #fff; }
+	.aud span { flex: none; background: var(--mint); color: #08663a; border-radius: 50%; }
+
+	.paths { display: flex; flex-wrap: wrap; justify-content: center; gap: 20px; }
+	.path { width: calc((100% - 40px) / 3); display: flex; flex-direction: column; overflow: hidden; background: #fff; transition: translate .2s, border-color .2s, box-shadow .2s; }
+	.path:hover { translate: -3px -3px; border-color: var(--ink); box-shadow: 6px 6px 0 var(--violet); }
+	.frame { position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: #0b0a22; border-bottom: 2px solid var(--ink); }
+	.frame :global(.yt), .frame :global(.yt-frame) { position: absolute; inset: 0; display: block; width: 100%; height: 100%; padding: 0; border: 0; background: none; }
+	.frame img { width: 100%; height: 100%; object-fit: cover; }
+	.play { position: absolute; left: 50%; top: 50%; translate: -50% -50%; width: 54px; height: 54px; display: grid; place-items: center; border-radius: 50%; background: var(--pink); color: #fff; font-size: 1.05rem; box-shadow: 0 8px 22px -6px rgba(0, 0, 0, .6); transition: scale .2s; }
+	.play :global(svg) { margin-left: .15em; }
+	.yt:hover .play { scale: 1.1; }
+	.pb { display: grid; gap: 12px; padding: 18px 20px 22px; }
+	.ph { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+	.ph h3 { font-size: 1.25rem; }
+	.ph span { padding: 3px 12px; border-radius: 99px; background: var(--yellow); font-size: .78rem; font-weight: 800; }
+	.pb ul { display: grid; gap: 6px; }
+	.pb li { position: relative; padding-left: 18px; font-size: .9rem; color: var(--muted); }
+	.pb li::before { content: ""; position: absolute; left: 0; top: .62em; width: 7px; height: 7px; border-radius: 50%; background: var(--violet); }
+
+	.cert { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(24px, 5vw, 56px); align-items: center; }
+	.cert img { width: 100%; height: auto; padding: 8px; background: #fff; border: 2px solid var(--ink); border-radius: 20px; box-shadow: 8px 8px 0 var(--violet); }
+	.info { display: grid; gap: 18px; justify-items: start; }
+	.info h2 { font-size: clamp(1.7rem, 3.6vw, 2.6rem); }
+	.info p { color: var(--muted); font-size: 1.05rem; }
+
+	.sub { background: var(--yellow); border-block: 2px solid var(--ink); padding-block: clamp(44px, 6vw, 80px); }
+	.panel { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); gap: clamp(24px, 4vw, 48px); align-items: center; max-width: 1000px; margin-inline: auto; padding: clamp(24px, 4vw, 44px); background: #fff; border: 2px solid var(--ink); border-radius: 32px; box-shadow: 10px 10px 0 var(--ink); }
+	.left { display: grid; gap: 14px; align-content: start; }
+	.left h2 { font-size: clamp(2rem, 4vw, 3rem); }
+	.left > p { color: var(--muted); font-weight: 600; }
+	.left h3 { margin-top: 8px; font-size: .8rem; font-family: var(--head); letter-spacing: .12em; text-transform: uppercase; color: var(--violet); }
+	.left ul { display: grid; gap: 12px; }
+	.left li { display: flex; gap: 12px; align-items: flex-start; font-weight: 700; }
+	.left li span { flex: none; width: 26px; height: 26px; display: grid; place-items: center; border-radius: 50%; background: var(--mint); color: #08663a; font-size: .7rem; }
+	.plan { display: grid; justify-items: center; gap: 8px; padding: 26px 20px; text-align: center; background: var(--tint); border: 2px solid var(--ink); border-radius: 24px; }
+	.toggle { display: inline-flex; padding: 4px; background: #fff; border: 2px solid var(--ink); border-radius: 99px; }
+	.toggle button { padding: 8px 22px; border: 0; border-radius: 99px; background: none; font-weight: 800; font-size: .88rem; color: var(--muted); }
+	.toggle button.on { background: var(--violet); color: #fff; }
+	.save { font-size: .84rem; font-weight: 700; color: var(--muted); }
+	.kind { font-family: var(--head); font-weight: 800; font-size: 1.15rem; }
+	.amt { display: flex; align-items: baseline; justify-content: center; gap: 6px; }
+	.amt b { font-family: var(--head); font-size: clamp(2.6rem, 6vw, 3.6rem); line-height: 1; }
+	.amt span { font-weight: 700; color: var(--muted); }
+	.tax { font-size: .8rem; color: var(--muted); }
+	.plan .btn { width: 100%; margin-top: 8px; }
+
+	.qa { display: grid; gap: 10px; max-width: 820px; margin-inline: auto; }
+	.qa details { padding: 0 20px; }
+	.qa details[open] { border-color: var(--ink); box-shadow: 5px 5px 0 var(--violet); }
+	.qa summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 18px 0; font-weight: 800; cursor: pointer; list-style: none; }
+	.qa summary::-webkit-details-marker { display: none; }
+	.qa summary :global(svg) { flex: none; transition: rotate .2s; }
+	.qa details[open] summary :global(svg) { rotate: 180deg; }
+	.qa p { padding-bottom: 18px; color: var(--muted); font-size: .94rem; }
+	.final { background: var(--ink); color: #fff; text-align: center; padding-block: clamp(48px, 7vw, 88px); }
+	.final .wrap { display: grid; justify-items: center; gap: 16px; }
+	.final h2 { font-size: clamp(1.7rem, 4vw, 2.8rem); max-width: 22ch; }
+	.final p { color: rgba(255, 255, 255, .8); max-width: 52ch; }
+	.final .btn-line { background: transparent; color: #fff; border-color: #fff; }
+	.dbar { position: fixed; inset: auto 0 0; z-index: 95; padding: 10px 14px calc(10px + env(safe-area-inset-bottom)); background: #fff; border-top: 2px solid var(--ink); translate: 0 110%; transition: translate .28s ease; }
+	.dbar.show { translate: 0; }
+	.dbar .btn { width: 100%; min-height: 48px; }
+	@media (min-width: 1024px) { .dbar { display: none; } }
+
+	@media (max-width: 960px) {
+		.grid, .cert, .panel { grid-template-columns: minmax(0, 1fr); }
+		.copy { justify-items: center; text-align: center; }
+		.chips, .cta { justify-content: center; }
+		.art { order: -1; }
+		.hl li { width: calc((100% - 16px) / 2); }
+		.tools li { width: calc((100% - 42px) / 4); }
+		.path { width: calc((100% - 20px) / 2); }
+		.aud li { width: calc((100% - 16px) / 2); }
+	}
+	@media (max-width: 640px) {
+		.hl li, .aud li, .path { width: 100%; }
+		.hl li { display: flex; align-items: center; gap: 14px; padding: 14px 16px; font-size: .95rem; }
+		.hl i { width: 42px; height: 42px; flex: none; }
+		.tools li { width: calc((100% - 28px) / 3); padding-inline: 4px; }
+		.tools span { font-size: .72rem; }
+		.hl, .aud, .paths { gap: 12px; }
+		.cta .btn, .final .btn, .actions .btn { width: 100%; }
+		.art img { border-radius: 20px; box-shadow: 5px 5px 0 var(--violet); }
+		.panel { box-shadow: 6px 6px 0 var(--ink); border-radius: 26px; }
+	}
+</style>
+
+<script>
+	// Monthly / Yearly toggle (default Yearly): swaps the price text and the payment link.
+	const plan = document.querySelector<HTMLElement>('[data-plan]')!;
+	const enrol = plan.querySelector<HTMLAnchorElement>('[data-enrol]')!;
+	const data = {
+		monthly: { price: '₹299', per: '/month', kind: 'Monthly subscription', href: enrol.dataset.monthly! },
+		yearly: { price: '₹2499', per: '/year', kind: 'Yearly subscription', href: enrol.dataset.yearly! },
+	};
+	plan.querySelectorAll<HTMLButtonElement>('[data-period]').forEach((b) => b.addEventListener('click', () => {
+		const d = data[b.dataset.period as 'monthly' | 'yearly'];
+		plan.querySelectorAll<HTMLElement>('[data-period]').forEach((o) => { const on = o === b; o.classList.toggle('on', on); o.setAttribute('aria-pressed', String(on)); });
+		plan.querySelector('[data-price]')!.textContent = d.price;
+		plan.querySelector('[data-per]')!.textContent = d.per;
+		plan.querySelector('[data-kind]')!.textContent = d.kind;
+		enrol.href = d.href;
+	}));
+
+	// Phone/tablet bar: shown after the hero scrolls away, hidden again over the pricing panel and the footer.
+	const bar = document.getElementById('dbar')!;
+	const seen = new Map<Element, boolean>();
+	const targets = [document.getElementById('hero')!, document.getElementById('pricing')!, document.querySelector('footer')!];
+	const io = new IntersectionObserver((entries) => {
+		for (const e of entries) seen.set(e.target, e.isIntersecting);
+		const hide = targets.some((t) => seen.get(t) ?? true);
+		bar.classList.toggle('show', !hide);
+		bar.inert = hide;
+	});
+	targets.forEach((t) => io.observe(t));
+</script>

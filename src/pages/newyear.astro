@@ -1,14 +1,51 @@
 ---
-import LPLayout from '../layouts/LPLayout.astro';
-import Herox from '../components/lp/newyear/Herox.astro';
-import Courses from '../components/lp/newyear/Courses.astro';
+import OfferLanding from '../components/offer/OfferLanding.astro';
 ---
 
-<LPLayout
+<OfferLanding
 	title="New Year Offer | MicroDegree"
 	description="MicroDegree New Year Offer on Cloud, DevOps, AI and more tech courses in Kannada."
 	path="/newyear"
->
-	<Herox />
-	<Courses />
-</LPLayout>
+	keywords="New Year offer, New Year resolution offer 2026, MicroDegree offer, Cloud DevOps course discount, MLOps course free, Generative AI course offer"
+	eyebrow="New Year Resolution offer"
+	headline="New Year Resolution Offer 2026 🎉"
+	text="Unlock exclusive New Year Resolution benefits worth up to ₹60,000 limited-time offers, and career-boosting opportunities designed to accelerate your growth in Cloud, DevOps, and AI."
+	poster={{ src: '/lp/newyear/7777.webp', w: 675, h: 540 }}
+	posterAlt="Excited MicroDegree learner celebrating the New Year offer"
+	offersHeading="Celebrate MicroDegree’s New Year Resolution Offer"
+	offersIntro="At MicroDegree our mission is to uplift Karnataka’s tech talent & help you build a strong career path. Unlock Exclusive offer with special benefits & free premium access across our Cloud, DevOps, AI & MLOps programs."
+	offers={[
+		{
+			badge: 'Get Benefits Worth Upto ₹60,000',
+			title: 'New Year Resolution Offer',
+			points: [
+			'Flat ₹4000 OFF for Kannada Medium Students.',
+			'MLOps Program Worth ₹30,000 Absolutely FREE on Titanium & Titanium+ Plan.',
+			'MicroDegree Pro Access (25+ recorded courses) Worth ₹30,000 Absolutely FREE on Titanium & Titanium+ Plan.',
+			],
+			link: 'https://tally.so/r/1AdVWL',
+			image: 1,
+		},
+		{
+			badge: 'Get Benefits Worth Upto ₹35,000',
+			title: 'Generative AI & Agentic AI Certification Program',
+			points: [
+			'Flat ₹5,000 OFF on Generative AI & Agentic AI Certification Program.',
+			'FREE MicroDegree Prime worth Rs 25000/-\n(25+ Premium recorded courses included)',
+			'Plus additional ₹5,000 OFF for all Microdegree existing learners🥳',
+			],
+			link: 'https://tally.so/r/lbDrDB',
+			image: 2,
+		},
+		{
+			badge: 'Save Upto ₹7300/- Now',
+			title: 'Cloud & DevOps Starter Program',
+			points: [
+			'Confused where to begin your Cloud & DevOps journey? Start here',
+			'Get 30+ hrs of premium content, mini courses, and projects - worth ₹7,500, now at just ₹199.',
+			],
+			link: 'https://rzp.io/rzp/PVLNwBjm',
+			image: 3,
+		},
+	]}
+/>

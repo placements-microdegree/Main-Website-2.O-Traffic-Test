@@ -1,0 +1,178 @@
+---
+// Campaign offer page (/anniversaryoffer, /kaoffer, /newyear): hero poster + offer cards that open the claim form.
+// Copy, links and posters are passed in by each page; the card images are shared (public/lp/offer/).
+import HomeLayout from '../../layouts/HomeLayout.astro';
+import Header from '../home/Header.astro';
+import Footer from '../home/Footer.astro';
+import Icon from '../home/Icon.astro';
+import Numbers from '../home/Numbers.astro';
+import TrainerLogos from '../home/TrainerLogos.astro';
+import Reviews from '../course/Reviews.astro';
+
+interface Offer {
+	badge: string;
+	title: string;
+	points: string[];
+	note?: string;
+	link: string;
+	/** 1-3: which shared card photo to show. */
+	image: 1 | 2 | 3;
+	cta?: string;
+}
+interface Props {
+	title: string;
+	description: string;
+	path: string;
+	keywords: string;
+	eyebrow: string;
+	/** Optional Kannada greeting lines shown above the headline. */
+	kn?: string[];
+	headline: string;
+	text: string;
+	poster: { src: string; mobile?: string; w: number; h: number; mw?: number; mh?: number; /** Poster has its own background (no cut-out): shown as a framed card instead of on the yellow shape. */ opaque?: boolean };
+	posterAlt: string;
+	offersHeading: string;
+	offersIntro: string;
+	offers: Offer[];
+}
+const { title, description, path, keywords, eyebrow, kn = [], headline, text, poster, posterAlt, offersHeading, offersIntro, offers } = Astro.props;
+const img = (n: number) => ({ src: `/lp/offer/offer-${n}.webp`, srcset: `/lp/offer/offer-${n}-s.webp 400w, /lp/offer/offer-${n}.webp 720w` });
+---
+
+<HomeLayout
+	title={title}
+	description={description}
+	path={path}
+	keywords={keywords}
+	bodyClass="course offer"
+	schema={{
+		'@context': 'https://schema.org',
+		'@type': 'WebPage',
+		name: title,
+		description,
+		url: `https://www.microdegree.work${path}`,
+		mainEntity: { '@type': 'ItemList', itemListElement: offers.map((o, i) => ({ '@type': 'ListItem', position: i + 1, name: o.title, description: o.badge })) },
+	}}
+>
+	<link slot="head" rel="preload" as="image" href={poster.src} fetchpriority="high" />
+	<a class="skip" href="#main">Skip to content</a>
+	<Header />
+	<main id="main">
+		<section class="hero">
+			<div class="wrap grid">
+				<div class="copy">
+					<span class="eyebrow"><Icon name="star" /> {eyebrow}</span>
+					{kn.length > 0 && <p class="kn" lang="kn">{kn.map((l) => <span>{l}</span>)}</p>}
+					<h1>{headline}</h1>
+					<p class="lead">{text}</p>
+					<div class="cta">
+						<a class="btn btn-hot" href="#offers">Explore Offers <Icon name="arrow" class="nudge" /></a>
+						<a class="btn btn-line" href="/demopage">Try a Free Demo</a>
+					</div>
+				</div>
+				<div class:list={['art', { opaque: poster.opaque }]}>
+					<picture>
+						{poster.mobile && <source media="(max-width: 760px)" srcset={poster.mobile} width={poster.mw} height={poster.mh} />}
+						<img src={poster.src} alt={posterAlt} width={poster.w} height={poster.h} fetchpriority="high" decoding="async" />
+					</picture>
+				</div>
+			</div>
+		</section>
+
+		<section class="sec sec-white" id="offers" aria-labelledby="offers-heading">
+			<div class="wrap">
+				<div class="head rv">
+					<span class="eyebrow"><Icon name="certificate" /> Limited-time offers</span>
+					<h2 id="offers-heading">{offersHeading}</h2>
+					<p>{offersIntro}</p>
+				</div>
+				<ul class="offers">
+					{offers.map((o, i) => (
+						<li class="card offer rv" style={`--d:${(i % 2) * 70}ms`}>
+							<span class="badge">{o.badge}</span>
+							<img {...img(o.image)} sizes="(max-width: 760px) 92vw, 220px" alt={o.title} width="720" height="720" loading="lazy" decoding="async" />
+							<div class="body">
+								<h3>{o.title}</h3>
+								<ul class="pts">
+									{o.points.map((p) => (
+										<li><span aria-hidden="true"><Icon name="check" /></span><div>{p.split('\n').map((line, k) => <span class:list={[k > 0 && 'sub']}>{line}</span>)}</div></li>
+									))}
+								</ul>
+								<p class="proof"><span class="stars" aria-hidden="true">★</span> 4.8 Google Ratings <i aria-hidden="true">|</i> Join 1,00,000+ Community</p>
+								<a class="btn btn-hot" href={o.link} target="_blank" rel="noopener noreferrer">{o.cta ?? 'Claim Offer'} <Icon name="arrow" class="nudge" /></a>
+							</div>
+						</li>
+					))}
+				</ul>
+			</div>
+		</section>
+
+		<Numbers ctaHref="#offers" ctaLabel="Claim an Offer" />
+		<Reviews />
+		<TrainerLogos />
+
+		<section class="final" aria-labelledby="final-heading">
+			<div class="wrap">
+				<h2 id="final-heading">Don't miss out on these offers.</h2>
+				<p>Pick your program and claim your benefit today.</p>
+				<div class="actions">
+					<a class="btn btn-hot" href="#offers">View Offers <Icon name="arrow" class="nudge" /></a>
+					<a class="btn btn-line" href="tel:08047109999"><Icon name="phone" /> Talk to a counsellor</a>
+				</div>
+			</div>
+		</section>
+	</main>
+	<Footer />
+</HomeLayout>
+
+<style>
+	.hero { position: relative; isolation: isolate; overflow: hidden; padding-block: clamp(28px, 5vw, 72px); }
+	.hero::before { content: ""; position: absolute; inset: 0; z-index: -1; background-image: radial-gradient(rgba(20, 18, 58, .13) 1.1px, transparent 1.2px); background-size: 22px 22px; -webkit-mask-image: linear-gradient(180deg, #000, transparent 85%); mask-image: linear-gradient(180deg, #000, transparent 85%); }
+	.grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: clamp(24px, 5vw, 64px); align-items: center; }
+	.copy { display: grid; gap: 16px; justify-items: start; }
+	.kn { display: grid; gap: 2px; font-family: var(--kn); font-weight: 800; font-size: clamp(1.1rem, 2.2vw, 1.5rem); color: var(--pink); line-height: 1.5; }
+	h1 { font-size: clamp(2rem, 4.8vw, 3.6rem); }
+	.lead { color: var(--muted); font-weight: 600; font-size: clamp(1rem, 1.6vw, 1.2rem); max-width: 54ch; }
+	.cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 6px; }
+	.art { position: relative; display: grid; place-items: center; }
+	.art::before { content: ""; position: absolute; inset: 8% 6%; z-index: -1; border-radius: 40% 60% 55% 45% / 50% 45% 55% 50%; background: var(--yellow); border: 2px solid var(--ink); box-shadow: 8px 8px 0 var(--violet); }
+	.art img { width: 100%; height: auto; max-height: 520px; object-fit: contain; }
+	.art.opaque::before { display: none; }
+	.art.opaque img { background: #fff; border: 2px solid var(--ink); border-radius: 28px; box-shadow: 8px 8px 0 var(--violet); object-fit: cover; }
+
+	.offers { display: flex; flex-wrap: wrap; justify-content: center; gap: 24px; max-width: 1080px; margin-inline: auto; }
+	.offer { position: relative; width: calc((100% - 24px) / 2); display: flex; flex-direction: column; gap: 18px; padding: 28px 24px 24px; background: var(--paper); border: 2px solid var(--ink); border-radius: 28px; box-shadow: 8px 8px 0 var(--violet); }
+	.offer:nth-child(2) { box-shadow: 8px 8px 0 var(--pink); }
+	.offer:nth-child(3) { box-shadow: 8px 8px 0 var(--yellow); }
+	.badge { align-self: flex-start; padding: 6px 14px; border-radius: 99px; background: var(--yellow); border: 1.5px solid var(--ink); font-size: .8rem; font-weight: 800; }
+	.offer > img { width: 100%; max-width: 220px; aspect-ratio: 1; object-fit: cover; object-position: center 18%; border: 2px solid var(--ink); border-radius: 22px; align-self: center; background: #fff; }
+	.body { flex: 1; display: flex; flex-direction: column; gap: 14px; }
+	h3 { font-size: clamp(1.2rem, 2.2vw, 1.5rem); }
+	.pts { display: grid; gap: 12px; }
+	.pts li { display: flex; gap: 12px; align-items: flex-start; font-weight: 650; font-size: .95rem; line-height: 1.5; }
+	.pts li > span { flex: none; width: 24px; height: 24px; margin-top: 1px; display: grid; place-items: center; border-radius: 50%; background: var(--mint); color: #08663a; font-size: .66rem; }
+	.pts .sub { display: block; font-weight: 600; font-size: .84rem; color: var(--muted); }
+	.proof { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 8px; font-size: .84rem; font-weight: 700; color: var(--muted); }
+	.proof .stars { color: #e79a00; }
+	.proof i { font-style: normal; opacity: .5; }
+	.body .btn { margin-top: auto; width: 100%; }
+
+	.final { background: var(--ink); color: #fff; text-align: center; padding-block: clamp(48px, 7vw, 88px); }
+	.final .wrap { display: grid; justify-items: center; gap: 16px; }
+	.final h2 { font-size: clamp(1.7rem, 4vw, 2.8rem); max-width: 22ch; }
+	.final p { color: rgba(255, 255, 255, .8); }
+	.final .actions { justify-content: center; }
+	.final .btn-line { background: transparent; color: #fff; border-color: #fff; }
+
+	@media (max-width: 860px) {
+		.grid { grid-template-columns: minmax(0, 1fr); }
+		.copy { justify-items: center; text-align: center; }
+		.cta { justify-content: center; }
+		.art { order: -1; max-width: 420px; margin-inline: auto; }
+		.offer { width: 100%; box-shadow: 6px 6px 0 var(--violet); }
+		.offer:nth-child(2) { box-shadow: 6px 6px 0 var(--pink); }
+		.offer:nth-child(3) { box-shadow: 6px 6px 0 var(--yellow); }
+		.offers { gap: 20px; }
+	}
+	@media (max-width: 560px) { .cta .btn, .final .btn { width: 100%; } .proof i { display: none; } .art.opaque img { border-radius: 22px; box-shadow: 6px 6px 0 var(--violet); } }
+</style>
