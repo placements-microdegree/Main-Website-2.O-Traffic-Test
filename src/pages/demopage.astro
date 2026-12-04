@@ -1,11 +1,13 @@
 ---
 import DemoLanding from '../components/demo/DemoLanding.astro';
 import { demoPoints } from '../data/home';
+import { content } from '../data/courses/awsdevops-content';
+import { cloudPerks, cloudFaqs } from '../data/demo';
 ---
 
 <DemoLanding
-	title="Free Cloud & DevOps Demo | MicroDegree"
-	description="Watch MicroDegree's free Cloud & DevOps demo for working IT professionals."
+	title="Free Cloud & DevOps Demo for IT Professionals | AWS, Docker, Kubernetes | MicroDegree"
+	description="Free Cloud & DevOps demo for working IT professionals: career roadmap, real tools (AWS, Docker, Kubernetes), salary growth, taught in Kannada. Register in 30 seconds."
 	path="/demopage"
 	headline="Still stuck in low paying IT roles?"
 	highlight="low paying"
@@ -30,4 +32,19 @@ import { demoPoints } from '../data/home';
 	]}
 	points={demoPoints}
 	logoAlt="MicroDegree featured in media publication"
+	keywords="free Cloud DevOps demo, DevOps free demo class, AWS DevOps course demo, Cloud and DevOps career switch, DevOps engineer salary India, DevOps course in Kannada, Cloud DevOps for IT professionals, MicroDegree demo"
+	course={{
+		name: 'Cloud, DevOps + AI Certification Program',
+		href: '/awsdevops',
+		topic: 'Cloud & DevOps',
+		duration: '3 - 8 months, by plan',
+		trainers: content.trainers,
+		roles: content.roles,
+		rolesHeading: 'Top job roles you can target with Cloud & DevOps',
+		tools: content.tools,
+		compare: content.compare,
+		modules: content.plans[0].modules.map((m) => m.title).filter((t) => t !== 'Introduction'),
+	}}
+	perks={cloudPerks}
+	faqs={cloudFaqs}
 />

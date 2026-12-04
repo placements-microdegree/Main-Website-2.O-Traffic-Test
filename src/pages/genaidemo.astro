@@ -1,11 +1,12 @@
 ---
 import DemoLanding from '../components/demo/DemoLanding.astro';
 import { content } from '../data/courses/genai-content';
+import { genaiPerks, genaiFaqs } from '../data/demo';
 ---
 
 <DemoLanding
-	title="Free Gen AI Demo for IT Professionals | MicroDegree"
-	description="Join MicroDegree's free Gen AI demo class for working IT professionals. Learn AI tools, prompt engineering, AI agents, and future-proof your IT career."
+	title="Free Gen AI Demo for IT Professionals | LLMs, RAG & AI Agents | MicroDegree"
+	description="Free live Gen AI demo for working IT professionals: LLMs, RAG, AI agents and a 2026 career roadmap, taught in Kannada by industry experts. Register in 30 seconds."
 	path="/genaidemo"
 	headline="Still stuck in the roles getting replaced by AI?"
 	highlight="replaced by AI?"
@@ -22,4 +23,19 @@ import { content } from '../data/courses/genai-content';
 	]}
 	points={content.demoPoints}
 	logoAlt="MicroDegree featured in publication"
+	keywords="free Gen AI demo, Generative AI free demo class, Gen AI course for IT professionals, LLM RAG AI agents demo, Agentic AI course, AI career roadmap 2026, Gen AI course in Kannada, MicroDegree GenAI demo"
+	course={{
+		name: 'Generative AI & Agentic AI Certification Program',
+		href: '/genai',
+		topic: 'Generative AI',
+		duration: '3 - 4 months',
+		trainers: content.trainers,
+		roles: content.roles,
+		rolesHeading: 'Top job roles you can target with Generative AI',
+		tools: content.tools,
+		compare: content.compare,
+		modules: content.plans.find((p) => p.value === 'premium')!.modules.map((m) => m.title),
+	}}
+	perks={genaiPerks}
+	faqs={genaiFaqs}
 />
