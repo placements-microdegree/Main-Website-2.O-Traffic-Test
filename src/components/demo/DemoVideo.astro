@@ -9,7 +9,17 @@ import { highlightIcons } from '../../data/course';
 interface Props {
 	title: string;
 	path: string;
-	videoId: string;
+	/** YouTube id, or a full embed URL (e.g. Vimeo) in `embedSrc`. */
+	videoId?: string;
+	embedSrc?: string;
+	/** Heading override: `highlight` is the part shown in the brand gradient. Default: "You're in! Enjoy your free {topic} demo". */
+	headline?: string;
+	highlight?: string;
+	eyebrow?: string;
+	lead?: string;
+	/** Third action next to the counsellor and course buttons (e.g. download the curriculum). */
+	extra?: { label: string; href: string; icon?: string };
+	description?: string;
 	videoTitle: string;
 	/** "Cloud & DevOps" / "Generative AI". */
 	topic: string;
@@ -20,7 +30,9 @@ interface Props {
 	/** Where to send people who want a different demo. */
 	other: { label: string; href: string };
 }
-const { title, path, videoId, videoTitle, topic, courseHref, counsellor, highlights, other } = Astro.props;
+const { title, path, videoId, embedSrc, videoTitle, topic, courseHref, counsellor, highlights, other, headline, highlight, eyebrow = 'Registration confirmed', lead = 'Press play below. No payment, no strings.', extra, description = 'Watch the free MicroDegree demo video.' } = Astro.props;
+const src = embedSrc ?? `https://www.youtube.com/embed/${videoId}?rel=0`;
+const [before, after] = headline && highlight ? headline.split(highlight) : ['', ''];
 const steps = [
 	{ t: 'Watch the demo', d: 'Take notes on the roadmap, tools and salary growth for your role.' },
 	{ t: 'Talk to a counsellor', d: 'Get a free call that maps the roadmap to your experience.' },
@@ -28,21 +40,23 @@ const steps = [
 ];
 ---
 
-<HomeLayout title={title} description="Watch the free MicroDegree demo video." path={path} bodyClass="course demo-video" noindex>
+<HomeLayout title={title} description={description} path={path} bodyClass="course demo-video" noindex>
 	<a class="skip" href="#main">Skip to content</a>
 	<Header demoHref={other.href} />
 	<main id="main">
 		<section class="hero">
 			<div class="wrap">
 				<div class="intro">
-					<span class="eyebrow"><Icon name="check" /> Registration confirmed</span>
-					<h1>You're in! Enjoy your free <span class="grad">{topic}</span> demo</h1>
-					<p>Press play below. No payment, no strings.</p>
+					<span class="eyebrow"><Icon name="check" /> {eyebrow}</span>
+					{headline && highlight
+						? <h1>{before}<span class="grad">{highlight}</span>{after}</h1>
+						: <h1>You're in! Enjoy your free <span class="grad">{topic}</span> demo</h1>}
+					<p>{lead}</p>
 				</div>
 				<figure class="player">
 					<div class="frame">
 						<iframe
-							src={`https://www.youtube.com/embed/${videoId}?rel=0`}
+							src={src}
 							title={videoTitle}
 							loading="eager"
 							allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
@@ -54,6 +68,7 @@ const steps = [
 				<div class="actions">
 					<a class="btn btn-hot" href="#" {...counsellor}><Icon name="phone" /> Talk to our Career Counsellor</a>
 					<a class="btn btn-line" href={courseHref}>Explore the {topic} program <Icon name="arrow" class="nudge" /></a>
+					{extra && <a class="btn btn-line" href={extra.href}><Icon name={extra.icon ?? 'download'} /> {extra.label}</a>}
 				</div>
 			</div>
 		</section>

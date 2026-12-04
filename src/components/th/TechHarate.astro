@@ -1,0 +1,321 @@
+---
+// Tech Harate community page body in the new design. Behaviour is unchanged: Photos/Highlights tabs, a draggable
+// auto-scrolling photo strip (desktop), a slider with thumbnails (phone), YouTube Shorts with hover preview and a lightbox.
+import Icon from '../home/Icon.astro';
+
+const alts = [
+	'Tech Harate Forward Deployed Engineer talk', 'Tech Harate robotics and AI agent demo', 'Tech Harate speaker at the podium',
+	'Tech Harate speaker on stage', 'Tech Harate Kannada invocation song', 'Tech Harate Product Mindset session',
+	'Tech Harate Careers in Data Engineering talk', 'Tech Harate AI that does not talk session', 'Tech Harate community event',
+	'Tech Harate community learning session', 'Tech Harate community members', 'Tech Harate technology community',
+	'Tech Harate meetup moment', 'Tech Harate attendees networking', 'Tech Harate session in progress',
+	'Tech Harate community discussion', 'Tech Harate speaker session', 'Tech Harate community gathering',
+	'Tech Harate group photo', 'Tech Harate audience', 'Tech Harate event highlights', 'Tech Harate community members',
+];
+// Same order as the old page: Im15..Im22 first, then Im1..Im14.
+const order = [15, 16, 17, 18, 19, 20, 21, 22, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14];
+const photos = order.map((n, i) => ({ src: `/lp/th/Im${n}.webp`, alt: alts[i] }));
+const photosLoop = [...photos, ...photos];
+
+const SHORT_IDS = ['9Y2gLHJgLu8', 'rGfFyrDcDYA', 'UpmTAS_Vbtk', 'DJN7D4CCmNc'];
+const shorts = SHORT_IDS.map((videoId, idx) => ({
+	videoId,
+	thumbnail: `https://img.youtube.com/vi/${videoId}/hqdefault.jpg`,
+	alt: `Tech Harate highlights, YouTube Short ${idx + 1}`,
+}));
+---
+
+<section class="th" data-th>
+	<div class="wrap">
+		<header class="top">
+			<span class="eyebrow"><Icon name="users" /> Community</span>
+			<h1>Community <span class="grad">&amp; Events</span></h1>
+			<a class="brand" href="https://techharate.in" target="_blank" rel="noreferrer" aria-label="Visit Tech Harate website">
+				<span class="b1">Tech.</span><span class="b2">ಹರಟೆ</span><span class="b2" aria-hidden="true">&rarr;</span>
+			</a>
+			<p>Building Karnataka's largest tech community</p>
+		</header>
+
+		<div class="switch" role="group" aria-label="Show photos or highlights">
+			<span id="th-pill" aria-hidden="true"></span>
+			{[['photos', 'Photos'], ['shorts', 'Highlights']].map(([key, label]) => (
+				<button type="button" data-th-tab={key} aria-pressed={key === 'photos' ? 'true' : 'false'} class:list={['tab', { on: key === 'photos' }]}>{label}</button>
+			))}
+		</div>
+
+		<div data-th-panel="photos">
+			<div class="mobile" id="th-mobile">
+				<div class="stage">
+					<button type="button" id="th-mobile-open" class="stage-btn" aria-label="Open photo full screen">
+						<img id="th-mobile-img" loading="lazy" decoding="async" src={photos[0].src} alt={photos[0].alt} width="640" height="480" />
+					</button>
+					<span class="count"><b id="th-mobile-n">1</b>/{photos.length}</span>
+					<button type="button" data-th-nav="-1" aria-label="Previous photo" class="nav l"><Icon name="left" /></button>
+					<button type="button" data-th-nav="1" aria-label="Next photo" class="nav r"><Icon name="right" /></button>
+				</div>
+				<div id="th-thumbs" class="thumbs">
+					{photos.map((p, i) => (
+						<button type="button" data-th-thumb={i} aria-label={`Show photo ${i + 1}`} class:list={['thumb', { on: i === 0 }]}>
+							<img loading="lazy" decoding="async" src={p.src} alt={p.alt} width="160" height="120" />
+						</button>
+					))}
+				</div>
+			</div>
+
+			<div id="th-scroller" class="strip">
+				{photosLoop.map((p) => (
+					<button type="button" data-th-open data-src={p.src} data-alt={p.alt} class="shot" aria-label={`Open: ${p.alt}`}>
+						<img decoding="async" src={p.src} alt={p.alt} loading="lazy" width="320" height="240" />
+					</button>
+				))}
+			</div>
+		</div>
+
+		<ul data-th-panel="shorts" hidden class="shorts">
+			{shorts.map((s) => (
+				<li>
+					<button type="button" data-th-open data-video={s.videoId} data-alt={s.alt} class="th-short" aria-label={`Play: ${s.alt}`}>
+						<img decoding="async" src={s.thumbnail} alt={s.alt} loading="lazy" class="th-fade" width="360" height="640" />
+						<span class="tag th-fade">Shorts</span>
+						<span class="pl th-fade"><Icon name="play" /></span>
+					</button>
+				</li>
+			))}
+		</ul>
+
+		<p class="about">Monthly offline events in Bengaluru and Mangaluru. Free and open community where Kannada IT professionals learn, build, grow and unlock better opportunities.</p>
+		<div class="cta">
+			<a class="btn btn-hot" href="https://techharate.in" target="_blank" rel="noreferrer">Join Tech Harate <Icon name="arrow" class="nudge" /></a>
+			<a class="btn btn-line" href="/demopage">Try a Free Demo</a>
+		</div>
+	</div>
+
+	<div id="th-lightbox" class="lb" hidden role="dialog" aria-modal="true" aria-label="Photo viewer">
+		<button type="button" id="th-lightbox-close" class="lb-x" aria-label="Close"><Icon name="close" /></button>
+		<div id="th-lightbox-body" class="lb-body"></div>
+	</div>
+</section>
+
+<style>
+	.th { padding-block: clamp(28px, 5vw, 64px) var(--space); overflow: hidden; }
+	.top { display: grid; gap: 14px; justify-items: center; text-align: center; margin-bottom: clamp(24px, 4vw, 40px); }
+	h1 { font-size: clamp(2.1rem, 5.4vw, 4rem); }
+	.brand { display: inline-flex; align-items: center; gap: 6px; font-family: var(--head); font-weight: 800; font-size: clamp(1.7rem, 4vw, 2.4rem); line-height: 1; }
+	.b1 { color: #000092; }
+	.b2 { color: #ff4700; }
+	.top p { color: var(--muted); font-weight: 600; font-size: clamp(1rem, 1.8vw, 1.25rem); }
+
+	.switch { position: relative; display: flex; width: 17rem; margin: 0 auto; padding: 4px; border: 2px solid var(--ink); border-radius: 99px; background: #fff; }
+	#th-pill { position: absolute; inset-block: 4px; left: 4px; width: calc(50% - 4px); border-radius: 99px; background: var(--yellow); transition: transform .3s ease; }
+	.tab { position: relative; z-index: 1; flex: 1; padding: 10px 0; border: 0; border-radius: 99px; background: none; font-weight: 800; color: var(--muted); transition: color .2s; }
+	.tab.on { color: var(--ink); }
+
+	.strip { display: none; margin-top: 36px; overflow-x: auto; overscroll-behavior-x: contain; cursor: grab; scrollbar-width: none; padding: 8px 4px 18px; }
+	.strip::-webkit-scrollbar { display: none; }
+	.strip:active { cursor: grabbing; }
+	.shot { flex: none; width: 320px; height: 240px; margin-right: 20px; padding: 0; border: 2px solid var(--ink); border-radius: 24px; overflow: hidden; background: var(--tint); box-shadow: 6px 6px 0 var(--violet); transition: translate .25s, box-shadow .25s; }
+	.shot:nth-child(3n + 2) { box-shadow: 6px 6px 0 var(--pink); }
+	.shot:nth-child(3n) { box-shadow: 6px 6px 0 var(--yellow); }
+	.shot:hover { translate: 0 -6px; }
+	.shot img { width: 100%; height: 100%; object-fit: cover; pointer-events: none; -webkit-user-drag: none; user-select: none; }
+	@media (min-width: 640px) { .strip { display: flex; } .mobile { display: none; } }
+
+	.mobile { margin-top: 28px; }
+	.stage { position: relative; overflow: hidden; border: 2px solid var(--ink); border-radius: 24px; background: #fff; box-shadow: 6px 6px 0 var(--violet); }
+	.stage-btn { display: block; width: 100%; padding: 0; border: 0; background: none; }
+	.stage-btn img { width: 100%; height: 16rem; object-fit: cover; display: block; }
+	.count { position: absolute; right: 12px; top: 12px; padding: 4px 12px; border-radius: 99px; background: rgba(20, 18, 58, .75); color: #fff; font-size: .78rem; }
+	.nav { position: absolute; top: 50%; translate: 0 -50%; width: 38px; height: 38px; display: grid; place-items: center; border: 0; border-radius: 50%; background: rgba(20, 18, 58, .7); color: #fff; }
+	.nav.l { left: 10px; } .nav.r { right: 10px; }
+	.thumbs { display: flex; gap: 8px; margin-top: 14px; padding: 4px; overflow-x: auto; scrollbar-width: none; }
+	.thumbs::-webkit-scrollbar { display: none; }
+	.thumb { flex: none; width: calc((100% - 1.5rem) / 4); aspect-ratio: 4 / 3; padding: 0; border: 2px solid transparent; border-radius: 12px; overflow: hidden; opacity: .55; transition: opacity .2s, border-color .2s; }
+	.thumb.on { border-color: var(--violet); opacity: 1; }
+	.thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+	.shorts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; max-width: 960px; margin: 36px auto 0; }
+	.shorts[hidden] { display: none; }
+	.th-short { position: relative; display: block; width: 100%; aspect-ratio: 9 / 16; padding: 0; border: 2px solid var(--ink); border-radius: 24px; overflow: hidden; background: #000; box-shadow: 6px 6px 0 var(--violet); transition: translate .25s; }
+	.shorts li:nth-child(even) .th-short { box-shadow: 6px 6px 0 var(--pink); }
+	.th-short:hover { translate: 0 -6px; }
+	.th-short img { width: 100%; height: 100%; object-fit: cover; }
+	.th-fade { transition: opacity .2s; }
+	.th-fade.off { opacity: 0; }
+	.tag { position: absolute; left: 10px; top: 10px; padding: 3px 10px; border-radius: 99px; background: var(--yellow); color: var(--ink); font-size: .66rem; font-weight: 800; text-transform: uppercase; }
+	.pl { position: absolute; inset: 0; margin: auto; width: 52px; height: 52px; display: grid; place-items: center; border-radius: 50%; background: var(--pink); color: #fff; }
+	.pl :global(svg) { margin-left: .15em; }
+
+	.about { max-width: 70ch; margin: clamp(28px, 4vw, 48px) auto 0; padding-top: clamp(22px, 3vw, 36px); border-top: 1px solid var(--line); text-align: center; color: var(--muted); font-size: clamp(1rem, 1.6vw, 1.2rem); }
+	.cta { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-top: 24px; }
+
+	.lb { position: fixed; inset: 0; z-index: 9999; display: flex; align-items: center; justify-content: center; padding: 16px; background: rgba(20, 18, 58, .9); opacity: 0; transition: opacity .3s; }
+	.lb[hidden] { display: none; }
+	.lb.show { opacity: 1; }
+	.lb-x { position: absolute; right: 16px; top: 16px; width: 42px; height: 42px; display: grid; place-items: center; border: 0; border-radius: 50%; background: rgba(255, 255, 255, .15); color: #fff; }
+	.lb-body { display: flex; align-items: center; justify-content: center; max-width: 100%; }
+	.lb-body > * { transition: scale .3s, opacity .3s; border-radius: 24px; box-shadow: 0 20px 60px rgba(0, 0, 0, .5); }
+	.lb-body > .pre { scale: .95; opacity: 0; }
+	.lb-body img { max-height: 85vh; max-width: 100%; object-fit: contain; }
+	.lb-body .vid { aspect-ratio: 9 / 16; height: 80vh; max-height: 80vh; max-width: 100%; overflow: hidden; background: #000; }
+	.lb-body iframe { width: 100%; height: 100%; border: 0; }
+
+	@media (max-width: 760px) { .shorts { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; } }
+	@media (max-width: 560px) { .cta .btn { width: 100%; } }
+	@media (prefers-reduced-motion: reduce) { #th-pill, .lb, .lb-body > * { transition: none; } }
+</style>
+
+<script>
+	const root = document.querySelector<HTMLElement>('[data-th]')!;
+	const $ = <T extends HTMLElement>(sel: string) => root.querySelector<T>(sel)!;
+	const AUTO_SCROLL_SPEED = 40; // px per second
+
+	// ---- Lightbox
+	const lightbox = $('#th-lightbox');
+	const lbBody = $('#th-lightbox-body');
+	let lbOpen = false;
+	const closeLightbox = () => {
+		lbOpen = false;
+		lightbox.classList.remove('show');
+		setTimeout(() => { if (!lbOpen) { lightbox.hidden = true; lbBody.innerHTML = ''; } }, 300);
+		document.body.style.overflow = '';
+	};
+	const openLightbox = (item: { src?: string; alt: string; video?: string }) => {
+		lbOpen = true;
+		lightbox.setAttribute('aria-label', item.alt);
+		lbBody.innerHTML = '';
+		let el: HTMLElement;
+		if (item.video) {
+			el = document.createElement('div');
+			el.className = 'vid pre';
+			const f = document.createElement('iframe');
+			f.src = `https://www.youtube.com/embed/${item.video}?autoplay=1&mute=1&playsinline=1`;
+			f.title = item.alt; f.allow = 'autoplay; encrypted-media; fullscreen'; f.allowFullscreen = true;
+			el.appendChild(f);
+		} else {
+			const img = document.createElement('img');
+			img.src = item.src!; img.alt = item.alt; img.className = 'pre';
+			el = img;
+		}
+		el.addEventListener('click', (e) => e.stopPropagation());
+		lbBody.appendChild(el);
+		lightbox.hidden = false;
+		document.body.style.overflow = 'hidden';
+		requestAnimationFrame(() => { lightbox.classList.add('show'); el.classList.remove('pre'); });
+	};
+	lightbox.addEventListener('click', closeLightbox);
+	$('#th-lightbox-close').addEventListener('click', (e) => { e.stopPropagation(); closeLightbox(); });
+	window.addEventListener('keydown', (e) => { if (e.key === 'Escape' && lbOpen) closeLightbox(); });
+
+	let justDragged = false;
+	root.addEventListener('click', (e) => {
+		const card = (e.target as Element).closest<HTMLElement>('[data-th-open]');
+		if (!card) return;
+		if (justDragged) { justDragged = false; return; }
+		openLightbox({ src: card.dataset.src, alt: card.dataset.alt || '', video: card.dataset.video });
+	}, true);
+
+	// ---- Tabs
+	const pill = $('#th-pill');
+	let activeTab = 'photos';
+	root.querySelectorAll<HTMLElement>('[data-th-tab]').forEach((b) => b.addEventListener('click', () => {
+		activeTab = b.dataset.thTab!;
+		root.querySelectorAll<HTMLElement>('[data-th-tab]').forEach((o) => {
+			const on = o.dataset.thTab === activeTab;
+			o.setAttribute('aria-pressed', String(on));
+			o.classList.toggle('on', on);
+		});
+		pill.style.transform = activeTab === 'shorts' ? 'translateX(100%)' : 'translateX(0%)';
+		root.querySelectorAll<HTMLElement>('[data-th-panel]').forEach((p) => { p.hidden = p.dataset.thPanel !== activeTab; });
+		if (activeTab === 'photos') syncAutoScroll();
+	}));
+
+	// ---- Desktop auto-scrolling strip
+	const scroller = $('#th-scroller');
+	let hovering = false, interacting = false, dragging = false, dragStartX = 0, dragStartScroll = 0;
+	let resumeTimer: number | undefined, rafId: number | null = null, lastTime: number | null = null, visible = false;
+	const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+	const paused = () => hovering || lbOpen || interacting;
+
+	const step = (time: number) => {
+		if (lastTime === null) lastTime = time;
+		const delta = (time - lastTime) / 1000;
+		lastTime = time;
+		if (!paused()) scroller.scrollLeft += AUTO_SCROLL_SPEED * delta;
+		const single = scroller.scrollWidth / 2;
+		if (single > 0) {
+			if (scroller.scrollLeft >= single) scroller.scrollLeft -= single;
+			else if (scroller.scrollLeft < 0) scroller.scrollLeft += single;
+		}
+		rafId = requestAnimationFrame(step);
+	};
+	function syncAutoScroll() {
+		const shouldRun = visible && activeTab === 'photos' && !reduce;
+		if (shouldRun && rafId === null) { lastTime = null; rafId = requestAnimationFrame(step); }
+		if (!shouldRun && rafId !== null) { cancelAnimationFrame(rafId); rafId = null; }
+	}
+	// Only run the loop while the strip is on screen (it forces layout every frame).
+	new IntersectionObserver((entries) => { visible = entries.some((en) => en.isIntersecting); syncAutoScroll(); }).observe(scroller);
+
+	const scheduleResume = () => { clearTimeout(resumeTimer); resumeTimer = window.setTimeout(() => { interacting = false; }, 1200); };
+	const onMove = (e: PointerEvent) => {
+		if (!dragging) return;
+		const dx = e.clientX - dragStartX;
+		if (Math.abs(dx) > 10) justDragged = true;
+		scroller.scrollLeft = dragStartScroll - dx;
+	};
+	const onUp = () => { dragging = false; window.removeEventListener('pointermove', onMove); window.removeEventListener('pointerup', onUp); scheduleResume(); };
+	scroller.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') hovering = true; });
+	scroller.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') hovering = false; });
+	scroller.addEventListener('pointerdown', (e) => {
+		clearTimeout(resumeTimer); interacting = true;
+		if (e.pointerType === 'mouse') {
+			dragging = true; dragStartX = e.clientX; dragStartScroll = scroller.scrollLeft;
+			window.addEventListener('pointermove', onMove); window.addEventListener('pointerup', onUp);
+		}
+	});
+	scroller.addEventListener('touchstart', () => { clearTimeout(resumeTimer); interacting = true; }, { passive: true });
+	scroller.addEventListener('touchend', scheduleResume);
+
+	// ---- Mobile slider
+	const mImg = $<HTMLImageElement>('#th-mobile-img');
+	const mNum = $('#th-mobile-n');
+	const thumbRow = $('#th-thumbs');
+	const thumbs = Array.from(thumbRow.querySelectorAll<HTMLElement>('[data-th-thumb]'));
+	const photoData = thumbs.map((t) => { const i = t.querySelector('img')!; return { src: i.getAttribute('src')!, alt: i.alt }; });
+	const total = photoData.length;
+	let index = 0, mTimer: number | undefined;
+	const show = (i: number) => {
+		index = ((i % total) + total) % total;
+		mImg.src = photoData[index].src; mImg.alt = photoData[index].alt;
+		mNum.textContent = String(index + 1);
+		thumbs.forEach((t, k) => t.classList.toggle('on', k === index));
+		const t = thumbs[index];
+		const target = t.offsetLeft - thumbRow.clientWidth / 2 + t.clientWidth / 2;
+		thumbRow.scrollTo({ left: Math.max(0, Math.min(target, thumbRow.scrollWidth - thumbRow.clientWidth)), behavior: 'smooth' });
+	};
+	const restart = () => { clearInterval(mTimer); if (!reduce) mTimer = window.setInterval(() => show(index + 1), 4000); };
+	restart();
+	$('#th-mobile').querySelectorAll<HTMLElement>('[data-th-nav]').forEach((b) => b.addEventListener('click', () => { show(index + Number(b.dataset.thNav)); restart(); }));
+	thumbs.forEach((t) => t.addEventListener('click', () => { show(Number(t.dataset.thThumb)); restart(); }));
+	$('#th-mobile-open').addEventListener('click', () => openLightbox(photoData[index]));
+
+	// ---- Shorts: hover preview
+	root.querySelectorAll<HTMLElement>('.th-short').forEach((card) => {
+		const fades = card.querySelectorAll<HTMLElement>('.th-fade');
+		let frame: HTMLIFrameElement | null = null;
+		card.addEventListener('mouseenter', () => {
+			if (reduce) return;
+			fades.forEach((f) => f.classList.add('off'));
+			frame = document.createElement('iframe');
+			const id = card.dataset.video!;
+			frame.src = `https://www.youtube.com/embed/${id}?autoplay=1&mute=1&controls=0&modestbranding=1&playsinline=1&loop=1&playlist=${id}&rel=0`;
+			frame.title = card.dataset.alt || ''; frame.allow = 'autoplay; encrypted-media';
+			frame.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;border:0;pointer-events:none';
+			card.insertBefore(frame, card.children[1]);
+		});
+		card.addEventListener('mouseleave', () => {
+			fades.forEach((f) => f.classList.remove('off'));
+			frame?.remove(); frame = null;
+		});
+	});
+</script>

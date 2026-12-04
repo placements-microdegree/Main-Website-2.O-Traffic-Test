@@ -1,8 +1,11 @@
 ---
-// Free full-course videos. Ported from the old React YTFullCoursePage: same sections, videos, copy and enquiry prompts.
-import LPLayout from '../layouts/LPLayout.astro';
-import Icon from '../components/lp/Icon.astro';
+// Free full-course videos in the new design. Same videos, copy and enquiry link as before.
+import HomeLayout from '../layouts/HomeLayout.astro';
+import Header from '../components/home/Header.astro';
+import Footer from '../components/home/Footer.astro';
+import Icon from '../components/home/Icon.astro';
 
+const title = 'Free IT Courses | Cloud, DevOps, Python, AWS & AI | MicroDegree';
 const description =
 	'Learn Cloud Computing, AWS, DevOps, Docker, Kubernetes, Python, React, AI, Data Science, Testing and more with free IT courses from MicroDegree.';
 
@@ -125,118 +128,170 @@ const sections = [
 	{ title: 'Others', videos: courseData.others },
 ];
 
+const total = sections.reduce((n, s) => n + s.videos.length, 0);
+
 const ytId = (url: string) => url.split('/embed/')[1];
 const slug = (t: string) => `sec-${t.replace(/[^a-z]/gi, '')}`;
 ---
 
-<LPLayout title="Free IT Courses | Cloud, DevOps, Python, AWS & AI | MicroDegree" description={description} path="/YTFullCoursePage">
-	<div class="yt-page w-full pb-24 sm:pb-0">
-		{/* Hero */}
-		<section class="px-4 sm:px-6 pt-6">
-			<div class="relative mx-auto max-w-7xl overflow-hidden rounded-3xl border border-white/60 bg-gradient-to-br from-[#eef2ff] via-white to-[#fff1f5] px-6 py-10 text-center shadow-[0_8px_30px_rgba(0,0,0,0.08)] ring-1 ring-black/5 sm:py-14">
-				<div class="pointer-events-none absolute -right-16 -top-20 h-56 w-56 rounded-full bg-blue-200/40 blur-3xl"></div>
-				<div class="pointer-events-none absolute -bottom-20 -left-10 h-56 w-56 rounded-full bg-pink-200/40 blur-3xl"></div>
-				<div class="relative">
-					<p class="text-xs font-semibold uppercase tracking-[0.18em] text-blue-600">Videos</p>
-					<h1 class="mt-3 text-4xl font-semibold leading-tight tracking-tight text-gray-900 sm:text-5xl">Free Courses</h1>
+<HomeLayout
+	title={title}
+	description={description}
+	path="/YTFullCoursePage"
+	bodyClass="course yt-page"
+	keywords="free IT courses, free AWS course, free DevOps course, free Python course, free Kubernetes course, free Docker course, free full course videos Kannada"
+	schema={{
+		'@context': 'https://schema.org',
+		'@type': 'CollectionPage',
+		name: title,
+		description,
+		url: 'https://www.microdegree.work/YTFullCoursePage',
+		mainEntity: { '@type': 'ItemList', numberOfItems: total, itemListElement: sections.flatMap((s) => s.videos).map((v, i) => ({ '@type': 'ListItem', position: i + 1, name: v.name, description: v.description })) },
+	}}
+>
+	<a class="skip" href="#main">Skip to content</a>
+	<Header />
+	<main id="main">
+		<section class="hero">
+			<div class="wrap">
+				<span class="eyebrow"><Icon name="video" /> Free videos</span>
+				<h1>Free IT <span class="grad">Courses</span></h1>
+				<p>{total} full-length video courses on Cloud, DevOps, Web, Data and more. Free to watch, no sign-up.</p>
+				<div class="actions">
+					<a class="btn btn-hot" href="/demopage">Join a Free Live Demo <Icon name="arrow" class="nudge" /></a>
+					<a class="btn btn-line" href={ENQUIRY_URL} target="_blank" rel="noopener noreferrer">Ask a question</a>
 				</div>
 			</div>
 		</section>
 
-		{/* Sticky category bar */}
-		<nav id="yt-cats" class="sticky z-30 mt-6 border-y border-[#e4e6f2] bg-white/90 backdrop-blur" style="top: var(--nav-h, 108px)" aria-label="Course categories">
-			<ul class="mx-auto flex max-w-7xl gap-2 overflow-x-auto px-4 py-3 sm:justify-center sm:px-6 [scrollbar-width:none]">
+		<nav id="yt-cats" class="cats" aria-label="Course categories">
+			<ul class="wrap">
 				{sections.map((s) => (
-					<li class="shrink-0"><a href={`#${slug(s.title)}`} data-cat={slug(s.title)} class="yt-cat block rounded-full px-4 py-2 text-sm font-medium text-gray-600 ring-1 ring-inset ring-gray-200 transition hover:bg-blue-50 hover:text-blue-700">{s.title}</a></li>
+					<li><a href={`#${slug(s.title)}`} data-cat={slug(s.title)} class="yt-cat">{s.title}</a></li>
 				))}
 			</ul>
 		</nav>
 
 		{sections.map((s, i) => (
-			<section class:list={['w-full px-6 py-14 sm:px-10', i % 2 === 1 && 'bg-[#f6f8ff]']} aria-labelledby={slug(s.title)}>
-				<div class="mx-auto max-w-6xl">
-					<div class="border-b border-[#e4e6f2] pb-4">
-						<h2 id={slug(s.title)} class="yt-h2 text-2xl font-semibold tracking-tight text-gray-900 sm:text-3xl">{s.title}</h2>
-					</div>
-					<div class="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+			<section class:list={['sec', { 'sec-tint': i % 2 === 1 }]} aria-labelledby={slug(s.title)}>
+				<div class="wrap">
+					<div class="sh"><h2 id={slug(s.title)} class="yt-h2">{s.title}</h2><span>{s.videos.length} {s.videos.length === 1 ? 'video' : 'videos'}</span></div>
+					<ul class="vgrid">
 						{s.videos.map((v) => (
-							<article class="yt-card group flex flex-col overflow-hidden rounded-2xl border border-[#e4e6f2] bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl">
+							<li class="card yt-card">
 								<div class="yt-frame" data-yt={ytId(v.videoUrl)}>
 									<button type="button" class="yt-thumb" aria-label={`Play ${v.name}`}>
-										<img src={`https://i.ytimg.com/vi/${ytId(v.videoUrl)}/hqdefault.jpg`} alt="" loading="lazy" decoding="async" onerror={`this.onerror=null;this.src='https://img.youtube.com/vi/${ytId(v.videoUrl)}/0.jpg'`} />
-										<span class="yt-shade" aria-hidden="true"></span>
-										<span class="yt-play" aria-hidden="true"></span>
+										<img src={`https://i.ytimg.com/vi/${ytId(v.videoUrl)}/hqdefault.jpg`} alt="" width="480" height="360" loading="lazy" decoding="async" onerror={`this.onerror=null;this.src='https://img.youtube.com/vi/${ytId(v.videoUrl)}/0.jpg'`} />
+										<span class="play" aria-hidden="true"><Icon name="play" /></span>
 									</button>
 								</div>
-								<div class="flex flex-1 flex-col p-5 text-left">
-									<h3 class="text-lg font-semibold leading-snug text-gray-900">{v.name}</h3>
-									<p class="mt-2 flex-1 text-sm leading-relaxed text-gray-600">{v.description}</p>
-									<button type="button" class="yt-watch mt-5 inline-flex w-full items-center justify-center gap-2 rounded-xl border-2 border-[#FF0049] px-5 py-2.5 text-sm font-semibold text-[#FF0049] transition-all duration-200 hover:bg-[#FF0049] hover:text-white">
-										<Icon name="FaPlay" class="text-xs" />Watch
-									</button>
+								<div class="body">
+									<h3>{v.name}</h3>
+									<p>{v.description}</p>
+									<button type="button" class="btn btn-line btn-sm yt-watch"><Icon name="play" /> Watch</button>
 								</div>
-							</article>
+							</li>
 						))}
-					</div>
+					</ul>
 				</div>
 			</section>
 		))}
 
-		{/* Video player overlay */}
-		<div id="yt-modal" class="fixed inset-0 z-[2000] hidden items-center justify-center bg-black/90 p-3 sm:p-8" role="dialog" aria-modal="true" aria-label="Video player">
-			<button type="button" id="yt-modal-close" class="absolute right-4 top-4 grid h-11 w-11 place-items-center rounded-full bg-white/15 text-3xl leading-none text-white transition hover:bg-white/30" aria-label="Close video">&times;</button>
-			<div class="w-full max-w-6xl">
-				<div id="yt-modal-frame" class="yt-modal-frame overflow-hidden rounded-xl bg-black shadow-2xl"></div>
-				<p id="yt-modal-title" class="mt-4 text-center text-base font-semibold text-white sm:text-lg"></p>
+		<section class="final" aria-labelledby="next-heading">
+			<div class="wrap">
+				<h2 id="next-heading">Want to learn it live, with a mentor?</h2>
+				<p>Join a free demo class and see how MicroDegree's live, project-based programs work.</p>
+				<div class="actions">
+					<a class="btn btn-hot" href="/demopage">Free Cloud &amp; DevOps Demo <Icon name="arrow" class="nudge" /></a>
+					<a class="btn btn-line" href="/genaidemo">Free Gen AI Demo</a>
+				</div>
 			</div>
-		</div>
+		</section>
+	</main>
 
-		{/* Enquiry: popup + button on desktop, banner on mobile */}
-		<div class="hidden md:block">
-			<div id="yt-popup" class="fixed bottom-28 left-5 z-[900] w-64 rounded-2xl bg-white p-4 pt-9 shadow-xl ring-1 ring-black/5">
-				<button type="button" id="yt-popup-close" class="absolute right-2 top-1 text-2xl leading-none text-gray-700" aria-label="Close">&times;</button>
-				<img src="/img/courses/enquiry.webp" alt="MicroDegree course enquiry illustration" loading="lazy" decoding="async" class="absolute -top-2 left-2 h-11 w-11" />
-				<p class="text-sm text-gray-700">Have any questions about our courses? Reach out to us! 👋</p>
-				<a href={ENQUIRY_URL} target="_blank" rel="noopener noreferrer" class="mt-3 block rounded-lg bg-[#FF0049] px-3 py-2.5 text-center text-sm font-semibold text-white transition hover:bg-black">Click Here to Enquire</a>
-			</div>
-			<button type="button" id="yt-popup-toggle" class="fixed bottom-12 left-5 z-[900] rounded-lg bg-[#ff0049] px-4 py-3 text-base font-bold text-white shadow-lg transition hover:-translate-y-0.5 hover:bg-black">Enquire Now</button>
-		</div>
-		<div class="md:hidden fixed inset-x-0 bottom-0 z-[900] bg-[#ff0049] px-4 py-3 text-white shadow-[0_-2px_8px_rgba(0,0,0,0.25)]">
-			<div class="flex items-center justify-between gap-3">
-				<p class="text-sm leading-snug">This is an enquiry field for our Free Course webpage.<br />Have questions? Contact us!</p>
-				<a href={ENQUIRY_URL} target="_blank" rel="noopener noreferrer" class="shrink-0 rounded-md bg-white px-4 py-2 text-sm font-bold text-[#ff0049]">Enquire Now</a>
-			</div>
-		</div>
+	<dialog id="yt-modal" class="player" aria-label="Video player">
+		<button type="button" id="yt-modal-close" class="x" aria-label="Close video"><Icon name="close" /></button>
+		<div id="yt-modal-frame" class="mframe"></div>
+		<p id="yt-modal-title"></p>
+	</dialog>
+
+	<div class="ask" id="yt-ask">
+		<button type="button" id="yt-popup-close" class="ask-x" aria-label="Close"><Icon name="close" /></button>
+		<p>Have any questions about our courses? Reach out to us! 👋</p>
+		<a class="btn btn-hot btn-sm" href={ENQUIRY_URL} target="_blank" rel="noopener noreferrer">Click Here to Enquire</a>
 	</div>
-</LPLayout>
+	<Footer />
+</HomeLayout>
 
-<style is:global>
-	.yt-page .yt-h2 { scroll-margin-top: calc(var(--nav-h, 108px) + 72px); }
-	.yt-frame { position: relative; aspect-ratio: 16 / 9; flex: none; background: linear-gradient(135deg, #1e1b4b, #4159ec); overflow: hidden; }
-	.yt-thumb { position: absolute; inset: 0; display: block; width: 100%; height: 100%; padding: 0; border: 0; background: transparent; cursor: pointer; }
-	.yt-thumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .4s ease; }
-	.yt-card:hover .yt-thumb img { transform: scale(1.05); }
-	.yt-shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgb(0 0 0 / 0) 55%, rgb(0 0 0 / .35)); }
-	.yt-play { position: absolute; top: 50%; left: 50%; width: 60px; height: 60px; transform: translate(-50%, -50%); border-radius: 50%; background: rgb(255 255 255 / .95); box-shadow: 0 10px 24px rgb(0 0 0 / .3); transition: transform .2s, background .2s; }
-	.yt-play::after { content: ""; position: absolute; top: 50%; left: 50%; transform: translate(-35%, -50%); border-style: solid; border-width: 10px 0 10px 17px; border-color: transparent transparent transparent #ff0049; }
-	.yt-thumb:hover .yt-play { transform: translate(-50%, -50%) scale(1.1); background: #fff; }
-	/* Player frame: 16:9, as large as fits the window (leaves room for the title and close button). */
-	.yt-modal-frame { position: relative; margin: 0 auto; width: min(100%, calc((100vh - 8rem) * 16 / 9)); aspect-ratio: 16 / 9; }
-	.yt-cat.active { background: #151595; color: #fff; --tw-ring-color: #151595; }
+<style>
+	.hero { position: relative; isolation: isolate; overflow: hidden; text-align: center; padding-block: clamp(32px, 5vw, 64px) clamp(28px, 4vw, 48px); }
+	.hero::before { content: ""; position: absolute; inset: 0; z-index: -1; background-image: radial-gradient(rgba(20, 18, 58, .13) 1.1px, transparent 1.2px); background-size: 22px 22px; -webkit-mask-image: linear-gradient(180deg, #000, transparent 85%); mask-image: linear-gradient(180deg, #000, transparent 85%); }
+	.hero .wrap { display: grid; gap: 16px; justify-items: center; }
+	h1 { font-size: clamp(2.2rem, 6vw, 4.2rem); }
+	.hero p { color: var(--muted); font-weight: 600; font-size: clamp(1rem, 1.7vw, 1.2rem); max-width: 50ch; }
+	.cats { position: sticky; top: var(--nav-h, 70px); z-index: 30; background: rgba(255, 250, 244, .95); backdrop-filter: blur(8px); border-block: 1px solid var(--line); }
+	.cats ul { display: flex; gap: 8px; padding-block: 12px; overflow-x: auto; scrollbar-width: none; }
+	.cats ul::-webkit-scrollbar { display: none; }
+	.cats li { flex: none; }
+	.yt-cat { display: block; padding: 8px 16px; border: 1.5px solid var(--line); border-radius: 99px; background: #fff; font-size: .88rem; font-weight: 700; color: var(--muted); transition: background-color .2s, color .2s, border-color .2s; }
+	.yt-cat:hover { border-color: var(--ink); color: var(--ink); }
+	.yt-cat.active { background: var(--ink); border-color: var(--ink); color: #fff; }
+	@media (min-width: 900px) { .cats ul { justify-content: center; } }
+	.sec { padding-block: clamp(40px, 5vw, 72px); }
+	.sh { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 24px; padding-bottom: 14px; border-bottom: 2px solid var(--ink); }
+	.sh h2 { font-size: clamp(1.5rem, 3vw, 2.2rem); scroll-margin-top: calc(var(--nav-h, 70px) + 80px); }
+	.sh span { flex: none; padding: 3px 12px; border-radius: 99px; background: var(--yellow); font-size: .78rem; font-weight: 800; }
+	.vgrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+	.yt-card { display: flex; flex-direction: column; overflow: hidden; background: #fff; transition: translate .2s, border-color .2s, box-shadow .2s; }
+	.yt-card:hover { translate: -3px -3px; border-color: var(--ink); box-shadow: 6px 6px 0 var(--violet); }
+	.yt-frame { position: relative; aspect-ratio: 16 / 9; flex: none; background: linear-gradient(135deg, #1e1b4b, var(--violet)); overflow: hidden; }
+	.yt-thumb { position: absolute; inset: 0; display: block; width: 100%; height: 100%; padding: 0; border: 0; background: none; }
+	.yt-thumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: scale .4s; }
+	.yt-card:hover .yt-thumb img { scale: 1.05; }
+	.play { position: absolute; left: 50%; top: 50%; translate: -50% -50%; width: 56px; height: 56px; display: grid; place-items: center; border-radius: 50%; background: var(--pink); color: #fff; font-size: 1.1rem; box-shadow: 0 8px 22px -6px rgba(0, 0, 0, .6); transition: scale .2s; }
+	.play :global(svg) { margin-left: .15em; }
+	.yt-thumb:hover .play { scale: 1.1; }
+	.body { flex: 1; display: grid; gap: 8px; align-content: start; padding: 18px 20px 20px; }
+	.body h3 { font-size: 1.08rem; line-height: 1.35; }
+	.body p { font-size: .88rem; color: var(--muted); }
+	.yt-watch { margin-top: 6px; width: 100%; }
+	.final { background: var(--ink); color: #fff; text-align: center; padding-block: clamp(48px, 7vw, 88px); }
+	.final .wrap { display: grid; justify-items: center; gap: 16px; }
+	.final h2 { font-size: clamp(1.7rem, 4vw, 2.8rem); max-width: 22ch; }
+	.final p { color: rgba(255, 255, 255, .8); max-width: 52ch; }
+	.final .btn-line { background: transparent; color: #fff; border-color: #fff; }
+
+	.player { width: min(1100px, 96vw); max-width: none; max-height: 100dvh; padding: 0; border: 0; background: transparent; overflow: visible; }
+	.player::backdrop { background: rgba(20, 18, 58, .92); }
+	.mframe { width: min(100%, calc((100dvh - 9rem) * 16 / 9)); aspect-ratio: 16 / 9; margin: 0 auto; border: 2px solid #fff; border-radius: 20px; overflow: hidden; background: #000; }
+	.mframe :global(iframe) { width: 100%; height: 100%; border: 0; display: block; }
+	.player p { margin-top: 14px; text-align: center; color: #fff; font-weight: 800; }
+	.x { position: absolute; right: 0; top: -52px; width: 42px; height: 42px; display: grid; place-items: center; border: 0; border-radius: 50%; background: rgba(255, 255, 255, .15); color: #fff; }
+	.x:hover { background: rgba(255, 255, 255, .3); }
+	:global(body:has(dialog.player[open])) { overflow: hidden; }
+
+	/* Enquiry prompt: card bottom-left on desktop, slim bar on phones. */
+	.ask { position: fixed; z-index: 85; left: 20px; bottom: 20px; width: 260px; display: grid; gap: 10px; padding: 18px; background: #fff; border: 2px solid var(--ink); border-radius: 20px; box-shadow: 6px 6px 0 var(--pink); }
+	.ask[hidden] { display: none; }
+	.ask p { font-size: .9rem; font-weight: 700; padding-right: 22px; }
+	.ask-x { position: absolute; right: 8px; top: 8px; width: 28px; height: 28px; display: grid; place-items: center; border: 0; border-radius: 50%; background: var(--tint); font-size: .75rem; }
+	@media (max-width: 760px) {
+		.vgrid { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+		.ask { display: none; }
+	}
+	@media (min-width: 761px) and (max-width: 1000px) { .vgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+	@media (max-width: 560px) { .hero .btn, .final .btn { width: 100%; } }
 </style>
 
 <script>
-	// Clicking a thumbnail or its Watch button opens the video in a full-window overlay.
-	const modal = document.getElementById('yt-modal')!;
+	// Clicking a thumbnail or its Watch button opens the video in a full-window player (native <dialog>: focus trap + Escape).
+	const modal = document.getElementById('yt-modal') as HTMLDialogElement;
 	const frameBox = document.getElementById('yt-modal-frame')!;
 	const titleEl = document.getElementById('yt-modal-title')!;
 
-	const closeModal = () => {
-		frameBox.innerHTML = ''; // removing the iframe stops playback
-		modal.classList.add('hidden');
-		modal.classList.remove('flex');
-		document.body.style.overflow = '';
-	};
+	modal.addEventListener('close', () => { frameBox.innerHTML = ''; }); // removing the iframe stops playback
+	modal.addEventListener('click', (e) => { if (e.target === modal) modal.close(); });
+	document.getElementById('yt-modal-close')!.addEventListener('click', () => modal.close());
 
 	const openModal = (id: string, title: string) => {
 		const frame = document.createElement('iframe');
@@ -244,12 +299,10 @@ const slug = (t: string) => `sec-${t.replace(/[^a-z]/gi, '')}`;
 		frame.title = title;
 		frame.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen';
 		frame.allowFullscreen = true;
-		frame.className = 'absolute inset-0 h-full w-full border-0';
-		frameBox.replaceChildren(frame);
+		frameBox.innerHTML = '';
+		frameBox.appendChild(frame);
 		titleEl.textContent = title;
-		modal.classList.remove('hidden');
-		modal.classList.add('flex');
-		document.body.style.overflow = 'hidden';
+		modal.showModal();
 	};
 
 	document.addEventListener('click', (e) => {
@@ -257,17 +310,12 @@ const slug = (t: string) => `sec-${t.replace(/[^a-z]/gi, '')}`;
 		const card = target.closest<HTMLElement>('.yt-card');
 		if (card && (target.closest('.yt-thumb') || target.closest('.yt-watch'))) {
 			openModal(card.querySelector<HTMLElement>('.yt-frame')!.dataset.yt!, card.querySelector('h3')?.textContent || 'YouTube video player');
-			return;
 		}
-		if (target === modal || target.closest('#yt-modal-close')) closeModal();
-	});
-	window.addEventListener('keydown', (e) => {
-		if (e.key === 'Escape' && !modal.classList.contains('hidden')) closeModal();
 	});
 
 	// Keep the sticky category bar below the (sticky) site header and highlight the category in view.
 	const nav = document.getElementById('site-nav');
-	const setNavH = () => document.documentElement.style.setProperty('--nav-h', `${nav ? nav.offsetHeight : 108}px`);
+	const setNavH = () => document.documentElement.style.setProperty('--nav-h', `${nav ? nav.offsetHeight : 70}px`);
 	setNavH();
 	window.addEventListener('resize', setNavH);
 	const links = document.querySelectorAll<HTMLAnchorElement>('.yt-cat');
@@ -286,8 +334,6 @@ const slug = (t: string) => `sec-${t.replace(/[^a-z]/gi, '')}`;
 	);
 	document.querySelectorAll('.yt-h2').forEach((h) => io.observe(h));
 
-	// Desktop enquiry popup
-	const popup = document.getElementById('yt-popup');
-	document.getElementById('yt-popup-toggle')?.addEventListener('click', () => popup?.classList.toggle('hidden'));
-	document.getElementById('yt-popup-close')?.addEventListener('click', () => popup?.classList.add('hidden'));
+	// Desktop enquiry card
+	document.getElementById('yt-popup-close')?.addEventListener('click', () => { document.getElementById('yt-ask')!.hidden = true; });
 </script>

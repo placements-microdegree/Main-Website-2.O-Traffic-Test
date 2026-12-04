@@ -1,123 +1,181 @@
 ---
-// About page, rebuilt from https://pages.microdegree.work/about.html (same sections, images and links).
-import LPLayout from '../layouts/LPLayout.astro';
-import Icon from '../components/lp/Icon.astro';
+// About page in the new design. Same copy, photos and LinkedIn links as before, plus the community numbers and demo links.
+import HomeLayout from '../layouts/HomeLayout.astro';
+import Header from '../components/home/Header.astro';
+import Footer from '../components/home/Footer.astro';
+import Icon from '../components/home/Icon.astro';
+import Numbers from '../components/home/Numbers.astro';
+import TrainerLogos from '../components/home/TrainerLogos.astro';
 
-const description = 'Come, explore the power of learning job-ready skills in vernacular at an affordable price. Meet the team behind MicroDegree.';
+const title = 'About MicroDegree | Kannada Tech Learning for IT Professionals';
+const description = 'Meet the team behind MicroDegree: learn job-ready Cloud, DevOps and Gen AI skills in vernacular, at an affordable price. Join our community.';
 
 const base = 'https://pages.microdegree.work/assets/images';
-const photos = ['a5', 'a1', 'a2', 'a3', 'a8', 'a4'].map((n) => `${base}/about/${n}.jpeg`);
-/** Hero design: 'a' = split layout with photo collage, 'b' = dark centred hero with a tilted photo row. */
-const heroVersion: 'a' | 'b' = 'b';
-const heroPhotos = photos.slice(0, 3); // shown in the hero collage
-const gallery = photos.slice(3); // the rest sit in the gallery, so no photo repeats
+// Team photos, converted to WebP (full size + "-s" small copy) in public/img/about/.
+const photo = (name: string, alt: string, w: number, h: number, wide = false) => ({ name, alt, w, h, wide });
+const heroPhotos = [
+	photo('team-1', 'MicroDegree team taking a group selfie in festive outfits', 960, 720),
+	photo('team-2', 'MicroDegree team celebrating Holi together', 960, 720),
+	photo('team-3', 'MicroDegree team in traditional festive wear', 960, 720),
+];
+const gallery = [
+	photo('life-6', 'MicroDegree team and trainers together in a classroom', 1280, 580, true),
+	photo('life-1', 'MicroDegree team celebrating Christmas at the office', 960, 720),
+	photo('life-2', 'MicroDegree team around the Rangoli at a festival celebration', 960, 720),
+	photo('life-4', 'MicroDegree team having lunch together', 960, 720),
+	photo('life-5', 'MicroDegree team at a cricket day out', 960, 720),
+	photo('life-3', 'MicroDegree team group photo after a cricket match', 1280, 735, true),
+	photo('life-7', 'MicroDegree team members posing with medals at a sports day', 960, 720),
+];
+const src = (p: { name: string; w: number }) => ({ src: `/img/about/${p.name}.webp`, srcset: `/img/about/${p.name}-s.webp ${p.w === 1280 ? 640 : 480}w, /img/about/${p.name}.webp ${p.w}w` });
 
 const leaders = [
 	{ name: 'Gaurav Kamath', role: 'Co-founder & Business Head', img: `${base}/agency/Gau-Pic.png`, href: 'https://www.linkedin.com/in/gaurav-kamath-37658088/' },
 	{ name: 'Rakesh Kothari', role: 'Co-founder & Technology Head', img: `${base}/about/rakesh.png`, href: 'https://www.linkedin.com/in/rakeshnk/' },
 	{ name: 'Manikanta Nair', role: 'Co-founder & Operations Head', img: `${base}/about/mani.png`, href: 'https://www.linkedin.com/in/manikanta-nair-825982157/' },
 ];
-
-const h2 = 'text-3xl sm:text-4xl font-semibold text-gray-900 tracking-tight text-center';
+const pillars = [
+	{ icon: 'language', t: 'Local language', d: 'We teach technology in Kannada, using relatable analogies and examples.' },
+	{ icon: 'projects', t: 'Strong fundamentals', d: 'Concept clarity first, then hands-on practice and real projects.' },
+	{ icon: 'cap', t: 'Affordable for all', d: 'Emerging technology within reach of every region, whatever the background.' },
+];
 ---
 
-<LPLayout title="Micro Degree - About Us" description={description} path="/about">
-	{/* Hero */}
-	{heroVersion === 'b' && (
-		<section class="relative mx-4 mt-5 sm:mx-6">
-			<div class="relative mx-auto max-w-7xl overflow-hidden rounded-3xl bg-gradient-to-br from-[#0b1020] via-[#141a52] to-[#151595] px-6 pb-9 pt-9 text-center text-white shadow-[0_20px_50px_-20px_rgba(21,21,149,0.6)] sm:px-10 sm:pt-12 sm:pb-12 lg:px-16 lg:pt-14 lg:pb-14">
-				<div class="pointer-events-none absolute -right-24 -top-28 h-80 w-80 rounded-full bg-[#FF0049]/25 blur-3xl"></div>
-				<div class="pointer-events-none absolute -bottom-32 -left-20 h-80 w-80 rounded-full bg-blue-500/25 blur-3xl"></div>
-				<div class="pointer-events-none absolute inset-0 opacity-[0.07] [background-image:radial-gradient(#fff_1px,transparent_1px)] [background-size:22px_22px]"></div>
-
-				<div class="relative mx-auto max-w-4xl">
-					<h1 class="text-3xl font-semibold leading-[1.15] tracking-tight sm:text-4xl lg:text-5xl">We're MicroDegree <span class="text-[#FF4D79]">|</span> Join our community.</h1>
-					<p class="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-white/80 sm:text-lg">Come, explore the power of learning job-ready skills in vernacular at an affordable price.</p>
-				</div>
-
-				{/* Tilted photo row */}
-				<div class="relative mx-auto mt-8 grid max-w-3xl grid-cols-3 items-center gap-3 sm:mt-10 sm:gap-5">
-					<div class="-rotate-3 overflow-hidden rounded-2xl bg-white p-1.5 shadow-2xl sm:p-2">
-						<img loading="eager" decoding="async" src={heroPhotos[0]} alt="img" class="block h-28 w-full rounded-xl object-cover sm:h-44 lg:h-52" />
-					</div>
-					<div class="z-10 scale-105 overflow-hidden rounded-2xl bg-white p-1.5 shadow-2xl sm:p-2">
-						<img loading="eager" decoding="async" src={heroPhotos[1]} alt="img" class="block h-32 w-full rounded-xl object-cover sm:h-52 lg:h-60" />
-					</div>
-					<div class="rotate-3 overflow-hidden rounded-2xl bg-white p-1.5 shadow-2xl sm:p-2">
-						<img loading="eager" decoding="async" src={heroPhotos[2]} alt="img" class="block h-28 w-full rounded-xl object-cover sm:h-44 lg:h-52" />
-					</div>
+<HomeLayout
+	title={title}
+	description={description}
+	path="/about"
+	bodyClass="course about"
+	keywords="about MicroDegree, MicroDegree founders, Kannada tech learning, Cloud DevOps training Bangalore, tech education in Kannada"
+	schema={{
+		'@context': 'https://schema.org',
+		'@type': 'AboutPage',
+		name: title,
+		description,
+		url: 'https://www.microdegree.work/about',
+		mainEntity: { '@type': 'EducationalOrganization', name: 'MicroDegree', url: 'https://www.microdegree.work', founder: leaders.map((l) => ({ '@type': 'Person', name: l.name, jobTitle: l.role, sameAs: l.href })) },
+	}}
+>
+	<link slot="head" rel="preload" as="image" href="/img/about/team-2-s.webp" imagesrcset={src(heroPhotos[1]).srcset} imagesizes="(max-width: 860px) 33vw, 290px" fetchpriority="high" />
+	<a class="skip" href="#main">Skip to content</a>
+	<Header />
+	<main id="main">
+		<section class="hero">
+			<div class="wrap">
+				<span class="eyebrow"><Icon name="users" /> About us</span>
+				<h1>We're MicroDegree <span class="grad">|</span> Join our community.</h1>
+				<p>Come, explore the power of learning job-ready skills in vernacular at an affordable price.</p>
+				<div class="tilt">
+					{heroPhotos.map((p, i) => (
+						<img class={i === 1 ? 'mid' : undefined} {...src(p)} sizes="(max-width: 860px) 33vw, 290px" alt={p.alt} width={p.w} height={p.h} loading="eager" decoding="async" fetchpriority={i === 1 ? 'high' : undefined} />
+					))}
 				</div>
 			</div>
 		</section>
-	)}
 
-	{heroVersion === 'a' && (
-	<section class="relative mx-4 mt-5 sm:mx-6">
-		<div class="relative mx-auto max-w-7xl overflow-hidden rounded-3xl border border-white/60 bg-gradient-to-br from-[#eef2ff] via-white to-[#fff1f5] px-6 py-12 shadow-[0_8px_30px_rgba(0,0,0,0.08)] ring-1 ring-black/5 sm:px-10 sm:py-16 lg:px-16 lg:py-20">
-			<div class="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-blue-200/40 blur-3xl"></div>
-			<div class="pointer-events-none absolute -bottom-28 left-1/4 h-72 w-72 rounded-full bg-pink-200/40 blur-3xl"></div>
-
-			<div class="relative grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
-				<div class="text-center lg:text-left">
-					<span class="mx-auto mb-6 block h-1.5 w-16 rounded-full bg-gradient-to-r from-blue-600 to-[#FF0049] lg:mx-0"></span>
-					<h1 class="text-4xl font-semibold leading-[1.1] tracking-tight text-gray-900 sm:text-5xl lg:text-6xl">We're MicroDegree <span class="text-[#FF0049] lg:hidden">|</span><br class="hidden lg:block" /><span class="lg:bg-gradient-to-r lg:from-blue-600 lg:to-[#FF0049] lg:bg-clip-text lg:text-transparent">Join our community.</span></h1>
-					<p class="mx-auto mt-6 max-w-xl text-base leading-relaxed text-gray-600 sm:text-lg lg:mx-0 lg:text-xl">Come, explore the power of learning job-ready skills in vernacular at an affordable price.</p>
+		<section class="sec" aria-labelledby="mission-heading">
+			<div class="wrap">
+				<div class="mission card rv">
+					<span class="eyebrow"><Icon name="bolt" /> Our mission</span>
+					<h2 id="mission-heading">We're a team of hustlers looking to impact the next generation of India's workforce. Wondering how?</h2>
+					<p>We teach technology in local languages, using relatable analogies and examples to build strong fundamentals and concept clarity. Our aim is to make emerging technology affordable for students and early-career professionals in every region, regardless of educational background.</p>
 				</div>
+				<ul class="pillars">
+					{pillars.map((p, i) => (
+						<li class="card rv" style={`--d:${i * 70}ms`}><i aria-hidden="true"><Icon name={p.icon} /></i><h3>{p.t}</h3><p>{p.d}</p></li>
+					))}
+				</ul>
+			</div>
+		</section>
 
-				{/* Photo collage */}
-				<div class="relative mx-auto grid h-[340px] w-full max-w-xl grid-cols-5 grid-rows-2 gap-3 sm:h-[420px] sm:gap-4 lg:h-[460px] lg:max-w-none">
-					<div class="col-span-3 row-span-2 overflow-hidden rounded-3xl bg-white shadow-2xl ring-4 ring-white">
-						<img loading="eager" decoding="async" src={heroPhotos[0]} alt="img" class="h-full w-full object-cover" />
-					</div>
-					<div class="col-span-2 translate-y-3 overflow-hidden rounded-3xl bg-white shadow-xl ring-4 ring-white sm:translate-y-5">
-						<img loading="eager" decoding="async" src={heroPhotos[1]} alt="img" class="h-full w-full object-cover" />
-					</div>
-					<div class="col-span-2 -translate-y-1 overflow-hidden rounded-3xl bg-white shadow-xl ring-4 ring-white sm:translate-y-1">
-						<img loading="eager" decoding="async" src={heroPhotos[2]} alt="img" class="h-full w-full object-cover" />
-					</div>
-					<span class="pointer-events-none absolute -bottom-4 -right-3 h-24 w-24 rounded-full border-4 border-dashed border-[#FF0049]/30" aria-hidden="true"></span>
-					<span class="pointer-events-none absolute -left-4 -top-4 h-16 w-16 rounded-2xl bg-blue-600/10" aria-hidden="true"></span>
+		<Numbers ctaHref="/demopage" ctaLabel="Try a Free Demo" />
+
+		<section class="sec" aria-labelledby="gallery-heading">
+			<div class="wrap">
+				<div class="head rv">
+					<span class="eyebrow"><Icon name="video" /> Life at MicroDegree</span>
+					<h2 id="gallery-heading">Our community in pictures</h2>
+				</div>
+				<ul class="gallery">
+					{gallery.map((p, i) => (
+						<li class:list={['rv', { wide: p.wide }]} style={`--d:${(i % 3) * 70}ms`}><img {...src(p)} sizes={p.wide ? '(max-width: 860px) 92vw, 780px' : '(max-width: 860px) 92vw, 390px'} alt={p.alt} width={p.w} height={p.h} loading="lazy" decoding="async" /></li>
+					))}
+				</ul>
+			</div>
+		</section>
+
+		<section class="sec sec-tint" aria-labelledby="leaders-heading">
+			<div class="wrap">
+				<div class="head rv">
+					<span class="eyebrow"><Icon name="userCheck" /> Leadership</span>
+					<h2 id="leaders-heading">Meet the founders</h2>
+					<p>Vision. Conviction. Persistence.</p>
+				</div>
+				<ul class="leaders">
+					{leaders.map((l, i) => (
+						<li class="card rv" style={`--d:${i * 70}ms`}>
+							<img src={l.img} alt={`${l.name}, ${l.role} at MicroDegree`} width="128" height="128" loading="lazy" decoding="async" />
+							<h3>{l.name}</h3>
+							<a class="role" href={l.href} target="_blank" rel="noopener noreferrer">{l.role}</a>
+							<a class="li-btn" href={l.href} target="_blank" rel="noopener noreferrer" aria-label={`${l.name} on LinkedIn`}><Icon name="linkedin" /></a>
+						</li>
+					))}
+				</ul>
+			</div>
+		</section>
+
+		<TrainerLogos />
+
+		<section class="final" aria-labelledby="join-heading">
+			<div class="wrap">
+				<h2 id="join-heading">Ready to join the community?</h2>
+				<p>Start with a free demo, no payment needed.</p>
+				<div class="actions">
+					<a class="btn btn-hot" href="/demopage">Free Cloud &amp; DevOps Demo <Icon name="arrow" class="nudge" /></a>
+					<a class="btn btn-line" href="/genaidemo">Free Gen AI Demo</a>
 				</div>
 			</div>
-		</div>
-	</section>
-	)}
+		</section>
+	</main>
+	<Footer />
+</HomeLayout>
 
-	{/* Mission */}
-	<section class="w-full py-14 px-6 sm:px-10">
-		<div class="max-w-4xl mx-auto rounded-3xl border border-[#e4e6f2] bg-white p-8 sm:p-12 shadow-[0_10px_30px_-22px_rgba(65,89,236,0.2)] text-center">
-			<h4 class="text-xl sm:text-2xl font-semibold text-gray-900 leading-snug tracking-tight">We're a team of hustlers looking to impact the next generation of India's workforce. Wondering how?</h4>
-			<span class="mt-5 mx-auto block h-1 w-14 rounded-full bg-blue-600"></span>
-			<p class="mt-6 text-base sm:text-lg text-gray-600 leading-relaxed">We teach technology in local languages, using relatable analogies and examples to build strong fundamentals and concept clarity. Our aim is to make emerging technology affordable for students and early-career professionals in every region, regardless of educational background.</p>
-		</div>
-	</section>
-
-	{/* Gallery */}
-	<section class="w-full pb-14 px-6 sm:px-10">
-		<div class="max-w-6xl mx-auto grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6">
-			{gallery.map((src) => (
-				<div class="h-56 overflow-hidden rounded-2xl bg-white shadow-md ring-1 ring-black/5 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl sm:h-64 lg:h-72">
-					<img loading="lazy" decoding="async" src={src} alt="img" class="block h-full w-full object-cover" />
-				</div>
-			))}
-		</div>
-	</section>
-
-	{/* Leadership */}
-	<section class="w-full py-14 px-6 sm:px-10 bg-[#f6f8ff]">
-		<div class="max-w-6xl mx-auto">
-			<h2 class={h2}>Leadership</h2>
-			<p class="mt-3 text-center text-base sm:text-lg font-medium text-blue-600">Vision. Conviction. Persistence</p>
-			<div class="mt-12 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3">
-				{leaders.map((l) => (
-					<div class="flex flex-col items-center rounded-2xl bg-white p-8 text-center shadow-md ring-1 ring-black/5 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl">
-						<img loading="lazy" decoding="async" src={l.img} alt="Avatar" class="h-32 w-32 rounded-full object-cover shadow-lg ring-4 ring-blue-50" />
-						<h3 class="mt-5 text-2xl font-semibold text-gray-900">{l.name}</h3>
-						<a href={l.href} target="_blank" rel="noopener noreferrer" class="mt-1 text-base text-gray-600 transition hover:text-blue-600">{l.role}</a>
-						<a href={l.href} target="_blank" rel="noopener noreferrer" aria-label={`${l.name} on LinkedIn`} class="mt-5 grid h-10 w-10 place-items-center rounded-full bg-blue-50 text-blue-600 transition hover:bg-blue-600 hover:text-white"><Icon name="FaLinkedin" class="text-lg" /></a>
-					</div>
-				))}
-			</div>
-		</div>
-	</section>
-</LPLayout>
+<style>
+	.hero { position: relative; isolation: isolate; overflow: hidden; text-align: center; padding-block: clamp(36px, 6vw, 80px) clamp(40px, 6vw, 72px); }
+	.hero::before { content: ""; position: absolute; inset: 0; z-index: -1; background-image: radial-gradient(rgba(20, 18, 58, .13) 1.1px, transparent 1.2px); background-size: 22px 22px; -webkit-mask-image: linear-gradient(180deg, #000, transparent 85%); mask-image: linear-gradient(180deg, #000, transparent 85%); }
+	.hero .wrap { display: grid; gap: 16px; justify-items: center; }
+	h1 { font-size: clamp(2rem, 5.4vw, 4rem); max-width: 18ch; }
+	.hero p { color: var(--muted); font-weight: 600; font-size: clamp(1rem, 1.8vw, 1.25rem); max-width: 46ch; }
+	.tilt { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: center; gap: clamp(10px, 2vw, 22px); width: 100%; max-width: 860px; margin-top: clamp(14px, 3vw, 30px); }
+	.tilt img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; background: #fff; padding: 6px; border: 2px solid var(--ink); border-radius: 20px; box-shadow: 6px 6px 0 var(--violet); rotate: -3deg; }
+	.tilt img:last-child { rotate: 3deg; box-shadow: 6px 6px 0 var(--yellow); }
+	.tilt .mid { rotate: 0deg; scale: 1.1; z-index: 1; box-shadow: 6px 6px 0 var(--pink); }
+	.mission { display: grid; gap: 16px; justify-items: center; text-align: center; max-width: 900px; margin: 0 auto 28px; padding: clamp(24px, 4vw, 48px); }
+	.mission h2 { font-size: clamp(1.3rem, 2.8vw, 2rem); max-width: 30ch; }
+	.mission p { color: var(--muted); font-size: clamp(1rem, 1.5vw, 1.1rem); max-width: 62ch; }
+	.pillars { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; max-width: 900px; margin-inline: auto; }
+	.pillars li { display: grid; gap: 8px; align-content: start; padding: 22px; }
+	.pillars i { width: 46px; height: 46px; display: grid; place-items: center; border-radius: 14px; background: var(--yellow); }
+	.pillars h3 { font-size: 1.1rem; }
+	.pillars p { font-size: .9rem; color: var(--muted); }
+	.gallery { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+	.gallery .wide { grid-column: span 2; }
+	.gallery img { width: 100%; height: clamp(190px, 22vw, 290px); object-fit: cover; border: 2px solid var(--ink); border-radius: 24px; transition: translate .2s, box-shadow .2s; }
+	.gallery li:hover img { translate: -3px -3px; box-shadow: 6px 6px 0 var(--violet); }
+	.leaders { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+	.leaders li { display: grid; justify-items: center; gap: 6px; padding: 30px 20px; text-align: center; transition: border-color .2s, box-shadow .2s; }
+	.leaders li:hover { border-color: var(--ink); box-shadow: 6px 6px 0 var(--violet); }
+	.leaders img { width: 128px; height: 128px; object-fit: cover; border-radius: 50%; border: 3px solid var(--ink); background: var(--lav); margin-bottom: 8px; }
+	.leaders h3 { font-size: 1.3rem; }
+	.role { color: var(--muted); font-weight: 600; }
+	.role:hover { color: var(--violet); }
+	.li-btn { margin-top: 10px; width: 42px; height: 42px; display: grid; place-items: center; border-radius: 50%; background: var(--lav); color: var(--violet); transition: background-color .2s, color .2s; }
+	.li-btn:hover { background: var(--violet); color: #fff; }
+	.final { background: var(--ink); color: #fff; text-align: center; padding-block: clamp(48px, 7vw, 88px); }
+	.final .wrap { display: grid; justify-items: center; gap: 16px; }
+	.final h2 { font-size: clamp(1.7rem, 4vw, 2.8rem); }
+	.final p { color: rgba(255, 255, 255, .8); }
+	.final .btn-line { background: transparent; color: #fff; border-color: #fff; }
+	@media (max-width: 860px) { .gallery, .leaders, .pillars { grid-template-columns: minmax(0, 1fr); gap: 12px; } .gallery .wide { grid-column: auto; } .tilt .mid { scale: 1.04; } }
+	@media (max-width: 560px) { .tilt img { padding: 4px; border-radius: 14px; box-shadow: 4px 4px 0 var(--violet); } .final .btn { width: 100%; } .hero .wrap { gap: 12px; } }
+</style>

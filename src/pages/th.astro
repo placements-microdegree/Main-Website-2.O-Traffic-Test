@@ -1,12 +1,30 @@
 ---
-import LPLayout from '../layouts/LPLayout.astro';
-import TechHarate from '../components/lp/th/TechHarate.astro';
+import HomeLayout from '../layouts/HomeLayout.astro';
+import Header from '../components/home/Header.astro';
+import Footer from '../components/home/Footer.astro';
+import TechHarate from '../components/th/TechHarate.astro';
+
+const title = 'Community & Events | Tech Harate | MicroDegree';
+const description = "Tech Harate: Karnataka's largest Kannada tech community. Monthly offline events in Bengaluru and Mangaluru.";
 ---
 
-<LPLayout
-	title="Community & Events | Tech Harate | MicroDegree"
-	description="Tech Harate: Karnataka's largest Kannada tech community. Monthly offline events in Bengaluru and Mangaluru."
+<HomeLayout
+	title={title}
+	description={description}
 	path="/th"
+	bodyClass="course th-page"
+	keywords="Tech Harate, Kannada tech community, tech meetup Bengaluru, tech events Mangaluru, Kannada IT professionals community"
+	schema={{
+		'@context': 'https://schema.org',
+		'@type': 'Organization',
+		name: 'Tech Harate',
+		url: 'https://techharate.in',
+		description,
+		parentOrganization: { '@type': 'Organization', name: 'MicroDegree', url: 'https://www.microdegree.work' },
+	}}
 >
-	<TechHarate />
-</LPLayout>
+	<a class="skip" href="#main">Skip to content</a>
+	<Header />
+	<main id="main"><TechHarate /></main>
+	<Footer />
+</HomeLayout>
