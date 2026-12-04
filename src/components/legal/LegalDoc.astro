@@ -1,0 +1,53 @@
+---
+// Shell for the legal pages (/Legal, /termsandconditions, /refund-and-course-rescheduling-policy): the site header and footer around a
+// readable document sheet. The document text itself lives in each page and is not edited here, only styled.
+import HomeLayout from '../../layouts/HomeLayout.astro';
+import Header from '../home/Header.astro';
+import Footer from '../home/Footer.astro';
+
+interface Props { title: string; description: string; path: string; }
+const { title, description, path } = Astro.props;
+---
+
+<HomeLayout title={title} description={description} path={path} bodyClass="course legal-page">
+	<a class="skip" href="#main">Skip to content</a>
+	<Header />
+	<main id="main" class="legal">
+		<div class="wrap">
+			<article class="doc"><slot /></article>
+		</div>
+	</main>
+	<Footer />
+</HomeLayout>
+
+<style>
+	.legal { position: relative; isolation: isolate; padding-block: clamp(28px, 5vw, 72px) var(--space); text-align: left; }
+	.legal::before { content: ""; position: absolute; inset: 0 0 auto; height: 420px; z-index: -1; background-image: radial-gradient(rgba(20, 18, 58, .13) 1.1px, transparent 1.2px); background-size: 22px 22px; -webkit-mask-image: linear-gradient(180deg, #000, transparent); mask-image: linear-gradient(180deg, #000, transparent); }
+	.doc { max-width: 920px; margin-inline: auto; padding: clamp(24px, 5vw, 60px); background: #fff; border: 2px solid var(--ink); border-radius: 32px; box-shadow: 10px 10px 0 var(--violet); overflow-wrap: anywhere; }
+
+	.doc :global(h1) { font-size: clamp(2rem, 5vw, 3.2rem); margin-bottom: .35em; }
+	.doc :global(h2) { font-size: clamp(1.3rem, 2.6vw, 1.75rem); margin: 2em 0 .7em; padding-top: 1.1em; border-top: 2px solid var(--ink); }
+	.doc :global(h3) { font-size: clamp(1.1rem, 2vw, 1.3rem); margin: 1.5em 0 .5em; }
+	.doc :global(h2 b), .doc :global(h3 b), .doc :global(h1 b) { font-weight: inherit; }
+	.doc :global(p) { margin: 0 0 1em; line-height: 1.85; font-size: 1rem; text-wrap: pretty; }
+	.doc :global(strong), .doc :global(b) { font-weight: 800; }
+	.doc :global(a) { color: var(--violet); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+	.doc :global(a:hover) { color: var(--pink); }
+	.doc :global(ul) { margin: 0 0 1.2em; padding-left: 1.4em; list-style: disc; }
+	.doc :global(li) { margin-bottom: .35em; padding-left: .3em; text-wrap: pretty; }
+	.doc :global(li::marker) { color: var(--violet); }
+	.doc :global(li p) { margin-bottom: .5em; }
+	.doc :global(hr) { border: 0; border-top: 1px solid var(--line); margin: 1.6em 0; }
+	/* Breadcrumb line of the refund page */
+	.doc :global(.crumb) { margin-bottom: 1.2em; font-size: .78rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+	.doc :global(.crumb a) { color: var(--ink); text-decoration: none; }
+	.doc :global(.crumb a:hover) { color: var(--violet); }
+	/* Terms of Use heading carries its two spellings: capital U on desktop, lower-case u on phones (as before). */
+	.doc :global(.d-only) { display: inline; }
+	.doc :global(.m-only) { display: none; }
+	@media (max-width: 639px) {
+		.doc { border-radius: 24px; box-shadow: 6px 6px 0 var(--violet); }
+		.doc :global(.d-only) { display: none; }
+		.doc :global(.m-only) { display: inline; }
+	}
+</style>
