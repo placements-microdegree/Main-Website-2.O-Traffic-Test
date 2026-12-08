@@ -28,8 +28,8 @@
 # sub-paths. Forced proxy (200!) - the URL stays on our host and the upstream
 # response passes straight through unmodified. Query strings are preserved
 # automatically. /_lp/* carries the CSS/JS/font/image assets. Only
-# /cloudprograms, /genaiprograms, /cloudcertification, /genaicertification and
-# /agentic-ai-programs are proxied - other route names (e.g.
+# /cloudprograms, /genaiprograms, /cloudcertification, /genaicertification,
+# /agentic-ai-programs and /aws-cloud-devops are proxied - other route names (e.g.
 # /genai -> the in-app <Genai /> page)
 # stay with the React app. Origin is also mirrored in netlify.toml;
 # LANDING_ORIGIN in .env.example / Netlify config documents it. MUST sit
@@ -39,6 +39,7 @@
 /cloudcertification  https://md-landingpages.pages.dev/cloudcertification   200!
 /genaicertification  https://md-landingpages.pages.dev/genaicertification   200!
 /agentic-ai-programs https://md-landingpages.pages.dev/agentic-ai-programs  200!
+/aws-cloud-devops    https://md-landingpages.pages.dev/aws-cloud-devops     200!
 /_lp/*               https://md-landingpages.pages.dev/_lp/:splat           200!
 
 # Blog: served by the separate Next.js blog app (Cloudflare Pages), reverse-proxied
