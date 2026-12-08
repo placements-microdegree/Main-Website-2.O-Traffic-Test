@@ -1,0 +1,51 @@
+---
+// Free online whiteboard (React), ported from MainWebsite-2026/src/pages/Whiteboard. The tool itself runs only in the browser.
+// The tags and fallback text are built into the HTML, so the old site's whiteboard-og edge function isn't needed here.
+// Keep SEO_TITLE, SEO_H1 and SEO_BODY in sync with components/whiteboard/Whiteboard.jsx.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Whiteboard from '../components/whiteboard/Whiteboard.jsx';
+
+const SEO_TITLE = "Free Online Whiteboard – No Login, No Sign-up | MicroDegree";
+const SEO_DESC = "Free online whiteboard for teaching, brainstorming and sketching. Pen, shapes, text, images and an infinite canvas. No login. Works on laptop, iPad and phone.";
+const SEO_H1 = "Free Online Whiteboard";
+const SEO_BODY = "Draw, sketch and explain ideas on MicroDegree's free online whiteboard. Use the pen, eraser, shapes, text and images on an infinite canvas, zoom and pan with your mouse or fingers, undo and redo, save boards in your browser and download them as PNG. No login or installation needed. It works on laptop, iPad and phone.";
+const SEO_SCHEMA = [{"@context": "https://schema.org", "@type": "WebApplication", "name": "MicroDegree Online Whiteboard", "url": "https://www.microdegree.work/whiteboard", "description": "Free online whiteboard for teaching, brainstorming and sketching. Pen, shapes, text, images and an infinite canvas. No login. Works on laptop, iPad and phone.", "image": "https://www.microdegree.work/whiteboard-og.jpg", "applicationCategory": "EducationalApplication", "operatingSystem": "Any (web browser)", "browserRequirements": "Requires JavaScript", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "INR"}, "featureList": ["Pen and eraser", "Shapes, lines and arrows", "Text", "Image upload", "Infinite canvas with zoom and pan", "Undo and redo", "Save boards in your browser", "Download as PNG", "Works on desktop, tablet and phone"], "publisher": {"@type": "Organization", "name": "MicroDegree", "url": "https://www.microdegree.work"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "MicroDegree", "item": "https://www.microdegree.work/"}, {"@type": "ListItem", "position": 2, "name": "Online Whiteboard", "item": "https://www.microdegree.work/whiteboard"}]}];
+const IMAGE = 'https://www.microdegree.work/whiteboard-og.jpg';
+---
+
+<BaseLayout title={SEO_TITLE} description={SEO_DESC} canonical="https://www.microdegree.work/whiteboard" robots="index, follow" themeColor="#eceff1" floating={false}>
+	<Fragment slot="head">
+		<meta property="og:type" content="website" />
+		<meta property="og:site_name" content="MicroDegree" />
+		<meta property="og:image" content={IMAGE} />
+		<meta property="og:image:width" content="1200" />
+		<meta property="og:image:height" content="630" />
+		<meta property="og:image:alt" content="MicroDegree Whiteboard - a free online whiteboard" />
+		<meta name="twitter:card" content="summary_large_image" />
+		<meta name="twitter:title" content={SEO_TITLE} />
+		<meta name="twitter:description" content={SEO_DESC} />
+		<meta name="twitter:image" content={IMAGE} />
+		<script type="application/ld+json" set:html={JSON.stringify(SEO_SCHEMA)} />
+	</Fragment>
+	<Whiteboard client:only="react">
+		<div slot="fallback">
+			<h1>{SEO_H1}</h1>
+			<p>{SEO_BODY}</p>
+		</div>
+	</Whiteboard>
+</BaseLayout>
+
+<style is:global>
+	/* The base reset the old site gave this tool (its global reset + Tailwind preflight). :where() keeps whiteboard.css in charge. */
+	:where(*, ::before, ::after) { margin: 0; padding: 0; box-sizing: border-box; border: 0 solid #e5e7eb; }
+	:where(html) { line-height: 1.5; -webkit-text-size-adjust: 100%; font-family: system-ui, sans-serif; }
+	:where(body) { line-height: inherit; -webkit-font-smoothing: antialiased; }
+	:where(h1, h2, h3) { font-size: inherit; font-weight: inherit; }
+	:where(a) { color: inherit; text-decoration: inherit; }
+	:where(button, input, select, textarea) { font-family: inherit; font-size: 100%; font-weight: inherit; line-height: inherit; color: inherit; }
+	:where(button) { background-color: transparent; background-image: none; text-transform: none; cursor: pointer; }
+	:where(:disabled) { cursor: default; }
+	:where(img, svg, canvas, video, iframe) { display: block; vertical-align: middle; }
+	:where(img, video) { max-width: 100%; height: auto; }
+	:where([hidden]) { display: none; }
+</style>

@@ -23,6 +23,7 @@ export const tools = [
 	{ name: 'Blogs', href: '/blog', icon: 'news' },
 	{ name: 'Resources', href: 'https://resources.microdegree.work/resources?utm_source=navbar', icon: 'book' },
 	{ name: 'Mobile App', href: 'https://play.google.com/store/apps/details?id=work.microdegree.trainings&hl=en_IN', icon: 'mobile' },
+	{ name: 'Whiteboard', href: '/whiteboard', icon: 'pen', isNew: true },
 	{ name: 'IT Salary Growth Calculator', href: '/it-salary-growth-calculator', icon: 'calculator' },
 	{ name: 'Cloud & DevOps Interview Questions', href: '/interviewquestions', icon: 'question' },
 ] as const;
@@ -236,6 +237,7 @@ export const footerColumns = [
 			{ t: 'Careers', h: 'https://careers.microdegree.work' },
 			{ t: 'Resources', h: 'https://resources.microdegree.work/resources?utm_source=footer' },
 			{ t: 'Full Courses', h: '/YTFullCoursePage' },
+			{ t: 'Online Whiteboard', h: '/whiteboard' },
 			{ t: 'Refer & Earn', h: 'https://mdegree.in/web_referral' },
 		],
 	},

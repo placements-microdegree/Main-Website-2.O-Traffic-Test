@@ -140,3 +140,6 @@
 /blog      https://main-website-blog.pages.dev/blog/         200!
 /blog/     https://main-website-blog.pages.dev/blog/         200!
 /blog/*    https://main-website-blog.pages.dev/blog/:splat   200!
+
+# 7th Anniversary Sale: a standalone static page in public/7th-anniversary-sale/.
+/7th-anniversary-sale   /7th-anniversary-sale/index.html  200!
