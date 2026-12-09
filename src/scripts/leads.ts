@@ -1,3 +1,5 @@
+import { getVariant } from './variant';
+
 // Shared lead helpers: first-touch UTM capture, Tally popups, and Supabase inserts over plain fetch (no SDK).
 
 const UTM_KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content'] as const;
@@ -45,7 +47,7 @@ export async function openTallyPopup(formId: string, options: Record<string, unk
 	const Tally = (window as any).Tally;
 	if (!Tally) { window.open(`https://tally.so/r/${formId}`, '_blank', 'noopener'); return; }
 	const { hiddenFields, ...rest } = options as { hiddenFields?: Record<string, string> };
-	Tally.openPopup(formId, { emoji: { text: '👋', animation: 'wave' }, ...rest, hiddenFields: { ...getUtmValues(), ...hiddenFields } });
+	Tally.openPopup(formId, { emoji: { text: '👋', animation: 'wave' }, ...rest, hiddenFields: { ...getUtmValues(), md_variant: getVariant(), ...hiddenFields } });
 }
 
 /** Insert one row into a Supabase table through the REST API. Resolves to an error message, or null on success. */
@@ -60,13 +62,17 @@ export async function insertRow(table: string, row: Record<string, unknown>): Pr
 			body: JSON.stringify(body),
 		});
 	try {
-		let res = await post(row);
+		// md_variant marks which site design produced the lead (see variant.ts).
+		const full = { ...row, md_variant: getVariant() };
+		let res = await post(full);
 		if (!res.ok) {
 			const text = await res.text();
-			// Attribution must never cost a lead: retry without utm_* if a column is missing on the table.
-			if (/utm_/i.test(text)) res = await post(Object.fromEntries(Object.entries(row).filter(([k]) => !k.startsWith('utm_'))));
+			// Attribution must never cost a lead: retry without utm_* / md_variant if a column is missing on the table.
+			if (/utm_|md_variant/i.test(text)) res = await post(Object.fromEntries(Object.entries(full).filter(([k]) => !k.startsWith('utm_') && k !== 'md_variant')));
 			if (!res.ok) { try { return JSON.parse(text).message || 'Something went wrong'; } catch { return 'Something went wrong'; } }
 		}
+		// Lead saved: record it in the tracker (no-op until tracker.ts has loaded, or when tracking is off).
+		try { (window as any).mdTrack?.('form_submit', { element: table, metadata: { table } }); } catch { /* never block */ }
 		return null;
 	} catch {
 		return 'Something went wrong. Please try again.';

@@ -101,55 +101,31 @@ const experience = [
 </style>
 
 <script>
+	import { getUtmValues, insertRow } from '../../scripts/leads';
+
 	const form = document.getElementById('lead-form') as HTMLFormElement;
 	const done = document.getElementById('lead-done') as HTMLElement;
 	const err = document.getElementById('lead-err') as HTMLElement;
-
-	// First-touch UTM attribution, same keys the previous site used.
-	const utm = () => {
-		const out: Record<string, string> = {};
-		const params = new URLSearchParams(location.search);
-		for (const k of ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content']) {
-			try {
-				const v = params.get(k);
-				if (v && (k === 'utm_content' || !localStorage.getItem(k))) localStorage.setItem(k, v);
-				const stored = localStorage.getItem(k);
-				if (stored) out[k] = stored;
-			} catch { /* storage unavailable */ }
-		}
-		return out;
-	};
 
 	form.addEventListener('submit', async (e) => {
 		e.preventDefault();
 		if (!form.reportValidity()) return;
 
-		const url = import.meta.env.PUBLIC_SUPABASE_URL;
-		const key = import.meta.env.PUBLIC_SUPABASE_ANON_KEY;
 		err.hidden = true;
-		if (!url || !key) {
-			err.textContent = 'Form is not configured yet (set PUBLIC_SUPABASE_URL and PUBLIC_SUPABASE_ANON_KEY).';
-			err.hidden = false;
-			return;
-		}
 
 		const f = new FormData(form);
 		const btn = form.querySelector<HTMLButtonElement>('button[type=submit]')!;
 		btn.disabled = true;
 		try {
-			const res = await fetch(`${url}/rest/v1/career_mentor`, {
-				method: 'POST',
-				headers: { 'Content-Type': 'application/json', apikey: key, Authorization: `Bearer ${key}`, Prefer: 'return=minimal' },
-				body: JSON.stringify({
-					name: f.get('name'), email: f.get('email'), phone: f.get('phone'),
-					education: f.get('education'), experience: f.get('experience'), ...utm(),
-				}),
+			const msg = await insertRow('career_mentor', {
+				name: f.get('name'), email: f.get('email'), phone: f.get('phone'),
+				education: f.get('education'), experience: f.get('experience'), ...getUtmValues(),
 			});
-			if (!res.ok) throw new Error(String(res.status));
+			if (msg) throw new Error(msg);
 			form.reset();
 			done.hidden = false;
-		} catch {
-			err.textContent = 'Something went wrong. Please try again.';
+		} catch (e) {
+			err.textContent = (e as Error).message || 'Something went wrong. Please try again.';
 			err.hidden = false;
 		} finally {
 			btn.disabled = false;

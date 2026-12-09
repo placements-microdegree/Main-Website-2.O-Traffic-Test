@@ -47,3 +47,15 @@ assert.match(await r.text(), /from old\.netlify\.app/); // new site down -> old
 r = await worker.fetch(req('/redir', { headers:{ cookie:'md_bucket=50', 'user-agent':'Mozilla' } }), env);
 assert.equal(r.status, 301); assert.equal(r.headers.get('location'), 'https://www.microdegree.work/target'); // Location rewritten to public host
 console.log('all worker tests passed');
+
+// readSplit: KV-controlled percent with safe fallbacks
+const { readSplit } = await import('./worker.js');
+const kv = (v, fail) => ({ CONFIG: { get: async () => { if (fail) throw new Error('x'); return v; } }, NEW_SITE_PERCENT: '10' });
+assert.equal((await readSplit({ NEW_SITE_PERCENT: '10' })).percent, 10);            // no KV bound
+assert.equal((await readSplit(kv({ enabled: true, percent: 25 }))).percent, 25);
+assert.equal((await readSplit(kv({ enabled: false, percent: 25 }))).percent, 0);     // OFF switch
+assert.equal((await readSplit(kv({ percent: 250 }))).percent, 100);                  // clamped
+assert.equal((await readSplit(kv(null))).percent, 10);                               // key missing -> var
+assert.equal((await readSplit(kv({ percent: 'abc' }))).percent, 10);                 // malformed -> var
+assert.equal((await readSplit(kv(null, true))).percent, 10);                         // KV error -> var
+console.log('readSplit ok');

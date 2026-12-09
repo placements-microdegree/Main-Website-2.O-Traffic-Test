@@ -24,7 +24,24 @@
    Set the route's failure mode to "fail open" in the dashboard so an outage falls back to the old site.
 5. Test with `?md_variant=new` first, then leave `NEW_SITE_PERCENT = "10"`.
 
+## Toggle: on/off and split without a deploy
+Settings live in Workers KV (binding `CONFIG`, key `split`):
+
+```json
+{"enabled": true, "percent": 10}
+```
+- Set once: `npx wrangler kv namespace create CONFIG`, paste the id into `wrangler.toml`, uncomment `[[kv_namespaces]]`, deploy.
+- Change: Cloudflare dashboard > Storage & Databases > KV > CONFIG > key `split` > edit value (no developer needed), or
+  `npx wrangler kv key put --binding=CONFIG split '{"enabled":true,"percent":25}' --remote`.
+- OFF (everyone on the old site): `{"enabled": false, "percent": 10}`. Applies within ~30-60 s.
+- Missing/invalid key or KV outage: falls back to `NEW_SITE_PERCENT` in `wrangler.toml`.
+- Check what is live: `curl -sI https://www.microdegree.work/ | grep -i x-md` shows `x-md-split: 10% new (kv)`.
+
+## Attribution
+Every page gets `window.md_variant` ('new' | 'old') and `dataLayer.md_variant`. The new site writes it to every lead
+row (`md_variant` column), tracker event metadata and thank-you events. See `/supabase-md-variant.sql`.
+Rows from the old site get md_variant='old' from the column default (the old site sends nothing).
+
 ## Operate
-- Ramp up: change `NEW_SITE_PERCENT` (10 -> 25 -> 50 -> 100) and `npx wrangler deploy`.
-- Emergency stop: `NEW_SITE_PERCENT = "0"` and deploy (or disable the route in the dashboard).
+- Ramp up: edit the KV value (10 -> 25 -> 50 -> 100). Emergency stop: `enabled:false` (or disable the route).
 - Tests: `node worker.test.mjs`

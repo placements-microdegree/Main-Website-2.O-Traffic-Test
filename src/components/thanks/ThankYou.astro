@@ -130,6 +130,19 @@ const links = [
 </style>
 
 <script>
+	import { track } from '../../scripts/tracker';
+	import { getVariant } from '../../scripts/variant';
+
+	// Every thank-you view = a completed lead. Tag it with the site design so GA4 / Ads / the tracker can split by variant.
+	{
+		const md_variant = getVariant();
+		const w = window as any;
+		w.dataLayer = w.dataLayer || [];
+		w.dataLayer.push({ event: 'lead_thank_you', md_variant, thank_you_path: location.pathname });
+		w.gtag?.('event', 'lead_thank_you', { md_variant, thank_you_path: location.pathname });
+		track('form_submit', { element: 'thank_you', metadata: { thank_you: location.pathname }, immediate: true });
+	}
+
 	// Download pages: fire the Google Ads conversion, count down, then send the visitor to the file (same 5 s as before).
 	const box = document.querySelector<HTMLElement>('[data-auto-redirect]');
 	if (box) {

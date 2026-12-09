@@ -6,6 +6,7 @@
 // Opt a browser out (team members, testing):  ?md_notrack=1   (undo: ?md_notrack=0)
 // Force-enable on a non-production host:      localStorage.md_track_force = "1"
 import { captureUtmParams, getUtmValues } from './leads';
+import { getVariant } from './variant';
 
 const SUPABASE_URL = import.meta.env.PUBLIC_SUPABASE_URL;
 const SUPABASE_ANON_KEY = import.meta.env.PUBLIC_SUPABASE_ANON_KEY;
@@ -239,7 +240,7 @@ export const track = (type: string, options: { element?: string; metadata?: Dict
 		installListeners();
 		touchSession(); // starts the session (and captures landing source) on the first event
 
-		queue.push({ type, path: window.location.pathname, element: options.element || '', metadata: options.metadata || {}, t: Date.now() });
+		queue.push({ type, path: window.location.pathname, element: options.element || '', metadata: { md_variant: getVariant(), ...options.metadata }, t: Date.now() });
 
 		if (options.immediate || queue.length >= MAX_BATCH) flush();
 		else if (!flushTimer) flushTimer = window.setTimeout(flush, FLUSH_DELAY_MS);

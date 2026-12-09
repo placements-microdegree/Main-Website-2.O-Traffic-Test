@@ -69,6 +69,27 @@ export function decide({ method, pathname, userAgent, cookieHeader, searchParams
 	return { variant, reason, bucket, setCookies };
 }
 
+/**
+ * Live split settings, editable without a deploy. KV binding `CONFIG`, key `split`:
+ *   {"enabled": true, "percent": 10}
+ * enabled=false (or percent 0) = everyone gets the old site. Cached ~30s at the edge, so changes apply within a minute.
+ * Falls back to the NEW_SITE_PERCENT variable when KV isn't bound, the key is missing or malformed, or KV errors.
+ */
+export async function readSplit(env) {
+	const fallback = Math.max(0, Math.min(100, Number(env.NEW_SITE_PERCENT ?? 10)));
+	if (!env.CONFIG) return { percent: fallback, source: 'var' };
+	try {
+		const cfg = await env.CONFIG.get('split', { type: 'json', cacheTtl: 30 });
+		if (!cfg || typeof cfg !== 'object') return { percent: fallback, source: 'var' };
+		if (cfg.enabled === false) return { percent: 0, source: 'kv-off' };
+		const n = Number(cfg.percent);
+		if (!Number.isFinite(n)) return { percent: fallback, source: 'var' };
+		return { percent: Math.max(0, Math.min(100, Math.round(n))), source: 'kv' };
+	} catch {
+		return { percent: fallback, source: 'var' };
+	}
+}
+
 const randomBucket = () => crypto.getRandomValues(new Uint32Array(1))[0] % 100;
 
 function originFor(variant, env) {
@@ -112,7 +133,7 @@ function rewriteLocation(res, publicUrl, env) {
 export default {
 	async fetch(request, env) {
 		const url = new URL(request.url);
-		const percent = Math.max(0, Math.min(100, Number(env.NEW_SITE_PERCENT ?? 10)));
+		const { percent, source: percentSource } = await readSplit(env);
 
 		const decision = decide({
 			method: request.method,
@@ -146,6 +167,7 @@ export default {
 		let res = new Response(upstream.body, upstream);
 		rewriteLocation(res, url, env);
 		res.headers.set('x-md-variant', `${served}${decision.reason ? `; ${decision.reason}` : ''}`);
+		res.headers.set('x-md-split', `${percent}% new (${percentSource})`);
 		const vary = res.headers.get('vary');
 		res.headers.set('vary', vary ? `${vary}, Cookie` : 'Cookie');
 
@@ -158,7 +180,7 @@ export default {
 		const type = res.headers.get('content-type') || '';
 		if (type.includes('text/html') && request.method === 'GET') {
 			const tag =
-				`<script>(function(v){window.dataLayer=window.dataLayer||[];dataLayer.push({md_variant:v});` +
+				`<script>(function(v){window.md_variant=v;window.dataLayer=window.dataLayer||[];dataLayer.push({md_variant:v});` +
 				`window.clarity=window.clarity||function(){(clarity.q=clarity.q||[]).push(arguments)};clarity('set','md_variant',v);})('${served}')</script>`;
 			res = new HTMLRewriter()
 				.on('head', {
