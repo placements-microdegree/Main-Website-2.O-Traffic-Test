@@ -46,6 +46,12 @@ for (const c of ['ACP', 'ASA', 'ASC', 'AZA', 'AZF', 'AZSA', 'CKA']) {
 		await sharp(`public/img/cloud/${c}.png`).resize({ width: px, height: px, fit: 'inside', withoutEnlargement: true }).webp({ quality: 66, alphaQuality: 80 }).toFile(`${OUT}/cert-${c}${suffix}.webp`);
 	}
 }
+// Badges copied from MainWebsite-2026/src/assets/Cloud into public/img/cloud as .webp
+for (const [c, f] of Object.entries({ GCE: 'GoogleCloudEngineer', CCA: 'ClaudeAssociate', CCDEV: 'ClaudeDeveloper', CCAF: 'ClaudeArchitectFoundations', CCAP: 'ClaudeArchitectPro' })) {
+	for (const [suffix, px] of [['-s', 120], ['', 232]]) {
+		await sharp(`public/img/cloud/${f}.webp`).resize({ width: px, height: px, fit: 'inside', withoutEnlargement: true }).webp({ quality: 66, alphaQuality: 80 }).toFile(`${OUT}/cert-${c}${suffix}.webp`);
+	}
+}
 for (const l of ['flipcart', 'accenture', 'adobe', 'airbus', 'ey', 'harman', 'walmart', 'matchmove', 'tcs']) {
 	await sharp(`public/img/logos/${l}.png`).webp({ quality: 82 }).toFile(`${OUT}/logo-${l}.webp`);
 }

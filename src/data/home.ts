@@ -24,8 +24,6 @@ export const tools = [
 	{ name: 'Resources', href: 'https://resources.microdegree.work/resources?utm_source=navbar', icon: 'book' },
 	{ name: 'Mobile App', href: 'https://play.google.com/store/apps/details?id=work.microdegree.trainings&hl=en_IN', icon: 'mobile' },
 	{ name: 'Whiteboard', href: '/whiteboard', icon: 'pen', isNew: true },
-	{ name: 'IT Salary Growth Calculator', href: '/it-salary-growth-calculator', icon: 'calculator' },
-	{ name: 'Cloud & DevOps Interview Questions', href: '/interviewquestions', icon: 'question' },
 ] as const;
 
 export const announcements = {
@@ -102,15 +100,27 @@ export const demoPoints = [
 	'Salary and Growth Opportunities',
 ];
 
-export const certs = [
-	{ name: 'AWS Solutions Architect', img: 'ASC' },
-	{ name: 'AWS Cloud Practitioner', img: 'ACP' },
-	{ name: 'AWS SysOps Administrator', img: 'ASA' },
-	{ name: 'Azure Associate', img: 'AZA' },
-	{ name: 'Azure Solutions Architect', img: 'AZSA' },
-	{ name: 'Azure Fundamentals', img: 'AZF' },
-	{ name: 'Certified Kubernetes Administrator', img: 'CKA' },
-];
+/** Certification tabs. `img` is a badge in /img/home/cert-<img>.webp. */
+export const certGroups = [
+	{ id: 'aws-azure', label: 'AWS & Azure', certs: [
+		{ name: 'AWS Solutions Architect', img: 'ASC' },
+		{ name: 'AWS Cloud Practitioner', img: 'ACP' },
+		{ name: 'AWS SysOps Administrator', img: 'ASA' },
+		{ name: 'Azure Associate', img: 'AZA' },
+		{ name: 'Azure Solutions Architect', img: 'AZSA' },
+		{ name: 'Azure Fundamentals', img: 'AZF' },
+	] },
+	{ id: 'gcp-k8s', label: 'GCP & Kubernetes', certs: [
+		{ name: 'Google Cloud Associate Cloud Engineer', img: 'GCE' },
+		{ name: 'Certified Kubernetes Administrator', img: 'CKA' },
+	] },
+	{ id: 'genai', label: 'Generative AI', certs: [
+		{ name: 'Claude Certified Associate', img: 'CCA' },
+		{ name: 'Claude Certified Developer', img: 'CCDEV' },
+		{ name: 'Claude Certified Architect', img: 'CCAF' },
+		{ name: 'Claude Certified Architect Professional', img: 'CCAP' },
+	] },
+] as const;
 
 export const stats = [
 	{ icon: 'users', end: 100000, label: 'Active Learners' },
