@@ -59,3 +59,15 @@ assert.equal((await readSplit(kv(null))).percent, 10);                          
 assert.equal((await readSplit(kv({ percent: 'abc' }))).percent, 10);                 // malformed -> var
 assert.equal((await readSplit(kv(null, true))).percent, 10);                         // KV error -> var
 console.log('readSplit ok');
+
+// md_group: the assigned group survives pinned paths and the 404 fallback
+const g = (o) => decide({ ...base, percent:10, ...o });
+assert.equal(g({ cookieHeader:'md_bucket=3', pathname:'/cloudprograms' }).variant, 'old');   // served by old side...
+assert.equal(g({ cookieHeader:'md_bucket=3', pathname:'/cloudprograms' }).group, 'new');     // ...but visitor is in the new group
+assert.equal(g({ cookieHeader:'md_bucket=50', pathname:'/blog/x' }).group, 'old');
+const fresh = g({ cookieHeader:'', pathname:'/aws-cloud-devops', randomBucket:()=>4 });
+assert.equal(fresh.group, 'new'); assert.deepEqual(fresh.setCookies, [{ set:['md_bucket','4'] }]); // direct ad hit gets bucketed
+assert.equal(g({ cookieHeader:'md_bucket=3', userAgent:'Googlebot/2.1' }).group, null);       // bots: no group
+assert.equal(g({ cookieHeader:'md_bucket=50', percent:0 }).group, 'old');                      // switch OFF -> everyone old
+assert.equal(g({ cookieHeader:'md_variant=new;md_bucket=99' }).group, 'new');                  // QA override
+console.log('md_group ok');

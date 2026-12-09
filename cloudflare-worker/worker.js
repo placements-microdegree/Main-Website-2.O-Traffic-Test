@@ -50,23 +50,31 @@ export function decide({ method, pathname, userAgent, cookieHeader, searchParams
 	if (cleared) setCookies.push({ clear: OVERRIDE_COOKIE });
 
 	if (method !== 'GET' && method !== 'HEAD') {
-		return { variant: 'old', reason: 'method', setCookies: [] };
+		return { variant: 'old', reason: 'method', group: null, setCookies: [] };
 	}
-	if (BOT_UA.test(userAgent || '')) return { variant: 'old', reason: 'bot', setCookies: [] };
-	if (PIN_OLD_PREFIXES.some((p) => pathname === p || pathname.startsWith(p + '/'))) {
-		return { variant: 'old', reason: 'pinned', setCookies };
-	}
-	if (override === 'new' || override === 'old') return { variant: override, reason: 'override', setCookies };
+	if (BOT_UA.test(userAgent || '')) return { variant: 'old', reason: 'bot', group: null, setCookies: [] };
 
-	const rawBucket = getCookie(cookieHeader, BUCKET_COOKIE);
-	let bucket = rawBucket !== null && /^\d{1,2}$/.test(rawBucket) ? Number(rawBucket) : -1;
-	if (bucket < 0 || bucket > 99) {
-		bucket = randomBucket();
-		setCookies.push({ set: [BUCKET_COOKIE, String(bucket)] });
+	// The visitor's ASSIGNED group (new/old), from their sticky bucket. Independent of which site actually serves this
+	// page: pinned paths (/blog, landing pages) and 404-fallback pages are served by the old side, but the visitor keeps
+	// their group, so every lead and event can be reported by assignment (intention-to-treat).
+	const assign = () => {
+		if (override === 'new' || override === 'old') return override;
+		const rawBucket = getCookie(cookieHeader, BUCKET_COOKIE);
+		let bucket = rawBucket !== null && /^\d{1,2}$/.test(rawBucket) ? Number(rawBucket) : -1;
+		if (bucket < 0 || bucket > 99) {
+			bucket = randomBucket();
+			setCookies.push({ set: [BUCKET_COOKIE, String(bucket)] });
+		}
+		return bucket < percent ? 'new' : 'old';
+	};
+
+	if (PIN_OLD_PREFIXES.some((p) => pathname === p || pathname.startsWith(p + '/'))) {
+		return { variant: 'old', reason: 'pinned', group: assign(), setCookies };
 	}
-	variant = bucket < percent ? 'new' : 'old';
-	reason = 'bucket';
-	return { variant, reason, bucket, setCookies };
+	if (override === 'new' || override === 'old') return { variant: override, reason: 'override', group: override, setCookies };
+
+	const group = assign();
+	return { variant: group, reason: 'bucket', group, setCookies };
 }
 
 /**
@@ -179,9 +187,11 @@ export default {
 		// Tell analytics which site this visitor saw (HTML only).
 		const type = res.headers.get('content-type') || '';
 		if (type.includes('text/html') && request.method === 'GET') {
+			// md_variant = which site served this page; md_group = the group the visitor was assigned to (use this for reporting).
+			const g = decision.group === 'new' || decision.group === 'old' ? decision.group : '';
 			const tag =
-				`<script>(function(v){window.md_variant=v;window.dataLayer=window.dataLayer||[];dataLayer.push({md_variant:v});` +
-				`window.clarity=window.clarity||function(){(clarity.q=clarity.q||[]).push(arguments)};clarity('set','md_variant',v);})('${served}')</script>`;
+				`<script>(function(v,g){window.md_variant=v;if(g)window.md_group=g;window.dataLayer=window.dataLayer||[];dataLayer.push({md_variant:v,md_group:g||undefined});` +
+				`window.clarity=window.clarity||function(){(clarity.q=clarity.q||[]).push(arguments)};clarity('set','md_variant',v);if(g)clarity('set','md_group',g);})('${served}','${g}')</script>`;
 			res = new HTMLRewriter()
 				.on('head', {
 					element(el) {

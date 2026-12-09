@@ -131,15 +131,15 @@ const links = [
 
 <script>
 	import { track } from '../../scripts/tracker';
-	import { getVariant } from '../../scripts/variant';
+	import { getGroup, getVariant } from '../../scripts/variant';
 
 	// Every thank-you view = a completed lead. Tag it with the site design so GA4 / Ads / the tracker can split by variant.
 	{
-		const md_variant = getVariant();
+		const md_variant = getVariant(), md_group = getGroup();
 		const w = window as any;
 		w.dataLayer = w.dataLayer || [];
-		w.dataLayer.push({ event: 'lead_thank_you', md_variant, thank_you_path: location.pathname });
-		w.gtag?.('event', 'lead_thank_you', { md_variant, thank_you_path: location.pathname });
+		w.dataLayer.push({ event: 'lead_thank_you', md_variant, md_group, thank_you_path: location.pathname });
+		w.gtag?.('event', 'lead_thank_you', { md_variant, md_group, thank_you_path: location.pathname });
 		track('form_submit', { element: 'thank_you', metadata: { thank_you: location.pathname }, immediate: true });
 	}
 
