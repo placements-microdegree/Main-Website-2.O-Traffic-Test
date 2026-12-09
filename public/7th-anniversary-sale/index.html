@@ -660,6 +660,8 @@ function withTracking(url){
   if(!url||url==='#')return url;
   var parts=url.split('#'),base=parts[0],hash=parts[1]?'#'+parts[1]:'',qs=[];
   Object.keys(TRACK).forEach(function(k){qs.push(encodeURIComponent(k)+'='+encodeURIComponent(TRACK[k]))});
+  /* A/B test group set by the Cloudflare traffic splitter (window.md_group = 'new' | 'old'). The Tally forms need a hidden field named md_group. */
+  if(window.md_group==='new'||window.md_group==='old')qs.push('md_group='+window.md_group);
   if(!qs.length)return url;
   return base+(base.indexOf('?')>-1?'&':'?')+qs.join('&')+hash;
 }
