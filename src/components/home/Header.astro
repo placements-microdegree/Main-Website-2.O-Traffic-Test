@@ -1,7 +1,7 @@
 ---
 import Icon from './Icon.astro';
 interface Props { /** Where the header's "Free Demo" buttons go. */ demoHref?: string; }
-import { PHONE, PHONE_HREF, LOGIN_HREF, DEMO_HREF, courses, demos, tools, announcements as a, srcset } from '../../data/home';
+import { PHONE, PHONE_HREF, LOGIN_HREF, DEMO_HREF, courses, demos, tools, announcements as a, saleHref, srcset } from '../../data/home';
 const { demoHref = DEMO_HREF } = Astro.props;
 ---
 
@@ -10,6 +10,7 @@ const { demoHref = DEMO_HREF } = Astro.props;
 		<div class="marq-track" style="--dur:38s">
 			{[0, 1].map((copy) => (
 				<div class="group" aria-hidden={copy ? 'true' : undefined}>
+					<span>🎉 MicroDegree's 7th Anniversary Sale is LIVE <a href={saleHref('announcement_bar')} tabindex={copy ? -1 : undefined}>Grab the offer</a></span>
 					<span>🚀 Join our free Masterclass &amp; learn from industry experts <a href={a.masterclass} target="_blank" rel="noopener noreferrer" tabindex={copy ? -1 : undefined}>Register For FREE</a></span>
 					<span>🎁 Get ₹100 OFF on E-Learning Premium Plan · Code <button type="button" class="copy-code" title="Click to copy" tabindex={copy ? -1 : undefined}>{a.code}</button> <a href={a.elearning} target="_blank" rel="noopener noreferrer" tabindex={copy ? -1 : undefined}>Enroll Now</a></span>
 				</div>

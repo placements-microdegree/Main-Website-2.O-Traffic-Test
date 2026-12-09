@@ -26,6 +26,10 @@ export const tools = [
 	{ name: 'Whiteboard', href: '/whiteboard', icon: 'pen', isNew: true },
 ] as const;
 
+/** 7th Anniversary Sale page, tagged per placement. Same utm_source=webpage convention as the footer links; utm_medium = where the click came from. */
+export const saleHref = (medium: 'announcement_bar' | 'hero_pill' | 'hero_sticker') =>
+	`/7th-anniversary-sale?utm_source=webpage&utm_medium=${medium}&utm_campaign=7th_anniversary_sale`;
+
 export const announcements = {
 	masterclass: 'https://resources.microdegree.work/resources/masterclass/masterclass?utm_source=navbar',
 	elearning: 'https://resources.microdegree.work/resources/elearning?utm_source=navbar',

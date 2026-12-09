@@ -1,14 +1,17 @@
 ---
 import Icon from './Icon.astro';
 import TrainerLogos from './TrainerLogos.astro';
-import { DEMO_HREF, ELEARNING_HREF, skills } from '../../data/home';
+import { DEMO_HREF, ELEARNING_HREF, skills, saleHref } from '../../data/home';
 ---
 
 <section id="hero" class="hero">
 	<div class="wrap grid">
 		<div class="copy">
 			<h1>
-				<span class="kicker"><img src="/img/misc/Karnatakaflag.png" alt="" width="53" height="45" /> Kannada's No.1 Tech Skilling Platform</span>
+				<span class="pills">
+					<span class="kicker"><img src="/img/misc/Karnatakaflag.png" alt="" width="53" height="45" /> Kannada's No.1 Tech Skilling Platform</span>
+					<a class="sale-pill" href={saleHref('hero_pill')}>🎉 7th Anniversary Sale <Icon name="arrow" /></a>
+				</span>
 				<span class="big">
 					<span>Become a</span>
 					<span><span class="grad">Cloud &amp; AI</span> engineer,</span>
@@ -42,6 +45,7 @@ import { DEMO_HREF, ELEARNING_HREF, skills } from '../../data/home';
 			</div>
 			<div class="sticker s1"><span class="live"></span><div><b>Live classes</b><small>Morning &amp; evening batches</small></div></div>
 			<div class="sticker s2"><span class="emoji" aria-hidden="true">🛠️</span><div><b>20+ projects</b><small>Real-world capstones</small></div></div>
+			<a class="sticker s3" href={saleHref('hero_sticker')}><span class="emoji" aria-hidden="true">🎂</span><div><b>7 Years of MicroDegree</b><small>Anniversary Sale is live →</small></div></a>
 			<div class="term" aria-hidden="true">
 				<span class="dots"><i></i><i></i><i></i></span>
 				<code><em>$</em> kubectl get career</code>
@@ -74,6 +78,10 @@ import { DEMO_HREF, ELEARNING_HREF, skills } from '../../data/home';
 	.grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: clamp(32px, 5vw, 72px); align-items: center; }
 	h1 { display: grid; gap: 18px; justify-items: start; }
 	.kicker { display: inline-flex; align-items: center; gap: 10px; padding: 7px 16px 7px 10px; border-radius: 99px; background: #fff; border: 1.5px solid var(--ink); box-shadow: 3px 3px 0 var(--ink); font-family: 'Jakarta', 'Jakarta Fallback', sans-serif; font-size: .82rem; font-weight: 800; letter-spacing: 0; line-height: 1.35; }
+	.pills { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+	.sale-pill { display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px; border-radius: 99px; background: var(--pink); color: #fff; border: 1.5px solid var(--ink); box-shadow: 3px 3px 0 var(--ink); font-family: 'Jakarta', 'Jakarta Fallback', sans-serif; font-size: .82rem; font-weight: 800; line-height: 1.35; animation: salepulse 2.4s ease-in-out infinite; transition: translate .2s, box-shadow .2s; }
+	.sale-pill:hover { translate: 0 -2px; box-shadow: 3px 5px 0 var(--ink); }
+	@keyframes salepulse { 50% { scale: 1.04; } }
 	.kicker img { width: 26px; height: 22px; object-fit: contain; flex: none; }
 	/* Three fixed lines; the size is chosen so the longest one never wraps. */
 	.big { font-size: min(4.7vw, 3.75rem); font-weight: 780; line-height: 1.08; letter-spacing: -.035em; }
@@ -104,6 +112,9 @@ import { DEMO_HREF, ELEARNING_HREF, skills } from '../../data/home';
 	.s1 { left: -34px; top: 24%; rotate: -4deg; }
 	.s2 { right: -22px; top: 52%; rotate: 4deg; background: var(--mint); animation-delay: -3s; }
 	.s2 small { color: var(--ink); }
+	.s3 { right: -6px; top: 4%; rotate: 3deg; background: var(--yellow); animation-delay: -1.5s; color: var(--ink); text-decoration: none; }
+	.s3 small { color: var(--ink); }
+	.s3 .emoji { font-size: 1.4rem; }
 	.emoji { font-size: 1.4rem; }
 	.live { width: 12px; height: 12px; border-radius: 50%; background: var(--pink-hot); box-shadow: 0 0 0 5px rgba(255, 31, 107, .18); }
 	.term { position: absolute; left: -18px; bottom: -22px; display: grid; gap: 2px; padding: 12px 18px 14px; border-radius: 16px; background: var(--ink); color: #fff; box-shadow: 0 20px 30px -14px rgba(20, 18, 58, .6); font-size: .78rem; rotate: -2deg; }
@@ -128,6 +139,7 @@ import { DEMO_HREF, ELEARNING_HREF, skills } from '../../data/home';
 		.grid { grid-template-columns: minmax(0, 1fr); gap: 48px; }
 		.copy { text-align: center; }
 		h1 { justify-items: center; }
+		.pills { justify-content: center; }
 		.sub { margin-inline: auto; }
 		.cta, .proof { justify-content: center; }
 		.art { max-width: 420px; width: 88%; }
@@ -142,6 +154,8 @@ import { DEMO_HREF, ELEARNING_HREF, skills } from '../../data/home';
 		.proof span { font-size: .72rem; }
 		.s1 { left: -14px; top: 16%; }
 		.s2 { right: -12px; }
+		.s3 { right: -8px; top: 2%; }
+		.pills { justify-content: center; }
 		.sticker { padding: 8px 12px 8px 10px; }
 		.term { left: -8px; font-size: .7rem; }
 	}
