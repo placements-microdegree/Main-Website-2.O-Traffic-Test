@@ -61,7 +61,7 @@ for (let i = 1; i <= 6; i++) {
 }
 
 // Community photos: a small card version and a larger one for the lightbox.
-for (let i = 1; i <= 14; i++) {
+for (let i = 1; i <= 24; i++) {
 	await make(`th-${i}`, `public/img/th/Im${i}.webp`, 520, 390, 64);
 	await make(`th-${i}-s`, `public/img/th/Im${i}.webp`, 340, 255, 62);
 }

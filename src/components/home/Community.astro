@@ -21,14 +21,16 @@ import { communityPhotos, shorts, srcset } from '../../data/home';
 	</div>
 
 	<div id="tab-photos" role="tabpanel" aria-labelledby="com-tab-photos">
-		<div class="marq">
-			<div class="marq-track" style="--dur:75s">
-				{[0, 1].map((c) => communityPhotos.map((alt, i) => (
-					<button type="button" class="ph" data-src={`/img/th/Im${i + 1}.webp`} data-alt={alt} aria-label={`View photo: ${alt}`} aria-hidden={c ? 'true' : undefined} tabindex={c ? -1 : undefined}>
-						<img src={`/img/home/th-${i + 1}.webp`} srcset={srcset(`th-${i + 1}`, 340, 520)} sizes="(max-width: 785px) 220px, 340px" alt="" width="520" height="390" loading="lazy" decoding="async" />
-					</button>
-				)))}
-			</div>
+		<div class="rail photo-rail" id="photo-rail" tabindex="0" aria-label="Community photos, scroll sideways">
+			{[0, 1, 2].map((c) => communityPhotos.map((alt, i) => (
+				<button type="button" class="ph" data-src={`/img/th/Im${i + 1}.webp`} data-alt={alt} aria-label={`View photo: ${alt}`} aria-hidden={c !== 1 ? 'true' : undefined} tabindex={c !== 1 ? -1 : undefined}>
+					<img src={`/img/home/th-${i + 1}.webp`} srcset={srcset(`th-${i + 1}`, 340, 520)} sizes="(max-width: 785px) 220px, 340px" alt="" width="520" height="390" loading={c === 1 && i < 6 ? 'eager' : 'lazy'} decoding="async" />
+				</button>
+			)))}
+		</div>
+		<div class="rail-ctrl">
+			<button type="button" class="round" aria-label="Previous photos" data-rail="photo-rail" data-dir="-1"><Icon name="left" /></button>
+			<button type="button" class="round" aria-label="Next photos" data-rail="photo-rail" data-dir="1"><Icon name="right" /></button>
 		</div>
 	</div>
 
@@ -64,8 +66,8 @@ import { communityPhotos, shorts, srcset } from '../../data/home';
 	.tabs button { flex: 1; padding: 9px 0; border: 0; border-radius: 99px; background: none; font-weight: 800; font-size: .9rem; color: var(--muted); }
 	.tabs button[aria-selected="true"] { background: var(--ink); color: #fff; }
 
-	.marq-track { padding-block: 10px; }
-	.ph { flex: none; width: clamp(220px, 28vw, 340px); aspect-ratio: 4 / 3; margin-right: 18px; padding: 0; border: 0; border-radius: 22px; overflow: hidden; background: var(--tint); transition: rotate .25s, scale .25s; }
+	.photo-rail { padding-inline: max(20px, calc((100vw - 1180px) / 2)); scroll-padding-inline: max(20px, calc((100vw - 1180px) / 2)); }
+	.ph { flex: none; width: clamp(220px, 28vw, 340px); aspect-ratio: 4 / 3; padding: 0; border: 0; border-radius: 22px; overflow: hidden; background: var(--tint); transition: rotate .25s, scale .25s; }
 	.ph:hover { rotate: -1.5deg; scale: 1.03; }
 	.ph img { width: 100%; height: 100%; object-fit: cover; }
 
@@ -100,6 +102,39 @@ import { communityPhotos, shorts, srcset } from '../../data/home';
 		shorts.hidden = isPhotos;
 		tabs.forEach((o) => o.setAttribute('aria-selected', String(o === b)));
 	}));
+
+	// Photo rail: three identical sets; we rest in the middle one and silently jump by one set's width whenever scrolling
+	// settles in the first or last set, so it loops forever in both directions. Auto-advances 3s while visible; pauses on
+	// hover, touch, focus or a hidden tab.
+	const rail = q<HTMLElement>('#photo-rail');
+	const per = rail.children.length / 3;
+	const setW = () => (rail.children[per] as HTMLElement).offsetLeft - (rail.children[0] as HTMLElement).offsetLeft;
+	const wrap = () => {
+		const w = setW();
+		if (rail.scrollLeft < w * 0.5) rail.scrollLeft += w;
+		else if (rail.scrollLeft >= w * 1.5) rail.scrollLeft -= w;
+	};
+	rail.scrollLeft = setW();
+	let settle = 0;
+	rail.addEventListener('scroll', () => { clearTimeout(settle); settle = window.setTimeout(wrap, 120); }, { passive: true });
+	addEventListener('resize', () => { rail.scrollLeft = setW() + (rail.scrollLeft % setW()); });
+	if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+		let paused = false, visible = false, resume = 0;
+		const hold = (ms = 0) => { paused = true; clearTimeout(resume); if (ms) resume = window.setTimeout(() => (paused = false), ms); };
+		rail.addEventListener('pointerenter', () => hold());
+		rail.addEventListener('pointerleave', () => hold(1500));
+		rail.addEventListener('focusin', () => hold());
+		rail.addEventListener('focusout', () => hold(1500));
+		rail.addEventListener('touchstart', () => hold(5000), { passive: true });
+		rail.addEventListener('wheel', () => hold(5000), { passive: true });
+		document.querySelectorAll('[data-rail="photo-rail"]').forEach((b) => b.addEventListener('click', () => hold(5000)));
+		new IntersectionObserver(([e]) => (visible = e.isIntersecting)).observe(rail);
+		setInterval(() => {
+			if (paused || !visible || document.hidden || photos.hidden) return;
+			const step = (rail.firstElementChild as HTMLElement).offsetWidth + 18;
+			rail.scrollTo({ left: rail.scrollLeft + step, behavior: 'smooth' });
+		}, 3000);
+	}
 
 	const lb = q<HTMLDialogElement>('#lb'), stage = q<HTMLElement>('#lb-stage');
 	const open = (node: HTMLElement) => { stage.replaceChildren(node); lb.showModal(); document.body.style.overflow = 'hidden'; };

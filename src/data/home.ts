@@ -184,6 +184,8 @@ export const communityPhotos = [
 	'Tech Harate meetup moment', 'Tech Harate attendees networking', 'Tech Harate session in progress', 'Tech Harate community discussion',
 	'Tech Harate speaker session', 'Tech Harate community gathering', 'Tech Harate group photo', 'Tech Harate audience',
 	'Tech Harate event highlights', 'Tech Harate community members',
+	'Tech Harate community meetup', 'Tech Harate attendees at the event', 'Tech Harate learning together', 'Tech Harate speaker on stage', 'Tech Harate networking session',
+	'Tech Harate event crowd', 'Tech Harate panel discussion', 'Tech Harate community celebration', 'Tech Harate team and members', 'Tech Harate event memories',
 ];
 
 export const shorts = ['9Y2gLHJgLu8', 'rGfFyrDcDYA', 'UpmTAS_Vbtk', 'DJN7D4CCmNc'];
