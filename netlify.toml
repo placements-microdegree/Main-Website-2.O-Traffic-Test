@@ -33,3 +33,10 @@
   for = "/lp/*"
   [headers.values]
     Cache-Control = "public, max-age=2592000"
+
+# A/B test: keep this site (the *.netlify.app address) out of Google. The edge function on the main site
+# strips this header from responses it proxies, so microdegree.work itself is unaffected.
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
