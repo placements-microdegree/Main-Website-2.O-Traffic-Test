@@ -27,7 +27,7 @@ The **OLD** site is a separate repo: `D:\Projects\MainWebsite-2026` (Create Reac
   Cookies: `md_bucket` (0-99), `md_variant` (QA override: `?md_variant=new|old|reset`).
 - **Report on `md_group`, not `md_variant`.** NULL `md_group` on a lead row = it came from a form that does not send it.
 - Pinned to the old site (never new): /blog /learning /e-learning /tech-courses /_lp /cloudprograms /genaiprograms
-  /cloudcertification /genaicertification /agentic-ai-programs /aws-cloud-devops /whiteboard. Bots always get old.
+  /cloudcertification /genaicertification /agentic-ai-programs /aws-cloud-devops. Bots always get old.
 - A 404/5xx from this site => the edge function serves the old site instead.
 
 ## Lead capture (this repo)
