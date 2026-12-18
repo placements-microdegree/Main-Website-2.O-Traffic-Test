@@ -10,6 +10,13 @@
 # (never a 301/302). The /* splat also carries /learning/_next/*,
 # /learning/images/* and /learning/api/*. Origin is also mirrored in
 # netlify.toml; LEARNING_ORIGIN in .env.example / Netlify config documents it.
+# Canonical redirect: /learning/cloud-devops-genai -> /cloud-devops-genai (page
+# only; /learning/cloud-devops-genai/assets/* has no splat here and falls through
+# to /learning/* below). No loop: the proxy rule below fetches the /learning/...
+# URL from the origin server-side, so it never re-enters these rules. Netlify
+# keeps the query string on redirects by default. MUST stay above /learning/*.
+/learning/cloud-devops-genai   /cloud-devops-genai  301!
+/learning/cloud-devops-genai/  /cloud-devops-genai  301!
 /learning       https://mdelearnfordotwork.netlify.app/learning        200!
 /learning/*     https://mdelearnfordotwork.netlify.app/learning/:splat  200!
 # Clean URL /e-learning -> learning app's /learning/e-learning page (forced
@@ -22,6 +29,11 @@
 # load via /learning/_next/* etc. Mirrors the rules in netlify.toml.
 /tech-courses   https://mdelearnfordotwork.netlify.app/learning/tech-courses  200!
 /tech-courses/  https://mdelearnfordotwork.netlify.app/learning/tech-courses  200!
+# Clean URL /cloud-devops-genai -> learning app's /learning/cloud-devops-genai
+# page (forced proxy, URL stays clean). Its assets are referenced as
+# /learning/cloud-devops-genai/assets/* and ride the /learning/* rule above.
+/cloud-devops-genai   https://mdelearnfordotwork.netlify.app/learning/cloud-devops-genai   200!
+/cloud-devops-genai/  https://mdelearnfordotwork.netlify.app/learning/cloud-devops-genai/  200!
 
 # Multi-Zones reverse proxy: serve MicroDegree's Google Ads landing pages (a
 # separate static site on Cloudflare Pages) under www.microdegree.work as
