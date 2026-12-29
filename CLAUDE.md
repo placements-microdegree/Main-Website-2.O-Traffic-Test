@@ -46,7 +46,7 @@ The **OLD** site is a separate repo: `D:\Projects\MainWebsite-2026` (Create Reac
 
 - `home.ts` reserves some class names/attributes on HomeLayout pages (`in`, `data-yt`, ...). Do not reuse them.
 - `public/_redirects` holds the proxies (/blog, /learning, ...); there is no SPA catch-all, unknown URLs hit `404.astro`.
-- Static pages with their own scripts (e.g. `public/7th-anniversary-sale/`) must be checked separately when changing attribution.
+- Static pages with their own scripts must be checked separately when changing attribution.
 
 ## Working rules
 

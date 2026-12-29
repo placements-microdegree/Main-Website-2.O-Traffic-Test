@@ -1,4 +1,4 @@
-// Copy, links and tracking IDs of every thank-you page (/thankyou1-9, /thankyoupage, /offer-thankyou, /thankyou, /thank_you).
+// Copy, links and tracking IDs of every thank-you page (/thankyou1-9, /thankyoupage, /thankyou, /thank_you).
 // Redirect/download URLs and the Google Ads conversion ID are exactly the ones the previous pages used.
 import { LOGIN_HREF } from './home';
 
@@ -104,20 +104,6 @@ export const thanks: Record<string, ThanksPage> = {
 		title: 'Thank you for your interest!',
 		text: ['Our program is designed for working IT professionals looking to upskill.', '🚀 Keep learning! Explore our free learning resources to grow your tech skills.'],
 		primary: { label: 'Explore Free Resources', href: 'https://resources.microdegree.work/resources?utm_source=tqpage', external: true },
-	},
-	// New on the old site (7th Anniversary Sale offer forms redirect here).
-	'offer-thankyou': {
-		title: 'Thank you for claiming your offer!',
-		eyebrow: '7th Anniversary Offer',
-		text: ['We have received your details. Our team will get back to you soon with the next steps to complete your enrolment.'],
-		steps: [
-			{ t: 'Our team calls you', d: 'A MicroDegree counsellor will call you to explain your offer and answer your questions.' },
-			{ t: 'Get your final price', d: 'We share your final anniversary price and the plan that suits your career goal.' },
-			{ t: 'Confirm and lock the offer', d: 'Enrol before 12 December 2026 to lock your offer and be part of the lucky draw.' },
-		],
-		note: 'Keep your phone handy.',
-		primary: { label: 'Back to Offers', href: '/7th-anniversary-sale' },
-		secondary: { label: 'Go to Home', href: '/' },
 	},
 	// Legacy Kannada pages from the old site.
 	thankyou: {

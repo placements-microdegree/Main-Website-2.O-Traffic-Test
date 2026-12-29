@@ -153,5 +153,7 @@
 /blog/     https://main-website-blog.pages.dev/blog/         200!
 /blog/*    https://main-website-blog.pages.dev/blog/:splat   200!
 
-# 7th Anniversary Sale: a standalone static page in public/7th-anniversary-sale/.
-/7th-anniversary-sale   /7th-anniversary-sale/index.html  200!
+# The 7th Anniversary Sale has ended: send old links to the home page.
+/7th-anniversary-sale     /  302
+/7th-anniversary-sale/*   /  302
+/offer-thankyou           /  302
