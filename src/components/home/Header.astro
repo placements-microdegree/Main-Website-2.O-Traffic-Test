@@ -1,8 +1,13 @@
 ---
 import Icon from './Icon.astro';
-interface Props { /** Where the header's "Free Demo" buttons go. */ demoHref?: string; }
+interface Props {
+	/** Where the header's "Free Demo" buttons go. */
+	demoHref?: string;
+	/** Demo pages: WhatsApp buttons replace "Free Demo" (the visitor is already on a demo page). */
+	whatsapp?: boolean;
+}
 import { PHONE, PHONE_HREF, LOGIN_HREF, DEMO_HREF, courses, demos, tools, announcements as a, srcset } from '../../data/home';
-const { demoHref = DEMO_HREF } = Astro.props;
+const { demoHref = DEMO_HREF, whatsapp = false } = Astro.props;
 ---
 
 <div class="announce">
@@ -46,7 +51,9 @@ const { demoHref = DEMO_HREF } = Astro.props;
 		<div class="right">
 			<a class="phone" href={PHONE_HREF}><Icon name="phone" /> {PHONE}</a>
 			<a class="login" href={LOGIN_HREF} target="_blank" rel="noopener noreferrer">Login</a>
-			<a class="btn btn-hot btn-sm cta" href={demoHref}>Free Demo</a>
+			{whatsapp
+				? <a class="btn btn-wa btn-sm cta" data-wa="header" href="https://api.whatsapp.com/send?phone=918660238620"><Icon name="whatsapp" /> WhatsApp</a>
+				: <a class="btn btn-hot btn-sm cta" href={demoHref}>Free Demo</a>}
 			<button type="button" id="burger" aria-label="Open navigation menu" aria-controls="drawer" aria-expanded="false"><Icon name="bars" /></button>
 		</div>
 	</div>
@@ -73,7 +80,9 @@ const { demoHref = DEMO_HREF } = Astro.props;
 			</details>
 		</nav>
 		<div class="d-foot">
-			<a class="btn btn-hot" href={demoHref}>Join Free Demo Session</a>
+			{whatsapp
+				? <a class="btn btn-wa" data-wa="header" href="https://api.whatsapp.com/send?phone=918660238620"><Icon name="whatsapp" /> Chat on WhatsApp</a>
+				: <a class="btn btn-hot" href={demoHref}>Join Free Demo Session</a>}
 			<a class="btn btn-line" href={PHONE_HREF}><Icon name="phone" /> {PHONE}</a>
 			<a class="btn btn-ink" href={LOGIN_HREF}>Login <Icon name="arrow" class="nudge" /></a>
 		</div>

@@ -44,5 +44,8 @@ const fmt = new Intl.NumberFormat('en-IN');
 		dl > div { padding: 20px 8px; }
 		dt { font-size: .74rem; }
 	}
-	@media (max-width: 560px) { .mission .btn { width: 100%; } }
+	@media (max-width: 560px) {
+		.mission p { font-size: min(3.8vw, 1.1rem); white-space: nowrap; }
+		.mission .btn { width: 100%; }
+	}
 </style>

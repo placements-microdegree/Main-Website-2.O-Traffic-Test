@@ -170,3 +170,6 @@ html.js:not(.ready) :is(.marq-track, .sticker) { animation: none !important; }
 	.js .rv { opacity: 1; transform: none; }
 	.marq { overflow-x: auto; }
 }
+
+/* WhatsApp buttons (bottom bar, demo page header) */
+.btn-wa { background: #12833f; color: #fff; border-color: #0f6e35; }

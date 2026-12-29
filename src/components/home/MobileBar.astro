@@ -6,13 +6,17 @@ interface Props {
 	demoHref?: string;
 	/** Attributes for the "Call back" button; defaults to the home page's counsellor popup. */
 	call?: Record<string, string>;
+	/** Course pages: a WhatsApp button takes the place of "Free Demo" and of the floating WhatsApp icon. */
+	whatsapp?: boolean;
 }
-const { demoHref = DEMO_HREF, call = { href: '#form', 'data-modal': 'counsellor' } } = Astro.props;
+const { demoHref = DEMO_HREF, whatsapp = false, call = { href: '#form', 'data-modal': 'counsellor' } } = Astro.props;
 ---
 
 <div class="mbar" id="mbar" inert>
 	<a class="btn btn-line" {...call}><Icon name="phone" /> Call back</a>
-	<a class="btn btn-hot" href={demoHref}><Icon name="play" /> Free Demo</a>
+	{whatsapp
+		? <a class="btn btn-wa" data-wa="bar" href="https://api.whatsapp.com/send?phone=918660238620"><Icon name="whatsapp" /> WhatsApp</a>
+		: <a class="btn btn-hot" href={demoHref}><Icon name="play" /> Free Demo</a>}
 </div>
 
 <style>

@@ -112,7 +112,7 @@ const single = demos.length === 1;
 	<meta slot="head" property="og:image" content={SITE + demos[0].poster} />
 	<script slot="head" type="application/ld+json" set:html={JSON.stringify(schema)} />
 	<a class="skip" href="#main">Skip to content</a>
-	<Header demoHref="#demos" />
+	<Header whatsapp />
 	<main id="main">
 		<section id="hero" class:list={['hero', { single }]}>
 			<div class="wrap layout">
@@ -280,7 +280,7 @@ const single = demos.length === 1;
 	))}
 
 	<div class="dbar" id="dbar" inert>
-		<button type="button" class="btn btn-hot" data-open-modal="modal-form1"><Icon name="play" /> Watch Free Demo</button>
+		<a class="btn btn-wa" data-wa="bar" href="https://api.whatsapp.com/send?phone=918660238620"><Icon name="whatsapp" /> Chat on WhatsApp</a>
 	</div>
 	<Footer />
 </HomeLayout>

@@ -84,5 +84,10 @@ import { ELEARNING_HREF, programs, srcset } from '../../data/home';
 		.self-art { order: -1; min-height: 0; aspect-ratio: 960 / 434; }
 		.self-copy .btn { justify-self: stretch; }
 	}
+	/* Phones: the duration sits under the picture so it never covers the face. */
+	@media (max-width: 560px) {
+		.dur { position: static; align-self: flex-start; margin: 14px 0 0 20px; }
+		.body { padding-top: 12px; }
+	}
 	@media (max-width: 359px) { .btns { grid-template-columns: 1fr; } }
 </style>

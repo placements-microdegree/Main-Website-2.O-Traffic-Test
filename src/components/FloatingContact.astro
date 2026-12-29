@@ -21,6 +21,11 @@
 	.md-float.show { display: flex; }
 	.md-wa { bottom: 40px; background: #25d366; }
 	.md-ph { bottom: 120px; background: #305ac6; }
+	/* Pages whose bottom bar has its own WhatsApp button (phones and tablets). */
+	@media (max-width: 1023px) {
+		body:has([data-wa="bar"]) .md-wa { display: none; }
+		body:has([data-wa="bar"]) .md-ph { bottom: calc(88px + env(safe-area-inset-bottom)); }
+	}
 </style>
 
 <script>
@@ -66,14 +71,20 @@
 		} else go();
 	};
 
-	wa.addEventListener('click', (e) => {
+	const openWhatsApp = (e: Event, element: string) => {
 		e.preventDefault();
-		try { w.mdTrack?.('whatsapp_click', { element: 'floating_button' }); } catch { /* never block the redirect */ }
+		try { w.mdTrack?.('whatsapp_click', { element }); } catch { /* never block the redirect */ }
 		if (typeof w.clarity === 'function') {
 			w.clarity('set', 'wa_source', location.pathname);
 			w.clarity('event', 'whatsapp_click');
 		}
 		convertThenGo(CONVERSION_WA, waUrl());
+	};
+	wa.addEventListener('click', (e) => openWhatsApp(e, 'floating_button'));
+	// WhatsApp buttons in the bottom bar and header (data-wa): same message, tracking and ad conversion.
+	document.addEventListener('click', (e) => {
+		const el = (e.target as Element | null)?.closest<HTMLElement>('[data-wa]');
+		if (el) openWhatsApp(e, el.dataset.wa === 'bar' ? 'bottom_bar_button' : 'header_button');
 	});
 
 	ph.addEventListener('click', (e) => {

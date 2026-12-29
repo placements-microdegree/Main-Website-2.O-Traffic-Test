@@ -64,4 +64,8 @@ const { headingId = 'faq-heading', call = { href: '#form', 'data-modal': 'counse
 		summary { padding: 16px 18px; }
 		.a { padding: 0 18px 18px; font-size: .94rem; }
 	}
+	@media (max-width: 560px) {
+		.btns { flex-wrap: nowrap; gap: 8px; }
+		.btns .btn { padding-inline: min(3.4vw, 18px); font-size: min(3.4vw, .9rem); white-space: nowrap; }
+	}
 </style>
