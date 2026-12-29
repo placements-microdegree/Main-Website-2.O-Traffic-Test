@@ -8,6 +8,7 @@ import Certs from '../components/home/Certs.astro';
 import Recognition from '../components/home/Recognition.astro';
 import TrainerLogos from '../components/home/TrainerLogos.astro';
 import Faq from '../components/home/Faq.astro';
+import Workshop from '../components/home/Workshop.astro';
 import Hero from '../components/course/Hero.astro';
 import Highlights from '../components/course/Highlights.astro';
 import Trainers from '../components/course/Trainers.astro';
@@ -76,6 +77,7 @@ const videos = courseVideos.map((v) => ({ ...v, base: `/img/home/yt-${v.id}` }))
 		<Compare rows={c.compare} />
 		<Tools tools={c.tools} courseName="Cloud & DevOps" />
 		<div class="certs-wrap"><Certs /></div>
+		<Workshop />
 		<Curriculum heading="Course Curriculum" plans={c.plans} tally="mV2RpN" downloadLabel="Download Complete Curriculum" />
 		<Demo
 			headingId="demo-session-heading"

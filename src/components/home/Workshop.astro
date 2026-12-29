@@ -1,0 +1,128 @@
+---
+// Weekend Classroom Workshop: photo slider with arrows, dots, auto-advance and click-to-enlarge.
+// Same content and photos as the section on the old site; used on the home, AWS & DevOps and GenAI pages.
+import Icon from './Icon.astro';
+
+const photos = [
+	'Workshop participants following along on laptops',
+	'Instructor presenting beside a screen and whiteboard',
+	'Instructor speaking with the front row of the class',
+	'View from the back of the Bengaluru classroom during the session',
+	'Participants working on laptops as the instructor prepares a demonstration',
+	'Instructor addressing the class between a display and a whiteboard',
+	'Instructor explaining a topic to seated participants beside a screen and whiteboard',
+].map((alt, i) => ({ alt, src: `/img/workshop/Im${23 + i}` }));
+---
+
+<section class="sec ws" aria-labelledby="workshop-title">
+	<div class="wrap">
+		<div class="head">
+			<h2 id="workshop-title">Weekend Classroom Workshop</h2>
+			<p class="ws-place"><Icon name="pin" /> Jayanagar 4th Block, Bengaluru</p>
+		</div>
+
+		<div class="rail ws-rail" tabindex="0" aria-label="Weekend workshop photos, scroll sideways">
+			{photos.map((p) => (
+				<button type="button" class="ws-ph" data-full={`${p.src}.webp`} data-alt={p.alt} aria-haspopup="dialog" aria-label={`Enlarge photo: ${p.alt}`}>
+					<img src={`${p.src}-768.webp`} alt={p.alt} width="768" height="432" loading="lazy" decoding="async" />
+				</button>
+			))}
+		</div>
+
+		<div class="ws-ctrl">
+			<button type="button" class="round" data-ws-dir="-1" aria-label="Previous photo"><Icon name="left" /></button>
+			<div class="ws-dots"></div>
+			<button type="button" class="round" data-ws-dir="1" aria-label="Next photo"><Icon name="right" /></button>
+		</div>
+
+		<p class="ws-about">Weekend Classroom Immersion Program for IT Professionals at Jayanagar 4th Block, Bengaluru, Featuring Hands-on Learning, Real World Projects, and Expert Guidance from Experienced Industry Professionals.</p>
+	</div>
+
+	<dialog class="ws-lb" aria-label="Workshop photo">
+		<button type="button" class="ws-x" aria-label="Close photo"><Icon name="close" /></button>
+		<img alt="" />
+	</dialog>
+</section>
+
+<style>
+	.head .ws-place { display: inline-flex; align-items: center; gap: 8px; color: var(--navy); font-weight: 700; }
+	.ws-place :global(svg) { flex: none; color: var(--pink); }
+
+	.ws-rail > .ws-ph { width: calc((100% - 36px) / 3); padding: 0; border: 0; border-radius: 22px; overflow: hidden; background: var(--tint); cursor: zoom-in; }
+	.ws-ph img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
+
+	.ws-ctrl { display: flex; align-items: center; justify-content: center; gap: 12px; margin-top: 12px; }
+	.ws-ctrl .round { flex: none; }
+	.ws-dots { display: flex; justify-content: center; }
+	/* 24px tap target around an 8px dot */
+	.ws-dots :global(button) { width: 24px; height: 24px; padding: 8px; border: 0; border-radius: 50%; background: color-mix(in srgb, var(--ink) 22%, transparent); background-clip: content-box; }
+	.ws-dots :global(button[aria-current="true"]) { background-color: var(--violet); }
+
+	.ws-about { max-width: 76ch; margin: clamp(24px, 3vw, 36px) auto 0; padding-top: clamp(20px, 2.6vw, 30px); border-top: 1px solid var(--line); text-align: center; color: var(--muted); font-size: clamp(1rem, 1.4vw, 1.1rem); }
+
+	.ws-lb { padding: 0; border: 0; background: transparent; max-width: 94vw; max-height: 94dvh; overflow: visible; }
+	.ws-lb::backdrop { background: rgba(10, 8, 30, .9); }
+	.ws-lb img { max-width: 94vw; max-height: 85dvh; border-radius: 22px; }
+	.ws-x { position: fixed; top: 16px; right: 16px; width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; border: 0; background: rgba(255, 255, 255, .18); color: #fff; font-size: 1.2rem; }
+
+	@media (max-width: 700px) { .ws-rail > .ws-ph { width: 100%; } }
+</style>
+
+<script>
+	const section = document.querySelector<HTMLElement>('.ws');
+	if (section) {
+		const rail = section.querySelector<HTMLElement>('.ws-rail')!;
+		const dots = section.querySelector<HTMLElement>('.ws-dots')!;
+		const lb = section.querySelector<HTMLDialogElement>('.ws-lb')!;
+		const full = lb.querySelector('img')!;
+		const cards = Array.from(rail.querySelectorAll<HTMLElement>('.ws-ph'));
+		const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+		// One dot per stop: 7 with one photo in view, 5 with three.
+		const step = () => cards[1].offsetLeft - cards[0].offsetLeft;
+		const stops = () => cards.length - Math.round(rail.clientWidth / cards[0].offsetWidth) + 1;
+		const current = () => Math.round(rail.scrollLeft / step());
+		const go = (i: number) => {
+			const n = stops();
+			rail.scrollTo({ left: ((i + n) % n) * step(), behavior: reduce ? 'instant' : 'smooth' });
+		};
+		const mark = () => Array.from(dots.children).forEach((d, i) => d.setAttribute('aria-current', String(i === current())));
+		const build = () => {
+			if (!cards[0].offsetWidth || dots.children.length === stops()) return mark();
+			dots.replaceChildren(...Array.from({ length: stops() }, (_, i) => {
+				const b = document.createElement('button');
+				b.type = 'button';
+				b.setAttribute('aria-label', `Show photo ${i + 1}`);
+				b.addEventListener('click', () => { hold(5000); go(i); });
+				return b;
+			}));
+			mark();
+		};
+
+		let paused = false, visible = false, resume = 0;
+		const hold = (ms = 0) => { paused = true; clearTimeout(resume); if (ms) resume = window.setTimeout(() => (paused = false), ms); };
+
+		new ResizeObserver(build).observe(rail);
+		rail.addEventListener('scroll', mark, { passive: true });
+		section.querySelectorAll<HTMLElement>('[data-ws-dir]').forEach((b) => b.addEventListener('click', () => { hold(5000); go(current() + Number(b.dataset.wsDir)); }));
+
+		rail.addEventListener('pointerenter', () => hold());
+		rail.addEventListener('pointerleave', () => hold(1500));
+		rail.addEventListener('focusin', () => hold());
+		rail.addEventListener('focusout', () => hold(1500));
+		rail.addEventListener('touchstart', () => hold(5000), { passive: true });
+		if (!reduce) {
+			new IntersectionObserver(([e]) => (visible = e.isIntersecting)).observe(rail);
+			setInterval(() => { if (!paused && visible && !lb.open && !document.hidden) go(current() + 1); }, 4000);
+		}
+
+		cards.forEach((c) => c.addEventListener('click', () => {
+			full.src = c.dataset.full!;
+			full.alt = c.dataset.alt!;
+			lb.showModal();
+			document.body.style.overflow = 'hidden';
+		}));
+		lb.addEventListener('close', () => { full.removeAttribute('src'); document.body.style.overflow = ''; });
+		lb.addEventListener('click', (e) => { if (e.target === lb || (e.target as Element).closest('.ws-x')) lb.close(); });
+	}
+</script>
