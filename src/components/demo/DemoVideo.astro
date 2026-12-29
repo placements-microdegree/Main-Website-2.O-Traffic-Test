@@ -4,6 +4,7 @@ import HomeLayout from '../../layouts/HomeLayout.astro';
 import Header from '../home/Header.astro';
 import Footer from '../home/Footer.astro';
 import Icon from '../home/Icon.astro';
+import MobileBar from '../home/MobileBar.astro';
 import { highlightIcons } from '../../data/course';
 
 interface Props {
@@ -44,7 +45,7 @@ const steps = [
 	<a class="skip" href="#main">Skip to content</a>
 	<Header whatsapp />
 	<main id="main">
-		<section class="hero">
+		<section id="hero" class="hero">
 			<div class="wrap">
 				<div class="intro">
 					<span class="eyebrow"><Icon name="check" /> {eyebrow}</span>
@@ -105,6 +106,7 @@ const steps = [
 		</section>
 	</main>
 	<Footer />
+	<MobileBar call={{ href: '#', ...counsellor }} whatsapp />
 </HomeLayout>
 
 <style>

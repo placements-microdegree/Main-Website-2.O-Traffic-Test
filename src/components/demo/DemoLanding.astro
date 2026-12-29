@@ -5,6 +5,7 @@ import HomeLayout from '../../layouts/HomeLayout.astro';
 import Header from '../home/Header.astro';
 import Footer from '../home/Footer.astro';
 import Icon from '../home/Icon.astro';
+import MobileBar from '../home/MobileBar.astro';
 import DemoForm from './DemoForm.astro';
 import TrainerLogos from '../home/TrainerLogos.astro';
 import Trainers from '../course/Trainers.astro';
@@ -105,6 +106,8 @@ const schema = [
 ];
 const [before, after] = headline.split(highlight);
 const single = demos.length === 1;
+// "Call back" in the phone bar: the same counsellor popup as the course pages.
+const call = { href: '#', 'data-tally': 'wbOQP7', ...(course.topic === 'Generative AI' && { 'data-tally-fields': '{"course":"genai"}' }) };
 ---
 
 <HomeLayout title={title} description={description} path={path} keywords={keywords} bodyClass="course demo-page">
@@ -279,10 +282,8 @@ const single = demos.length === 1;
 		</dialog>
 	))}
 
-	<div class="dbar" id="dbar" inert>
-		<a class="btn btn-wa" data-wa="bar" href="https://api.whatsapp.com/send?phone=918660238620"><Icon name="whatsapp" /> Chat on WhatsApp</a>
-	</div>
 	<Footer />
+	<MobileBar call={call} whatsapp />
 </HomeLayout>
 
 <style>
@@ -387,11 +388,6 @@ const single = demos.length === 1;
 	.close { position: absolute; right: 28px; top: 20px; z-index: 3; width: 36px; height: 36px; display: grid; place-items: center; border: 0; border-radius: 50%; background: var(--tint); color: var(--ink); }
 	@keyframes pop { from { opacity: 0; translate: 0 14px; scale: .97; } }
 
-	.dbar { position: fixed; inset: auto 0 0; z-index: 95; padding: 10px 14px calc(10px + env(safe-area-inset-bottom)); background: #fff; border-top: 2px solid var(--ink); translate: 0 110%; transition: translate .28s ease; }
-	.dbar.show { translate: 0; }
-	.dbar .btn { width: 100%; min-height: 48px; }
-	@media (min-width: 1024px) { .dbar { display: none; } }
-
 	@media (max-width: 760px) {
 		.demos { grid-template-columns: minmax(0, 1fr); }
 		.demo-card { box-shadow: 6px 6px 0 var(--violet); }
@@ -459,16 +455,4 @@ const single = demos.length === 1;
 		timer = window.setInterval(next, 3500);
 		document.addEventListener('visibilitychange', () => { if (document.hidden) clearInterval(timer); else timer = window.setInterval(next, 3500); });
 	}
-
-	// Phone/tablet bar: shown after the demo cards scroll away, hidden again over the footer.
-	const bar = document.getElementById('dbar')!;
-	const seen = new Map<Element, boolean>();
-	const targets = [document.getElementById('hero')!, document.getElementById('final')!, document.querySelector('footer')!];
-	const io = new IntersectionObserver((entries) => {
-		for (const e of entries) seen.set(e.target, e.isIntersecting);
-		const hide = targets.some((t) => seen.get(t) ?? true);
-		bar.classList.toggle('show', !hide);
-		bar.inert = hide;
-	});
-	targets.forEach((t) => io.observe(t));
 </script>

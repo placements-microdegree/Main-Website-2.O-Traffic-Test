@@ -29,7 +29,7 @@ const { demoHref = DEMO_HREF, whatsapp = false, call = { href: '#form', 'data-mo
 <script>
 	const bar = document.getElementById('mbar')!;
 	const seen = new Map<Element, boolean>();
-	const targets = [document.querySelector('#hero .cta'), document.getElementById('form')].filter(Boolean) as Element[];
+	const targets = [document.querySelector('#hero .cta') ?? document.getElementById('hero'), document.getElementById('form')].filter(Boolean) as Element[];
 	const io = new IntersectionObserver((entries) => {
 		for (const e of entries) seen.set(e.target, e.isIntersecting || (e.target.id === 'form' && e.boundingClientRect.top < 0));
 		// Hidden while the hero buttons or the form are visible, and after the form (footer).
